@@ -1,67 +1,37 @@
 # The visual proofs leave the repo, and the human gets one page to look at
 
-**Status:** draft — Q2 and Q3 answered (29/11); Q1 and the server question open
+**Status:** draft — Pierrick's decisions recorded (29/11); waits for his approval of the spec
 **Review depth:** full
 
 ---
 
-> ❓ **Questions for Pierrick.** Each comes with a recommendation and its
-> cost. The rest of the spec is written as if every recommendation were
-> taken; an answer that differs moves the parts it names.
+> ✅ **Pierrick's decisions (29/11).** The three questions this spec
+> opened with, and his answers.
 >
-> **Q1 — Where do the images live that you look at?**
-> - **A (recommended): a local page, never committed.** One self-contained
->   HTML file (images inside it) in the task's proofs folder, ignored by
->   git, opened for you at the human review; the pull request carries its
->   link, the verdict of each screen in text, and the commands that remake
->   it. Cost: once the review is over and the worktree removed, the images
->   are gone. They can be remade from the base and head commits, which
->   takes running the app twice.
-> - **B: the images attached to the pull request on GitHub.** Durable,
->   shown inside the PR with nothing running. Cost: GitHub has no API to
->   attach an image to a PR (`gh pr comment` takes only a text body), so an
->   agent cannot do it. The workarounds put the images in the repo's
->   storage anyway (a separate `proofs` branch, that every clone fetches)
->   or tie them to GitHub, while Chisel works with any forge. You can still
->   drag an image from the page into a PR comment yourself when one deserves
->   to last.
->
-> **Q2 — How do you open the page?**
-> - **A (recommended): through crit, `crit preview <page>`.** crit already
->   runs step 8, it serves a local HTML file, and it lets you comment on
->   the page like on the code. No new server in Chisel. Cost: a second crit
->   link beside the review's. In the Harness, `crit-review` must pass
->   `preview` through to listen on the tailnet: a follow-up for promethee,
->   outside Chisel (not verified that it does today).
-> - **B: Chisel ships its own small server** for the page. Cost: code to
->   write and maintain, a port to choose, and on a remote machine the
->   reachability question crit already answers.
->
-> **Pierrick (crit, 29/11): « Chisel aura un petit serveur web dans sa
-> nouvelle version ».** So the page is served by Chisel's own server, not
-> by crit. Open: does this task build that server, or does the page ship as
-> a file now (opened with `crit preview` meanwhile) and the server task
-> takes it over? No task for that server exists in this repo yet.
-> Recommended: the page stays one self-contained file, whatever serves it;
-> this task ships the file and `crit preview` as the interim opener, and
-> the server task serves it later. Cost: one interim line in step 8 to
-> change when the server lands.
->
-> **Q3 — What happens to the proofs already committed?** Olympe tracks 175
-> proof images, about 29 MB, under `project-management/{tasks,archive}/*.proofs/`
-> (counted on the local checkout, which may be behind its `main`). Crucible
-> has proof folders on disk but none tracked; music-downloader is not on
-> this machine, not checked.
-> - **A (recommended): leave them, stop adding.** The update intention
->   says so; nothing is rewritten. Cost: they stay in the tree and the
->   history.
-> - **B: remove them in one commit per repo.** The tree is clean. Cost:
->   the history weighs the same, and the links of the old PRs break.
-> - Rewriting the history to shrink it is destructive and not proposed.
->
-> **Pierrick (crit, 29/11): « remove ».** B: the update intention removes
-> the tracked proofs with `git rm`, in one commit per repo, each move
-> validated by the human as a `migration` does. History is not rewritten.
+> - **Where the images live — a local page, never committed.** One
+>   self-contained HTML file (images inside it) in the task's proofs folder,
+>   ignored by git; the pull request carries its link, the verdict of each
+>   screen in text, and the commands that remake it. Images attached to the
+>   GitHub PR were set aside: no API lets an agent attach them, and the
+>   workarounds put the images back in the repo's storage or tie Chisel to
+>   GitHub. Once the review is over and the worktree removed, the page is
+>   gone; it is remade from the base and head commits.
+> - **How the page opens — `crit preview`, for now.** Pierrick, in crit:
+>   « Chisel aura un petit serveur web dans sa nouvelle version »; then, on
+>   promethee's page: « La page d'abord », « Le serveur vient dans la
+>   refonte de Chisel (quand on aura notre propre Crit) ». So this task
+>   ships the page as a file and opens it with `crit preview`; no server is
+>   built here. Chisel's own server, in the redesign, will serve the same
+>   file. In the Harness, `crit-review` must pass `preview` through to
+>   listen on the tailnet: a follow-up for promethee, outside Chisel (not
+>   verified that it does today).
+> - **The proofs already committed — removed.** Pierrick, in crit:
+>   « remove ». The update intention removes them with `git rm`, in one
+>   commit per repo, each move validated by the human as a `migration`
+>   does. History is not rewritten. Olympe tracks 175 proof images, about
+>   29 MB (counted on the local checkout, which may be behind its `main`);
+>   crucible has proof folders on disk but none tracked; music-downloader
+>   is not on this machine, not checked.
 
 ---
 
@@ -108,7 +78,8 @@ Olympe or herdr.
   width, before | after | diff map side by side, the changed screens
   first, the unchanged ones folded, the new ones marked. No model, no
   agent reading an image.
-- The page opened with `crit preview` at the human review (Q2), its link
+- The page opened with `crit preview` at the human review, until Chisel's
+  own server serves it, its link
   given to the human and written in the PR.
 - The PR's description: the page's link, the verdict of each screen in
   text, and the commands that remake the proofs. No image link, no image
@@ -131,6 +102,7 @@ Olympe or herdr.
   only (see Implementation Decisions); whichever lands second rebases on
   the other.
 - Anything in the Harness, including `crit-review`'s support of `preview`.
+- Chisel's own web server: it comes with Chisel's redesign, not here.
 
 ## Acceptance Criteria
 
@@ -241,7 +213,7 @@ page command.
 - **Gaps**: §J's comment in the project's `project.md` (the project owns
   that file); the project's own rules that repeat the old practice; the
   proofs already tracked, removed from the tree with `git rm` in one
-  commit, after naming them to the human with their count (Q3, B); an open PR that carries proofs, named to
+  commit, after naming them to the human with their count (Pierrick: « remove »); an open PR that carries proofs, named to
   the human, never edited by the update.
 - **Never**: rewrite history, remove tracked proofs without the human's
   word, touch Playwright test baselines.
@@ -258,7 +230,7 @@ page command.
 
 ## Slices & Dependencies
 
-- **Slices:** one pass. Blocked by: Pierrick's answers to Q1–Q3.
+- **Slices:** one pass. Blocked by: none.
 
 ## Deliverables
 
@@ -286,7 +258,7 @@ page command.
 
 ## Notes
 
-- 2026-11-29, Architect: the other Harness-side follow-up, if Q2 is A —
+- 2026-11-29, Architect: the Harness-side follow-up —
   `crit-review` serving `crit preview` on the tailnet — belongs to
   promethee, not to this task.
 
