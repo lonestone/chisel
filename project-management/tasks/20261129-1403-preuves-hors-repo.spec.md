@@ -1,6 +1,6 @@
 # The visual proofs leave the repo, and the human gets one page to look at
 
-**Status:** draft — waits for Pierrick's answers to the three questions below
+**Status:** draft — Q2 and Q3 answered (29/11); Q1 and the server question open
 **Review depth:** full
 
 ---
@@ -37,6 +37,16 @@
 >   write and maintain, a port to choose, and on a remote machine the
 >   reachability question crit already answers.
 >
+> **Pierrick (crit, 29/11): « Chisel aura un petit serveur web dans sa
+> nouvelle version ».** So the page is served by Chisel's own server, not
+> by crit. Open: does this task build that server, or does the page ship as
+> a file now (opened with `crit preview` meanwhile) and the server task
+> takes it over? No task for that server exists in this repo yet.
+> Recommended: the page stays one self-contained file, whatever serves it;
+> this task ships the file and `crit preview` as the interim opener, and
+> the server task serves it later. Cost: one interim line in step 8 to
+> change when the server lands.
+>
 > **Q3 — What happens to the proofs already committed?** Olympe tracks 175
 > proof images, about 29 MB, under `project-management/{tasks,archive}/*.proofs/`
 > (counted on the local checkout, which may be behind its `main`). Crucible
@@ -48,6 +58,10 @@
 > - **B: remove them in one commit per repo.** The tree is clean. Cost:
 >   the history weighs the same, and the links of the old PRs break.
 > - Rewriting the history to shrink it is destructive and not proposed.
+>
+> **Pierrick (crit, 29/11): « remove ».** B: the update intention removes
+> the tracked proofs with `git rm`, in one commit per repo, each move
+> validated by the human as a `migration` does. History is not rewritten.
 
 ---
 
@@ -226,8 +240,8 @@ page command.
   image from the PR.
 - **Gaps**: §J's comment in the project's `project.md` (the project owns
   that file); the project's own rules that repeat the old practice; the
-  proofs already tracked, which stay where they are (Q3, A) and are named
-  to the human with their count; an open PR that carries proofs, named to
+  proofs already tracked, removed from the tree with `git rm` in one
+  commit, after naming them to the human with their count (Q3, B); an open PR that carries proofs, named to
   the human, never edited by the update.
 - **Never**: rewrite history, remove tracked proofs without the human's
   word, touch Playwright test baselines.
