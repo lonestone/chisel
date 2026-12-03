@@ -19,15 +19,18 @@
  * signed-in session the project provides; it is read, never copied.
  * `--detect <launcher>` runs Impeccable's detector (`<launcher> detect --cdp`)
  * on each page as captured, through the same browser, and writes
- * `<name>.detector.json` beside the report; its findings are not a failure.
+ * `<name>.detector.json` beside the report. The detector exits 0 when the
+ * page is clean, 2 when it has findings, anything else when it could not
+ * scan; its findings are not a failure, a scan it could not make is.
  * When `deno` is not on the PATH, run `~/.deno/bin/deno`.
  *
  * The browser is installed once per machine:
  *   deno run -A npm:playwright@1.65.1 install chromium
  *
  * Exit codes: 0 = the report is written, its findings are in the text;
- * 1 = a usage error, no browser, or at least one capture failed (the report
- * is still written, and lists the failures under "## Failures").
+ * 1 = a usage error, no browser, or at least one capture or detector scan
+ * failed (the report is still written, and lists the failures under
+ * "## Failures").
  *
  * A repo whose own checker scans every `.ts` excludes `.agents/`. This
  * script is checked by a real run, not by the suite.
@@ -69,11 +72,18 @@ interface Section {
 
 class UsageError extends Error {}
 
+// Impeccable's `detect` exits 0 on a clean page and 2 on findings; any
+// other exit means it could not scan.
+const DETECT_CLEAN = 0;
+const DETECT_FINDINGS = 2;
+
 interface DetectRun {
   width: number;
   scheme: Scheme;
   exit: number;
   findings: unknown;
+  /** The detector's first error line, when it could not scan. */
+  noScan?: string;
 }
 
 function freePort(): number {
@@ -134,7 +144,7 @@ function parseArgs(args: string[]): Options {
   const storageState = flags.get("--storage-state");
   return {
     target: positional[0],
-    outDir: positional[1],
+    outDir: positional[1].replace(/(.)\/+$/, "$1"),
     widths,
     each: typeof each === "string" ? each : undefined,
     only: typeof only === "string"
@@ -436,21 +446,21 @@ async function captureOne(
       } catch {
         // kept as text
       }
-      detections.push({ width, scheme, exit: out.code, findings });
-      if (out.code !== 0 && out.code !== 2) {
-        const why = new TextDecoder().decode(out.stderr).trim().split("\n")[0];
-        throw new Error(`the detector could not scan: ${why}`);
-      }
       const ids = Array.isArray(findings)
         ? findings.map((f) =>
           String((f as { antipattern?: string }).antipattern ?? "?")
         )
         : [];
-      section.detector = out.code === 0
-        ? []
-        : ids.length
-        ? ids
-        : ["findings, see the JSON"];
+      const run: DetectRun = { width, scheme, exit: out.code, findings };
+      if (out.code === DETECT_CLEAN) {
+        section.detector = [];
+      } else if (out.code === DETECT_FINDINGS) {
+        section.detector = ids.length ? ids : ["findings, see the JSON"];
+      } else {
+        run.noScan = new TextDecoder().decode(out.stderr).trim().split("\n")[0];
+        section.detector = [`could not scan (exit ${out.code}): ${run.noScan}`];
+      }
+      detections.push(run);
     }
     if (keyboard) section.keyboard = await keyboardPass(page);
   } finally {
@@ -506,6 +516,14 @@ async function main(): Promise<number> {
       await Deno.stat(opts.storageState);
     } catch {
       console.error(`--storage-state: cannot read ${opts.storageState}`);
+      return 1;
+    }
+  }
+  if (opts.detect?.includes("/")) {
+    try {
+      await Deno.stat(opts.detect);
+    } catch {
+      console.error(`--detect: no launcher at ${opts.detect}`);
       return 1;
     }
   }
@@ -574,6 +592,13 @@ async function main(): Promise<number> {
     `Scale: ${scale}`,
     `Schemes: ${schemes.join(", ")}`,
   ];
+  for (const run of detections) {
+    if (run.noScan !== undefined) {
+      failures.push(
+        `${name} ${run.width} ${run.scheme}: the detector could not scan: ${run.noScan}`,
+      );
+    }
+  }
   if (opts.detect) {
     head.push(`Detector: ${name}.detector.json`);
     await Deno.writeTextFile(

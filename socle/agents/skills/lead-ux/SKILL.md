@@ -6,8 +6,9 @@ description: Lead a UX research in short rounds before any code, when a task tou
 # lead-ux — usage before technique
 
 The Architect runs it at step 2 of `.agents/workflow.md` ("Write or sharpen
-the spec"), before the spec leaves `draft`. It leaves its deliverables beside the spec, and those files
-are the memory: a round restarts from them, never from the session.
+the spec"), before the spec leaves `draft`. It leaves its deliverables
+beside the spec, and those files are the memory: a round restarts from
+them, never from the session.
 
 When `.agents/project.md` declares a screenshot command, it replaces the
 capture script; when it declares how to show a page to the human, that
@@ -86,10 +87,12 @@ the spec's file name without `.spec.md`.
   round-0/critique/as-it-is.md Impeccable's critique of the screen as it is
   round-<n>/directions.html    the directions page of round n
   round-<n>/directions/        each direction as its own page, unless it is an app route
-  round-<n>/captures/<slug>/   each direction on its own, at its own width, scale 1
-  round-<n>/critique/<slug>.md Impeccable's critique of each direction
+  round-<n>/captures/<slug>/   each direction on its own, at its own width, scale 1,
+                               with its report.md and <slug>.detector.json
+  round-<n>/critique/<slug>.md Impeccable's critique of each direction,
+                               and <slug>.after-fix.md after a fix
   round-<n>/feedback.md        the verbatim feedback of round n
-  round-<n>/eye/               the eye's set
+  round-<n>/eye/               the eye's set; hd/, the page at scale 2
   scripts/                     the generators and the capture runs
   data/                        the real data
   data/private/                the personal records
@@ -98,7 +101,7 @@ the spec's file name without `.spec.md`.
 | Deliverable | What it holds |
 |---|---|
 | **The survey** — `survey.md` | what the real data says, the screen as it is, *Asked for or placed*, *To keep*, what other products do; written before any direction is drawn, completed between rounds |
-| **The directions page** — `round-<n>/directions.html` | two to six directions side by side on the same real data, each its screen first, then one line with its name and idea, the rest folded; a field under each and one for the whole page, a copy button |
+| **The directions page** — `round-<n>/directions.html` | two to six directions side by side, four at most when Impeccable critiques them, on the same real data, each its screen first, then one line with its name and idea, the rest folded; a field under each and one for the whole page, a copy button |
 | **The critiques** — `round-<n>/critique/<slug>.md` | Impeccable's critique of each direction, when Impeccable is present; its questions are carried to the page |
 | **The verbatim feedback** — `round-<n>/feedback.md` | the human's words as said, the agent's reading beside each, then what the next round changes |
 
@@ -120,8 +123,7 @@ In git:
 ## Who does what
 
 - **The Architect** runs steps 1, 4, 5 and 6 at its own tier, and the
-  critiques: Impeccable's design review at its own tier, its detector and
-  browser pass at *mid*.
+  critiques, at the tiers step 4 gives.
 - **A researcher sub-agent** runs steps 2 and 3, at the Architect's tier,
   from [BRIEF.md](./BRIEF.md). It keeps the research out of the Architect's
   context. When its context grows, the drawing runs in a fresh session that
@@ -226,6 +228,8 @@ The Architect launches the researcher with the first-round brief of
 - Each direction has a target of its own: a self-contained page,
   `round-<n>/directions/<slug>.html`, or the app route it lives on. Its
   captures, at its own width, come from that target, never from the page.
+  `<slug>` is the direction's name in lower case, its words joined by
+  hyphens, as the capture script names the page's captures of it.
 - When the screen lives in a running app, the directions are built on the
   real route with the UI branch of the `prototype` skill
   (`.agents/skills/prototype/UI.md`).
@@ -283,7 +287,9 @@ The Architect launches the researcher with the first-round brief of
   again, on their own targets and with `--only` on the page, and a fresh
   eye looks at those alone, once per round. With Impeccable, each fixed
   direction is detected and critiqued again, into
-  `round-<n>/critique/<slug>.after-fix.md`.
+  `round-<n>/critique/<slug>.after-fix.md`; the new capture replaces
+  `<slug>.detector.json`, and the two critiques keep what each detector
+  pass found.
 
 *Done when:*
 
@@ -293,14 +299,18 @@ The Architect launches the researcher with the first-round brief of
 - the last eye marked every checklist item on every capture as clean, a
   defect with its position, or unverified;
 - every defect is fixed or written on the page as unverified;
-- with Impeccable, every direction has its critique, each fixed one its
+- with Impeccable, every direction has its critique — in a quick round,
+  every direction the detector or the report flagged — each fixed one its
   after-fix critique, and the page folds under each direction the
-  critique's score, its P0 and P1 lines and the link to its file.
+  critique's score, its P0 and P1 lines (Impeccable's blocking and major
+  findings) and the link to its file.
 
 ### 5. Show, then write the feedback — Architect
 
 - The page shows each direction's captures from
-  `round-<n>/captures/<slug>/`; nothing more is captured.
+  `round-<n>/captures/<slug>/`. For the human, capture the page at scale 2,
+  light and dark, into `round-<n>/eye/hd/` (the capture script, without
+  `--for-eye`), out of git with the eye's set.
 - Give the human the **absolute path** of `round-<n>/directions.html`, and
   open it when the session can: a browser tool of the host, or the
   system's `open` on the human's own machine.
@@ -344,6 +354,6 @@ and the spec carries it:
 - in Context, the choice and its reasons in the human's words;
 - in Architecture, the chosen direction cited by path: the
   `round-<n>/directions.html` path, the direction's name, its captures in
-  `round-<n>/captures/<slug>/`. A brief for the code cites its chosen direction by
-  path;
+  `round-<n>/captures/<slug>/`. A brief for the code cites its chosen
+  direction by path;
 - the workflow resumes at step 2's seams.

@@ -38,15 +38,17 @@ idea to weigh.
      impeccable, run its context command, and read reference/craft-floor.md
      and the mode file it names before any markup; draw by its rules, and
      run none of its own design flow (init, concept-seed, surface-brief,
-     live). Build <how many> directions on <which axes>, each on a target
-     of its own, filled with the real data, at phone and desktop width:
-     round-<n>/directions/<slug>.html, or the app route it lives on.
+     live, generate). Build <how many> directions on <which axes>, each
+     on a target of its own, filled with the real data, at phone and
+     desktop width: round-<n>/directions/<slug>.html, or the app route it
+     lives on.
  3.5 The directions page. Start from
      .agents/skills/lead-ux/templates/directions.html. Each direction
      shows its screen first, then one line, its name and its idea; folded
      under it: what it sacrifices, its "answers: …" line, the request it
-     answers and the gesture that follows it, or its "proposal" mark. Re-read the Asked for or placed table for each direction before
-     it removes, lightens or moves anything. Mark one direction preferred,
+     answers and the gesture that follows it, or its "proposal" mark.
+     Re-read the Asked for or placed table for each direction before it
+     removes, lightens or moves anything. Mark one direction preferred,
      with its reason in one line.
 
 4. The project's rules for mockups

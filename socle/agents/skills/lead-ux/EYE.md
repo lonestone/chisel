@@ -10,6 +10,9 @@ shared rule — the builder never opens a capture, a new sub-agent for each
 look — is `.agents/skills/visual-proof/SKILL.md`, "Looking: a fresh
 sub-agent".
 
+The look of a direction is its critique's, not the eye's: the eye checks
+only the defects a picture shows, in the checklist below.
+
 ## Cost
 
 - One pass per round, one sub-agent for every direction at once.
@@ -29,11 +32,11 @@ the two critique lines.
 ```
 You check captures of UI directions. You did not build them.
 Captures: <round-n/captures/>, one folder per direction, named
-<direction>-<width>-light.png.
+<slug>-<width>-light.png.
 The script's text reports: <each folder's report.md, and
 round-n/eye/report.md>.
 Each direction's look was critiqued; read its critique's P0 and P1 lines
-before you look. Critiques: <round-n/critique/>.
+(blocking, major) before you look. Critiques: <round-n/critique/>.
 Open every capture. For each one, go through the checklist below, item
 by item. Return a markdown table per capture:
 | Item | Clean / Defect / Unverified | Where (direction, area: top/middle/bottom, left/right) | What |
