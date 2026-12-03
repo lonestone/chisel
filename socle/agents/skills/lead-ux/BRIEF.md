@@ -51,8 +51,8 @@ idea to weigh.
 
 4. The project's rules for mockups
 <The rules the project keeps, or "none".>
-A rule of the human limits what is shown. It is never met by moving
-figures into prose.
+A rule of the human limits what is shown.
+It is never met by moving figures into prose.
 
 5. Where the files go, and done
 Files go in <Tasks>/<task-id>/ux/, laid out as in
@@ -83,8 +83,8 @@ The gist, in three lines:
 <line 2>
 <line 3>
 I name the problems, never the shape of the answer: no "try X instead".
-A rule of the human limits what is shown. It is never met by moving
-figures into prose.
+A rule of the human limits what is shown.
+It is never met by moving figures into prose.
 This round makes: <the combinations of what the human kept>, and one line
 on the page for what the human did not understand last time:
 <that line>.
