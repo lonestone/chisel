@@ -42,10 +42,10 @@ idea to weigh.
      of its own, filled with the real data, at phone and desktop width:
      round-<n>/directions/<slug>.html, or the app route it lives on.
  3.5 The directions page. Start from
-     .agents/skills/lead-ux/templates/directions.html. Under each
-     direction: its idea, what it sacrifices, its "answers: …" line, the
-     request it answers and the gesture that follows it, or its "proposal"
-     mark. Re-read the Asked for or placed table for each direction before
+     .agents/skills/lead-ux/templates/directions.html. Each direction
+     shows its screen first, then one line, its name and its idea; folded
+     under it: what it sacrifices, its "answers: …" line, the request it
+     answers and the gesture that follows it, or its "proposal" mark. Re-read the Asked for or placed table for each direction before
      it removes, lightens or moves anything. Mark one direction preferred,
      with its reason in one line.
 

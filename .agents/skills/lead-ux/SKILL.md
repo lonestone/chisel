@@ -98,7 +98,7 @@ the spec's file name without `.spec.md`.
 | Deliverable | What it holds |
 |---|---|
 | **The survey** — `survey.md` | what the real data says, the screen as it is, *Asked for or placed*, *To keep*, what other products do; written before any direction is drawn, completed between rounds |
-| **The directions page** — `round-<n>/directions.html` | two to six directions side by side on the same real data, each with its idea and what it sacrifices, a field under each and one for the whole page, a copy button |
+| **The directions page** — `round-<n>/directions.html` | two to six directions side by side on the same real data, each its screen first, then one line with its name and idea, the rest folded; a field under each and one for the whole page, a copy button |
 | **The critiques** — `round-<n>/critique/<slug>.md` | Impeccable's critique of each direction, when Impeccable is present; its questions are carried to the page |
 | **The verbatim feedback** — `round-<n>/feedback.md` | the human's words as said, the agent's reading beside each, then what the next round changes |
 
@@ -219,7 +219,8 @@ The Architect launches the researcher with the first-round brief of
   lightens or moves anything.
 - For an existing screen, "As it is" is the first column.
 - One direction is **preferred**, with its reason in one line.
-- The page says what it shows and what it does not show yet.
+- The page says what it shows and what it does not show yet, one line per
+  known limit.
 - The directions are built by generators in `ux/scripts/`, on the real
   data, and one command rebuilds every page.
 - Each direction has a target of its own: a self-contained page,
@@ -238,6 +239,9 @@ The Architect launches the researcher with the first-round brief of
   direction and `round-<n>/directions.html`;
 - every direction shows the real data and has its name, its idea, what it
   sacrifices, and its "answers:" line or its "proposal" mark;
+- each direction shows its screen first, then one line, its name and its
+  idea; the rest folds under it, closed; the page's known limits are one
+  line each;
 - exactly one direction is marked preferred, with its reason;
 - the page has a field under each direction, one for the whole page, and
   the copy button.
