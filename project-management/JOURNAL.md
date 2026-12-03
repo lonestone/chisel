@@ -5,6 +5,30 @@ ships.
 
 ---
 
+## 58. 2026-12-03 — lead-ux, round 2: Impeccable judges the look
+
+The skill's first real run, on Atlas, was rejected as text-heavy. Its
+brief had seeded a shape, the rules were met by moving figures into
+prose, Impeccable was optional and left no trace, and the page put four
+lines of text under each direction. Decisions 19 to 23 fix it:
+- Impeccable judges the look: its detector runs inside the capture
+  script, and its critique runs on each direction, at most four per
+  round, with one re-critique per fixed direction (the Owner's call);
+- without Impeccable every other step runs, and the page says the look
+  was not checked;
+- the briefs name the problems, never the shape of the answer;
+- the directions page shows the screens first, then one line;
+- the run's frictions are fixed: a `.gitignore` that keeps itself, a
+  capture behind a sign-in, scale-1 captures in git, the Deno path.
+
+A Sonnet Typist typed three commits; the Mason checked each criterion by
+a run or a grep and replayed the Atlas brief under the new rules. The
+round-2 review found two real gaps, both fixed: a detector that could not
+scan lost the rest of the report, and the human's scale-2 page capture
+had been dropped.
+
+---
+
 ## 57. 2026-11-27 — Usage before technique: the lead-ux skill
 
 On Pierrick's requests of 2026-11-20, an analysis now starts from usage.
