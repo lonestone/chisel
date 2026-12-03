@@ -12,6 +12,8 @@ The repo has the `lead-ux` skill in `.agents/skills/lead-ux/`, and its
 from usage when a task touches what a person sees or does and names its
 size, the Architect stops for the human after each round, and a brief for
 an analysis states the usage first and cites the chosen direction by path.
+When Impeccable is installed, the skill calls it to shape and judge the
+directions.
 
 ## Why
 
@@ -22,7 +24,9 @@ was not the builder's — was accepted at once. The skill carries its own
 researcher's brief, capture script and page template, so it needs nothing
 beyond Deno and Playwright, and it runs one quick round on a small request
 and none on a light change. A repo without it keeps coding screens from
-the technique up.
+the technique up. The first real run's directions were rejected as walls
+of text: nothing in its loop judged the look, so the skill now hands the
+look to Impeccable rather than to a checklist of its own.
 
 ## Applies When
 
@@ -43,11 +47,16 @@ the technique up.
    carry the reference's lines.
 3. **The discipline row.** Signal: the "Side lanes" table of
    `.agents/discipline.md` has no `lead-ux` row. Done when: it has it.
+4. **The Impeccable calls.** Signal: `.agents/skills/lead-ux/SKILL.md` does
+   not name `impeccable`. Done when: it names its critique and its
+   detector.
 
 ## Out of Scope
 
 - The browser: Playwright's browser is installed on the machine the first
   time the skill runs, by the command the script prints.
+- Impeccable itself: a plugin the human installs; without it the skill
+  says so and goes on.
 
 ## Reference Paths
 
@@ -59,6 +68,7 @@ the technique up.
 
 - `.agents/skills/lead-ux/SKILL.md` exists.
 - `.agents/workflow.md` names `lead-ux` in step 2.
+- `.agents/skills/lead-ux/SKILL.md` names `impeccable`.
 
 ## Record Result
 

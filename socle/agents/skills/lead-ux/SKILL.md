@@ -23,6 +23,26 @@ browser state the project provides. The file holds a live session: the
 skill points to it where the project keeps it and never copies it under
 `ux/`. A declared screenshot command that signs in still comes first.
 
+The look of a direction is Impeccable's to judge (the Claude Code plugin
+`impeccable:impeccable`): this skill names its commands and the files they
+write, and restates none of its criteria. Impeccable is present when the
+session can load the skill `impeccable` and `<impeccable> context` exits 0
+from the project's root; `<impeccable>` is `scripts/impeccable` in the
+folder of Impeccable's `SKILL.md`. A session that uses it loads the skill
+and runs `<impeccable> context` once. When that reports `NO_PRODUCT_MD`,
+the round goes on with the project as it is, and the Architect offers
+`/impeccable init` to the human once, in the round's message. None of
+Impeccable's own design flow runs here — no `init`, `concept-seed`,
+`surface-brief`, `live` or `generate`: the directions page and the round
+are this skill's.
+
+Without Impeccable — it is not installed, or the screen is one it cannot
+read, as a native one — every other step runs. The Architect says once, in
+the round's message, that no critique ran and that Impeccable installs from
+https://impeccable.style/docs/. The page's known limits carry the line
+"Look (hierarchy, density): not checked, no critique ran". No checklist of
+this skill takes the critique's place.
+
 ## Size first
 
 The Architect names the size in one line to the human, who can overrule it.
@@ -37,7 +57,8 @@ The Architect names the size in one line to the human, who can overrule it.
   - the Architect builds two or three proposals itself, on the real screen
     and its data, beside "As it is", one of them preferred;
   - it runs the capture script and reads its report; the eye runs only
-    when the report flags something;
+    when the report flags something; with Impeccable, the detector runs
+    too, and a critique on what it flags;
   - then step 5.
 
   When the answer shows that the request is bigger, the next round is a
@@ -62,9 +83,11 @@ the spec's file name without `.spec.md`.
   survey.md                    the survey
   survey-captures/             the screen as it is, at scale 1
   round-0/directions.html      the state of the place, for an existing screen
+  round-0/critique/as-it-is.md Impeccable's critique of the screen as it is
   round-<n>/directions.html    the directions page of round n
   round-<n>/directions/        each direction as its own page, unless it is an app route
   round-<n>/captures/<slug>/   each direction on its own, at its own width, scale 1
+  round-<n>/critique/<slug>.md Impeccable's critique of each direction
   round-<n>/feedback.md        the verbatim feedback of round n
   round-<n>/eye/               the eye's set
   scripts/                     the generators and the capture runs
@@ -76,6 +99,7 @@ the spec's file name without `.spec.md`.
 |---|---|
 | **The survey** — `survey.md` | what the real data says, the screen as it is, *Asked for or placed*, *To keep*, what other products do; written before any direction is drawn, completed between rounds |
 | **The directions page** — `round-<n>/directions.html` | two to six directions side by side on the same real data, each with its idea and what it sacrifices, a field under each and one for the whole page, a copy button |
+| **The critiques** — `round-<n>/critique/<slug>.md` | Impeccable's critique of each direction, when Impeccable is present; its questions are carried to the page |
 | **The verbatim feedback** — `round-<n>/feedback.md` | the human's words as said, the agent's reading beside each, then what the next round changes |
 
 The formats of the survey and the feedback are in
@@ -85,7 +109,8 @@ In git:
 
 - in: the survey, each feedback, each directions page and
   `round-<n>/directions/`, the generators, the anonymised data,
-  `survey-captures/` and `round-<n>/captures/`, all captures at scale 1;
+  `survey-captures/` and `round-<n>/captures/`, all captures at scale 1,
+  and the critiques;
 - out: `data/private/`, a record that names a person or holds a client's
   data, `round-<n>/eye/`, and any capture at scale 2. Each of those two
   folders holds a `.gitignore` of two lines, `*` then `!.gitignore`, so the
@@ -94,7 +119,9 @@ In git:
 
 ## Who does what
 
-- **The Architect** runs steps 1, 4, 5 and 6 at its own tier.
+- **The Architect** runs steps 1, 4, 5 and 6 at its own tier, and the
+  critiques: Impeccable's design review at its own tier, its detector and
+  browser pass at *mid*.
 - **A researcher sub-agent** runs steps 2 and 3, at the Architect's tier,
   from [BRIEF.md](./BRIEF.md). It keeps the research out of the Architect's
   context. When its context grows, the drawing runs in a fresh session that
@@ -108,7 +135,8 @@ In git:
 ## Taste
 
 Taste comes from the project: read what it keeps, such as its design
-notes, and every earlier `feedback.md`, before drawing.
+notes, and every earlier `feedback.md`, before drawing. Whoever draws loads
+Impeccable first, as step 3 says.
 
 ## The steps
 
@@ -135,6 +163,10 @@ into `ux/survey-captures/`) and fills the template's round-0 form into
 - its content block by block, as a table;
 - the usage problems, ranked blocking, major, minor;
 - the question *what must not move*.
+
+With Impeccable, the Architect also runs `/impeccable critique <the
+screen's URL or file>` as step 4 says, and keeps the report in
+`round-0/critique/as-it-is.md`, beside `round-0/feedback.md`.
 
 The page goes to the human as step 5 says, and the answer goes verbatim
 into `round-0/feedback.md`, per [SURVEY.md](./SURVEY.md).
@@ -172,8 +204,12 @@ The Architect launches the researcher with the first-round brief of
 
 ### 3. Directions — researcher
 
-- Two to six directions that differ on named axes — the grouping, the
-  density, how the supporting content shows, how one acts — never in colour
+- Whoever draws loads Impeccable, when present, runs `<impeccable>
+  context`, and reads `reference/craft-floor.md` and the mode file
+  `context` names, in Impeccable's folder, before any markup.
+- Two to six directions, four at most when Impeccable critiques them
+  (step 4), that differ on named axes — the grouping, how much shows at
+  once, how the supporting content shows, how one acts — never in colour
   alone.
 - Each is named in two or three words, never a letter. Under each go its
   idea, what it sacrifices, and "answers: …", the human's request it
@@ -211,12 +247,29 @@ The Architect launches the researcher with the first-round brief of
 - The free check comes first, and the script runs one run at a time:
   - each direction on its own target, `capture.ts <target>
     round-<n>/captures/<slug>/ --name <slug> --scale 1`, adding
-    `--storage-state <file>` behind a sign-in;
+    `--storage-state <file>` behind a sign-in and, with Impeccable,
+    `--detect <impeccable>`, whose findings go to `<slug>.detector.json`
+    beside the captures;
   - then the page, `capture.ts round-<n>/directions.html round-<n>/eye/
     --for-eye --each "[data-direction]"`, adding `--keyboard` when the
     usage says so, after writing `round-<n>/eye/.gitignore`, `*` then
     `!.gitignore`;
   - read each `report.md`, which is text.
+- **How many critiques.** One critique per direction, at most 4
+  directions in a round, and one re-critique of the fixed ones.
+- With Impeccable, the Architect then runs `/impeccable critique <target>`
+  on each direction, one after the other:
+  - its brief carries the human's words of every earlier `feedback.md`,
+    verbatim, and nothing else from this skill;
+  - its design review runs at the Architect's tier, its detector and
+    browser pass at *mid*;
+  - it ends with the line `Questions skipped: carried to the round's
+    directions page`; its questions stay in its file, and the blocking ones
+    join step 5's, so the round keeps one stop;
+  - its report goes to `round-<n>/critique/<slug>.md`, Impeccable's method
+    line on top.
+- In a quick round, only the detector runs; a direction its detector or
+  its report flags gets a critique.
 - Then one fresh eye at *mid* for every direction at once, briefed from
   [EYE.md](./EYE.md). In a quick round, the eye runs only when the report
   flags something.
@@ -224,7 +277,9 @@ The Architect launches the researcher with the first-round brief of
   sub-agent", holds: the agent that builds never opens a capture.
 - Fixes go to the researcher. Then only the fixed directions are captured
   again, on their own targets and with `--only` on the page, and a fresh
-  eye looks at those alone, once per round.
+  eye looks at those alone, once per round. With Impeccable, each fixed
+  direction is detected and critiqued again, into
+  `round-<n>/critique/<slug>.after-fix.md`.
 
 *Done when:*
 
@@ -233,7 +288,10 @@ The Architect launches the researcher with the first-round brief of
   the page, in what it does not show yet;
 - the last eye marked every checklist item on every capture as clean, a
   defect with its position, or unverified;
-- every defect is fixed or written on the page as unverified.
+- every defect is fixed or written on the page as unverified;
+- with Impeccable, every direction has its critique, each fixed one its
+  after-fix critique, and the page folds under each direction the
+  critique's score, its P0 and P1 lines and the link to its file.
 
 ### 5. Show, then write the feedback — Architect
 
@@ -243,8 +301,10 @@ The Architect launches the researcher with the first-round brief of
   open it when the session can: a browser tool of the host, or the
   system's `open` on the human's own machine.
 - Name the preferred direction and its reason.
-- Put the blocking questions first, each with its link into the page.
-- Say what the eye left unverified.
+- Put the blocking questions first, the page's and the critiques', each
+  with its link into the page.
+- Say what the eye left unverified and, without Impeccable, that no
+  critique ran.
 - The round stops there ("Where the work stops", `.agents/workflow.md`),
   except in one shot.
 - The human's answer — the markdown the page's button copied, or their own

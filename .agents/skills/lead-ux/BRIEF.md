@@ -21,6 +21,9 @@ Scope: <which screens: these, the flow, the whole section>.
 Kinds of question the human will answer: <quick choice, visual comparison,
 free text>.
 Usage: <the keyboard, the phone, touch, the mouse — when it matters>.
+The problems: <what goes wrong today, in the human's words>.
+I name the problems, never the shape of the answer: no head, no layout, no
+idea to weigh.
 
 3. What you do — research, not code in the repo
  3.1 The survey. Look at <kinds of product, named: those that solve the
@@ -31,9 +34,13 @@ Usage: <the keyboard, the phone, touch, the mouse — when it matters>.
  3.3 The real data. Take real records from <a demo or an anonymised copy>,
      never written to production, never invented. Read the data model; you
      may propose a change to it, said apart.
- 3.4 Directions really different. Build <how many> directions on <which
-     axes>, each a self-contained page filled with the real data, at phone
-     and desktop width.
+ 3.4 Directions really different. When Impeccable is there, load the skill
+     impeccable, run its context command, and read reference/craft-floor.md
+     and the mode file it names before any markup; draw by its rules, and
+     run none of its own design flow (init, concept-seed, surface-brief,
+     live). Build <how many> directions on <which axes>, each on a target
+     of its own, filled with the real data, at phone and desktop width:
+     round-<n>/directions/<slug>.html, or the app route it lives on.
  3.5 The directions page. Start from
      .agents/skills/lead-ux/templates/directions.html. Under each
      direction: its idea, what it sacrifices, its "answers: …" line, the
@@ -44,6 +51,8 @@ Usage: <the keyboard, the phone, touch, the mouse — when it matters>.
 
 4. The project's rules for mockups
 <The rules the project keeps, or "none".>
+A rule of the human limits what is shown. It is never met by moving
+figures into prose.
 
 5. Where the files go, and done
 Files go in <Tasks>/<task-id>/ux/, laid out as in
@@ -67,10 +76,15 @@ is gone, to a fresh one:
 
 ```
 Round <n+1>. Read <path of round-n/feedback.md> whole.
+What the human rejected, in their words:
+<quotes>
 The gist, in three lines:
 <line 1>
 <line 2>
 <line 3>
+I name the problems, never the shape of the answer: no "try X instead".
+A rule of the human limits what is shown. It is never met by moving
+figures into prose.
 This round makes: <the combinations of what the human kept>, and one line
 on the page for what the human did not understand last time:
 <that line>.

@@ -12,11 +12,14 @@
  *   deno run -A --no-config --no-lock .agents/skills/lead-ux/scripts/capture.ts \
  *     <url-or-file> <out-dir> [--widths 390,1280] [--each <css>] \
  *     [--only <name,name>] [--name <prefix>] [--for-eye] [--keyboard] \
- *     [--scale 1|2] [--storage-state <file>]
+ *     [--scale 1|2] [--storage-state <file>] [--detect <launcher>]
  *
  * `--scale` sets the device scale; `--for-eye` means scale 1 unless `--scale`
  * says otherwise. `--storage-state` loads a Playwright browser state file, a
  * signed-in session the project provides; it is read, never copied.
+ * `--detect <launcher>` runs Impeccable's detector (`<launcher> detect --cdp`)
+ * on each page as captured, through the same browser, and writes
+ * `<name>.detector.json` beside the report; its findings are not a failure.
  * When `deno` is not on the PATH, run `~/.deno/bin/deno`.
  *
  * The browser is installed once per machine:
@@ -50,6 +53,7 @@ interface Options {
   keyboard: boolean;
   scale?: number;
   storageState?: string;
+  detect?: string;
 }
 
 interface Section {
@@ -60,9 +64,24 @@ interface Section {
   below: string[];
   images: string[];
   keyboard?: string[];
+  detector?: string[];
 }
 
 class UsageError extends Error {}
+
+interface DetectRun {
+  width: number;
+  scheme: Scheme;
+  exit: number;
+  findings: unknown;
+}
+
+function freePort(): number {
+  const listener = Deno.listen({ hostname: "127.0.0.1", port: 0 });
+  const port = (listener.addr as Deno.NetAddr).port;
+  listener.close();
+  return port;
+}
 
 function parseArgs(args: string[]): Options {
   const positional: string[] = [];
@@ -74,6 +93,7 @@ function parseArgs(args: string[]): Options {
     "--name",
     "--scale",
     "--storage-state",
+    "--detect",
   ]);
   for (let i = 0; i < args.length; i++) {
     const arg = args[i];
@@ -127,6 +147,9 @@ function parseArgs(args: string[]): Options {
     keyboard: flags.has("--keyboard"),
     scale,
     storageState: typeof storageState === "string" ? storageState : undefined,
+    detect: typeof flags.get("--detect") === "string"
+      ? String(flags.get("--detect"))
+      : undefined,
   };
 }
 
@@ -324,6 +347,8 @@ async function captureOne(
   opts: Options,
   name: string,
   seen: Set<string>,
+  port: number | undefined,
+  detections: DetectRun[],
 ): Promise<Section> {
   const height = width < 600 ? 844 : 800;
   const context = await browser.newContext({
@@ -391,6 +416,42 @@ async function captureOne(
         section.files.push(file);
       }
     }
+    if (opts.detect && port) {
+      const out = await new Deno.Command(opts.detect, {
+        args: [
+          "detect",
+          "--json",
+          "--cdp",
+          String(port),
+          "--target",
+          page.url(),
+        ],
+        stdout: "piped",
+        stderr: "piped",
+      }).output();
+      const text = new TextDecoder().decode(out.stdout);
+      let findings: unknown = text;
+      try {
+        findings = JSON.parse(text);
+      } catch {
+        // kept as text
+      }
+      detections.push({ width, scheme, exit: out.code, findings });
+      if (out.code !== 0 && out.code !== 2) {
+        const why = new TextDecoder().decode(out.stderr).trim().split("\n")[0];
+        throw new Error(`the detector could not scan: ${why}`);
+      }
+      const ids = Array.isArray(findings)
+        ? findings.map((f) =>
+          String((f as { antipattern?: string }).antipattern ?? "?")
+        )
+        : [];
+      section.detector = out.code === 0
+        ? []
+        : ids.length
+        ? ids
+        : ["findings, see the JSON"];
+    }
     if (keyboard) section.keyboard = await keyboardPass(page);
   } finally {
     await context.close();
@@ -416,6 +477,14 @@ function renderReport(
     out.push("### Below the fold", "", list(s.below), "");
     out.push("### Images", "", list(s.images), "");
     if (s.keyboard) out.push("### Keyboard", "", list(s.keyboard), "");
+    if (s.detector) {
+      out.push(
+        "### Detector",
+        "",
+        s.detector.length ? list(s.detector) : "clean",
+        "",
+      );
+    }
   }
   if (failures.length) out.push("## Failures", "", list(failures), "");
   return out.join("\n");
@@ -443,9 +512,13 @@ async function main(): Promise<number> {
   const schemes: Scheme[] = opts.forEye ? ["light"] : ["light", "dark"];
   await Deno.mkdir(opts.outDir, { recursive: true });
 
+  const port = opts.detect ? freePort() : undefined;
+  const detections: DetectRun[] = [];
   let browser;
   try {
-    browser = await chromium.launch();
+    browser = await chromium.launch(
+      port ? { args: [`--remote-debugging-port=${port}`] } : {},
+    );
   } catch (e) {
     const message = (e as Error).message;
     if (/Executable doesn't exist|playwright install/i.test(message)) {
@@ -474,6 +547,8 @@ async function main(): Promise<number> {
               opts,
               name,
               seen,
+              port,
+              detections,
             ),
           );
         } catch (e) {
@@ -499,6 +574,13 @@ async function main(): Promise<number> {
     `Scale: ${scale}`,
     `Schemes: ${schemes.join(", ")}`,
   ];
+  if (opts.detect) {
+    head.push(`Detector: ${name}.detector.json`);
+    await Deno.writeTextFile(
+      `${opts.outDir}/${name}.detector.json`,
+      JSON.stringify(detections, null, 2) + "\n",
+    );
+  }
   await Deno.writeTextFile(
     `${opts.outDir}/report.md`,
     renderReport(head, sections, failures),

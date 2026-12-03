@@ -23,7 +23,8 @@ sub-agent".
 
 ## The brief
 
-The Architect fills it and sends it as it is.
+The Architect fills it and sends it as it is; without Impeccable, it drops
+the two critique lines.
 
 ```
 You check captures of UI directions. You did not build them.
@@ -31,6 +32,8 @@ Captures: <round-n/captures/>, one folder per direction, named
 <direction>-<width>-light.png.
 The script's text reports: <each folder's report.md, and
 round-n/eye/report.md>.
+Each direction's look was critiqued; read its critique's P0 and P1 lines
+before you look. Critiques: <round-n/critique/>.
 Open every capture. For each one, go through the checklist below, item
 by item. Return a markdown table per capture:
 | Item | Clean / Defect / Unverified | Where (direction, area: top/middle/bottom, left/right) | What |
@@ -49,11 +52,9 @@ Fixed, in this order. The keyboard is the script's `--keyboard` pass.
 2. *Tiny images*: an image, avatar or icon too small to read what it shows.
 3. *Text crushed at 390 px*: words broken letter by letter, a column
    narrower than a word, text over text.
-4. *Low contrast*: text or a control that barely stands out from its
-   background.
-5. *A lone half-width element*: one block at half width with nothing beside
+4. *A lone half-width element*: one block at half width with nothing beside
    it, where the row calls for a pair or the full width.
-6. *Overflow*: content cut at an edge, a horizontal scrollbar, checked
+5. *Overflow*: content cut at an edge, a horizontal scrollbar, checked
    against `report.md`.
 
 ## What comes back to the builder
