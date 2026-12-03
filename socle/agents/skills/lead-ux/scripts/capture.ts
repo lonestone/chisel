@@ -11,7 +11,13 @@
  * Usage:
  *   deno run -A --no-config --no-lock .agents/skills/lead-ux/scripts/capture.ts \
  *     <url-or-file> <out-dir> [--widths 390,1280] [--each <css>] \
- *     [--only <name,name>] [--name <prefix>] [--for-eye] [--keyboard]
+ *     [--only <name,name>] [--name <prefix>] [--for-eye] [--keyboard] \
+ *     [--scale 1|2] [--storage-state <file>]
+ *
+ * `--scale` sets the device scale; `--for-eye` means scale 1 unless `--scale`
+ * says otherwise. `--storage-state` loads a Playwright browser state file, a
+ * signed-in session the project provides; it is read, never copied.
+ * When `deno` is not on the PATH, run `~/.deno/bin/deno`.
  *
  * The browser is installed once per machine:
  *   deno run -A npm:playwright@1.65.1 install chromium
@@ -42,6 +48,8 @@ interface Options {
   name?: string;
   forEye: boolean;
   keyboard: boolean;
+  scale?: number;
+  storageState?: string;
 }
 
 interface Section {
@@ -59,7 +67,14 @@ class UsageError extends Error {}
 function parseArgs(args: string[]): Options {
   const positional: string[] = [];
   const flags = new Map<string, string | true>();
-  const withValue = new Set(["--widths", "--each", "--only", "--name"]);
+  const withValue = new Set([
+    "--widths",
+    "--each",
+    "--only",
+    "--name",
+    "--scale",
+    "--storage-state",
+  ]);
   for (let i = 0; i < args.length; i++) {
     const arg = args[i];
     if (!arg.startsWith("--")) {
@@ -88,6 +103,15 @@ function parseArgs(args: string[]): Options {
   if (only !== undefined && each === undefined) {
     throw new UsageError("--only needs --each");
   }
+  const scaleFlag = flags.get("--scale");
+  let scale: number | undefined;
+  if (scaleFlag !== undefined) {
+    scale = Number(scaleFlag);
+    if (scale !== 1 && scale !== 2) {
+      throw new UsageError("--scale takes 1 or 2");
+    }
+  }
+  const storageState = flags.get("--storage-state");
   return {
     target: positional[0],
     outDir: positional[1],
@@ -101,6 +125,8 @@ function parseArgs(args: string[]): Options {
       : undefined,
     forEye: flags.has("--for-eye"),
     keyboard: flags.has("--keyboard"),
+    scale,
+    storageState: typeof storageState === "string" ? storageState : undefined,
   };
 }
 
@@ -304,6 +330,7 @@ async function captureOne(
     viewport: { width, height },
     colorScheme: scheme,
     deviceScaleFactor: scale,
+    ...(opts.storageState ? { storageState: opts.storageState } : {}),
   });
   const page = await context.newPage();
   const section: Section = {
@@ -404,7 +431,15 @@ async function main(): Promise<number> {
   }
   const url = toUrl(opts.target);
   const name = slug(opts.name ?? "") || defaultName(url);
-  const scale = opts.forEye ? 1 : 2;
+  const scale = opts.scale ?? (opts.forEye ? 1 : 2);
+  if (opts.storageState) {
+    try {
+      await Deno.stat(opts.storageState);
+    } catch {
+      console.error(`--storage-state: cannot read ${opts.storageState}`);
+      return 1;
+    }
+  }
   const schemes: Scheme[] = opts.forEye ? ["light"] : ["light", "dark"];
   await Deno.mkdir(opts.outDir, { recursive: true });
 

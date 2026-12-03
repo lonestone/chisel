@@ -13,12 +13,12 @@ sub-agent".
 ## Cost
 
 - One pass per round, one sub-agent for every direction at once.
-- It sees the light phone and desktop captures at scale 1, the `--for-eye`
-  set, so four directions make eight images.
+- It sees each direction's light phone and desktop captures at scale 1,
+  from `round-<n>/captures/<slug>/`, so four directions make eight images.
 - Dark mode and the scale-2 captures are the human's; the eye sees them
   only when the report flags them.
 - After a fix, one re-look on the fixed directions only, captured again
-  with `--only`. What is still open goes to the human as unverified.
+  on their own targets. What is still open goes to the human as unverified.
 - In a quick round, no eye unless the report flags something.
 
 ## The brief
@@ -27,8 +27,10 @@ The Architect fills it and sends it as it is.
 
 ```
 You check captures of UI directions. You did not build them.
-Captures: <round-n/eye/ path>, named <name>-<direction>-<width>-light.png.
-The script's text report: <round-n/eye/report.md>.
+Captures: <round-n/captures/>, one folder per direction, named
+<direction>-<width>-light.png.
+The script's text reports: <each folder's report.md, and
+round-n/eye/report.md>.
 Open every capture. For each one, go through the checklist below, item
 by item. Return a markdown table per capture:
 | Item | Clean / Defect / Unverified | Where (direction, area: top/middle/bottom, left/right) | What |

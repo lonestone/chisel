@@ -15,6 +15,14 @@ replaces giving the path. What the declared command does not capture or
 report — a local page, a direction on its own, the keyboard — the skill's
 script still does.
 
+The capture script runs with `deno run -A --no-config --no-lock
+.agents/skills/lead-ux/scripts/capture.ts …`. When `deno` is not found, run
+`~/.deno/bin/deno`; with neither, install Deno (https://deno.com). A screen
+behind a sign-in is captured with `--storage-state <file>`, a Playwright
+browser state the project provides. The file holds a live session: the
+skill points to it where the project keeps it and never copies it under
+`ux/`. A declared screenshot command that signs in still comes first.
+
 ## Size first
 
 The Architect names the size in one line to the human, who can overrule it.
@@ -52,11 +60,12 @@ the spec's file name without `.spec.md`.
 ```
 <Tasks>/<task-id>/ux/
   survey.md                    the survey
-  survey-captures/             the screen as it is, at scale 2
+  survey-captures/             the screen as it is, at scale 1
   round-0/directions.html      the state of the place, for an existing screen
   round-<n>/directions.html    the directions page of round n
+  round-<n>/directions/        each direction as its own page, unless it is an app route
+  round-<n>/captures/<slug>/   each direction on its own, at its own width, scale 1
   round-<n>/feedback.md        the verbatim feedback of round n
-  round-<n>/captures/          what the page shows
   round-<n>/eye/               the eye's set
   scripts/                     the generators and the capture runs
   data/                        the real data
@@ -74,12 +83,14 @@ The formats of the survey and the feedback are in
 
 In git:
 
-- in: the survey, each feedback, each directions page, the generators, the
-  anonymised data, `survey-captures/` and `round-<n>/captures/`;
+- in: the survey, each feedback, each directions page and
+  `round-<n>/directions/`, the generators, the anonymised data,
+  `survey-captures/` and `round-<n>/captures/`, all captures at scale 1;
 - out: `data/private/`, a record that names a person or holds a client's
-  data, and `round-<n>/eye/`. Each of those two folders holds a
-  `.gitignore` with `*`. Steps 2 and 4 write those two files and touch no
-  other ignore file.
+  data, `round-<n>/eye/`, and any capture at scale 2. Each of those two
+  folders holds a `.gitignore` of two lines, `*` then `!.gitignore`, so the
+  file keeps itself. Steps 2 and 4 write those two files and touch no other
+  ignore file.
 
 ## Who does what
 
@@ -116,7 +127,7 @@ A quote attributed to the human is checked at its source before it is
 written. No research before the yes.
 
 For an existing screen, **round 0** follows the yes. The Architect captures
-the screen as it is (`.agents/skills/lead-ux/scripts/capture.ts`, scale 2,
+the screen as it is (`.agents/skills/lead-ux/scripts/capture.ts`, `--scale 1`,
 into `ux/survey-captures/`) and fills the template's round-0 form into
 `round-0/directions.html`. That page has one column, "As it is":
 
@@ -145,8 +156,8 @@ The Architect launches the researcher with the first-round brief of
 
 - gathers the real records the screen will show, from a demo or an
   anonymised copy, never written to production;
-- writes `ux/data/private/.gitignore` with `*` before any record goes
-  there;
+- writes `ux/data/private/.gitignore`, `*` then `!.gitignore`, before any
+  record goes there;
 - finds prior art the way `.agents/skills/research/SKILL.md` says;
 - writes `survey.md` from [SURVEY.md](./SURVEY.md), *To keep* carried over
   from round 0.
@@ -175,6 +186,9 @@ The Architect launches the researcher with the first-round brief of
 - The page says what it shows and what it does not show yet.
 - The directions are built by generators in `ux/scripts/`, on the real
   data, and one command rebuilds every page.
+- Each direction has a target of its own: a self-contained page,
+  `round-<n>/directions/<slug>.html`, or the app route it lives on. Its
+  captures, at its own width, come from that target, never from the page.
 - When the screen lives in a running app, the directions are built on the
   real route with the UI branch of the `prototype` skill
   (`.agents/skills/prototype/UI.md`).
@@ -194,20 +208,27 @@ The Architect launches the researcher with the first-round brief of
 
 ### 4. The eye — Architect
 
-- The free check comes first: run the capture script with `--for-eye` and
-  `--each "[data-direction]"`, adding `--keyboard` when the usage says so,
-  into `round-<n>/eye/`, after writing its `.gitignore` with `*`, and read `report.md`, which is text.
+- The free check comes first, and the script runs one run at a time:
+  - each direction on its own target, `capture.ts <target>
+    round-<n>/captures/<slug>/ --name <slug> --scale 1`, adding
+    `--storage-state <file>` behind a sign-in;
+  - then the page, `capture.ts round-<n>/directions.html round-<n>/eye/
+    --for-eye --each "[data-direction]"`, adding `--keyboard` when the
+    usage says so, after writing `round-<n>/eye/.gitignore`, `*` then
+    `!.gitignore`;
+  - read each `report.md`, which is text.
 - Then one fresh eye at *mid* for every direction at once, briefed from
   [EYE.md](./EYE.md). In a quick round, the eye runs only when the report
   flags something.
 - The rule of `.agents/skills/visual-proof/SKILL.md`, "Looking: a fresh
   sub-agent", holds: the agent that builds never opens a capture.
 - Fixes go to the researcher. Then only the fixed directions are captured
-  again (`--only`), and a fresh eye looks at those alone, once per round.
+  again, on their own targets and with `--only` on the page, and a fresh
+  eye looks at those alone, once per round.
 
 *Done when:*
 
-- the last `report.md` shows no overflow, no console error and, with
+- the last reports show no overflow, no console error and, with
   `--keyboard`, no control the Tab key misses — or each one is written on
   the page, in what it does not show yet;
 - the last eye marked every checklist item on every capture as clean, a
@@ -216,8 +237,8 @@ The Architect launches the researcher with the first-round brief of
 
 ### 5. Show, then write the feedback — Architect
 
-- Capture the page at scale 2 into `round-<n>/captures/` (the capture
-  script, without `--for-eye`).
+- The page shows each direction's captures from
+  `round-<n>/captures/<slug>/`; nothing more is captured.
 - Give the human the **absolute path** of `round-<n>/directions.html`, and
   open it when the session can: a browser tool of the host, or the
   system's `open` on the human's own machine.
@@ -259,6 +280,6 @@ and the spec carries it:
 - in Context, the choice and its reasons in the human's words;
 - in Architecture, the chosen direction cited by path: the
   `round-<n>/directions.html` path, the direction's name, its captures in
-  `round-<n>/captures/`. A brief for the code cites its chosen direction by
+  `round-<n>/captures/<slug>/`. A brief for the code cites its chosen direction by
   path;
 - the workflow resumes at step 2's seams.
