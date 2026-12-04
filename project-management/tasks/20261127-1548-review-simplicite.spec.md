@@ -9,16 +9,71 @@
 > the Architect's proposal; the answers may move it.
 
 **Q1 · How much do we write for the Architect's judgement?** The analysis
-below finds that nothing in the workflow asks the Architect to judge the
-code it builds on, and that two sentences make a brief's wording law.
+below ("Why Chisel stacks instead of judging") finds that nothing in the
+workflow asks the Architect to judge the code it builds on, and that two
+sentences turn a brief's wording into a decision of the human.
 
-- **A (recommended).** Change the role and remove what pushes to
-  conformity, add almost nothing: the Architect's row says it is the
-  technical lead; step 2 says a clear request skips the interview, not the
-  judgement; the spec's Architecture says, in one or two lines, what the
-  task builds on and against which model; a proposed refactor is a decision
-  for the human. About ten lines changed in `workflow.md`, one in the spec
-  template, one in `reference.md`. Replaces draft PR lonestone/chisel#12.
+- **A (recommended).** Give the Architect its role back, and rewrite the
+  sentences that push to conformity; add almost nothing. Five sentences
+  change, shown here as they read today and as they would read:
+
+  **1. Who the Architect is** — the roles table at the top of
+  `workflow.md`, the Architect's row.
+
+  > **Today:** Reads the task, writes or sharpens the spec, launches a
+  > Mason and talks with it, reads and corrects the plan, rules on what
+  > the Mason reports, brings the key questions to the human.
+  >
+  > **Proposed:** The technical lead. Reads the task and the code it
+  > builds on, judges both against the repo's model, and proposes a
+  > refactor when the request would build on code that should change.
+  > Writes or sharpens the spec, launches a Mason and talks with it, reads
+  > and corrects the plan, rules on what the Mason reports, brings the key
+  > questions to the human.
+
+  **2. Writing the spec of a clear task** — `workflow.md`, the step where
+  the Architect writes the spec ("2. Write or sharpen the spec").
+
+  > **Today:** When the task arrives clear — a well-written issue, a clear
+  > request — write the spec document from it, with no interview: […]
+  >
+  > **Proposed:** When the task arrives clear — a well-written issue, a
+  > clear request — write the spec document from it, with no interview
+  > but not without judgement: read first the code the task builds on and
+  > the repo's model. A refactor you find needed goes into the spec as a
+  > decision for the human, with its size, its risk and what the task
+  > costs without it. A transitional path (two implementations, a kept
+  > port) says what ends it. […]
+
+  **3. Whose decisions a spec carries** — `reference.md`, "Zone
+  ownership".
+
+  > **Today:** the Architect approves one written from a clear task, and
+  > then the zones carry the task's own decisions, which are the human's.
+  >
+  > **Proposed:** the Architect approves one written from a clear task,
+  > and then the zones carry the task's own decisions, which are the
+  > human's: the human's words, not the wording of a brief that relays
+  > them. A design constraint the human did not state is the Architect's
+  > to judge.
+
+  **4. What the spec shows the human** — the spec template, section
+  Architecture.
+
+  > **Today:** **System design:** <how pieces relate>. […]
+  >
+  > **Proposed:** **System design:** <how pieces relate>. What the task
+  > keeps of the code in place, and why; where it departs from the repo's
+  > model, and why. […]
+
+  **5. The rule every sub-agent brief carries** — `workflow.md`,
+  "Sub-agents".
+
+  > **Today:** reuse existing code rather than copy it;
+  >
+  > **Proposed:** copy no code: reuse what follows the repo's model;
+
+  Replaces draft PR lonestone/chisel#12, whose one line is sentence 1.
 - **B.** The role line alone, PR #12 as it stands. Cheapest, but nothing
   removes the two sentences that turn a brief into law, and nothing in the
   spec shows the human what was kept and why.
@@ -208,29 +263,17 @@ Architect and the reviewers judge the code after.
 
 **The Architect (workflow.md, reference.md, the spec template).**
 
-- *Its row*, replacing PR #12's line: « The technical lead. Reads the task
-  and the code it builds on, judges both against the repo's model, writes
-  or sharpens the spec, and proposes a refactor when the request would
-  build on code that should change. Launches a Mason… » (the rest as now).
-- *Step 2*: « with no interview » becomes « with no interview, but not
-  without judgement: read the code the task builds on and the repo's
-  model first ». A refactor the Architect finds needed goes into the spec as
-  a decision for the human, with its size, its risk and what the task costs
-  without it; a transitional path carries what ends it.
-- *Zone ownership*: « the zones carry the task's own decisions, which are
-  the human's » gains « — the human's words, not the wording of a brief
-  that relays them: a design constraint the human did not state is the
-  Architect's to judge ».
-- *The spec template's Architecture*: one more sentence: « What the task
-  keeps of the code in place, and why; where it departs from the repo's
-  model, and why. »
-- *The common brief rule* « reuse existing code rather than copy it »
-  becomes « copy no code: reuse what follows the repo's model ».
-- *Step 6*: a finding the Mason keeps is listed in its close report with
-  its reason, and the Architect rules on it at "After the close". A
-  finding whose source is the spec goes to the Architect, who rules or
-  brings it to the human; the Mason does not simplify against the spec on
-  its own.
+- The five sentences of Q1 A, before and after.
+- *The findings the Mason keeps* — `workflow.md`, "6. Review — Mason".
+
+  > **Today:** Write the findings in the work document; fix each one or
+  > answer it there.
+  >
+  > **Proposed:** Write the findings in the work document; fix each one or
+  > answer it there. A finding you keep, and one whose source is the spec,
+  > go to the Architect in your close report, with your reason; the
+  > Architect rules, or brings it to the human. Never simplify against the
+  > spec on your own.
 
 **The review (the `code-review` skill).**
 
