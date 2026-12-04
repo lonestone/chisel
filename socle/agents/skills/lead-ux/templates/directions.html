@@ -22,7 +22,7 @@
 
   <article class="direction" id="d-<slug>" data-direction="<name>" data-preferred>
     <div class="frame">
-      <a href="directions/<slug>.html"><picture>
+      <a class="wide" href="directions/<slug>.html"><picture>
         <source media="(prefers-color-scheme: dark)" srcset="captures/<slug>/<slug>-1280-dark.png">
         <img src="captures/<slug>/<slug>-1280-light.png" alt="<name>, 1280 px">
       </picture></a>
@@ -50,10 +50,9 @@
 
   - The frame shows the direction's own captures, taken on its own target
     at its own width; each links to that target: its file under
-    directions/, or the app route's URL. The 1280 picture comes first, the
-    390 one second: under 40rem the line moves above the frame and the
-    first picture is hidden, so a phone shows the name, then the phone
-    picture alone.
+    directions/, or the app route's URL. The 1280 picture's link carries
+    class="wide": under 40rem the line moves above the frame and a.wide is
+    hidden, so a phone shows the name, then the phone picture alone.
   - data-preferred, span.tag and p.preferred go on one article only, the
     preferred one. A direction no request names carries
     <p class="answers">proposal — no request names it yet</p>.
@@ -61,7 +60,8 @@
   - "As it is" comes first for an existing screen:
     <article class="direction as-it-is" id="d-as-it-is"
       data-direction="as-it-is">, its frame holding the captures of
-    ../survey-captures/, with no preferred mark and no "answers" line.
+    ../survey-captures/ in the same order, its 1280 link with class="wide",
+    then its line, with no preferred mark and no "answers" line.
   - Round 0 ({{round}} set to 0) holds only the "As it is" article. Its
     audit tables go in its details, and a field
     <textarea data-for="to-keep"> labelled "What must not move" follows.
@@ -115,7 +115,7 @@
     .direction { display: flex; flex-direction: column; }
     .line { order: -1; margin: 0 0 .5rem; }
     .frame { grid-template-columns: 1fr; }
-    .frame a:first-child { display: none; }
+    .frame a.wide { display: none; }
   }
   .frame img {
     display: block; width: 100%; height: auto; max-height: 36rem;
