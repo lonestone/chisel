@@ -101,7 +101,7 @@ the spec's file name without `.spec.md`.
 | Deliverable | What it holds |
 |---|---|
 | **The survey** — `survey.md` | what the real data says, the screen as it is, *Asked for or placed*, *To keep*, what other products do; written before any direction is drawn, completed between rounds |
-| **The directions page** — `round-<n>/directions.html` | two to six directions side by side, within step 4's critique cap when Impeccable critiques them, on the same real data, each its screen first, then one line with its name and idea, the rest folded; a field under each and one for the whole page, a copy button |
+| **The directions page** — `round-<n>/directions.html` | the round's directions side by side (step 4), on the same real data, each its screen first, then one line with its name and idea, the rest folded; a field under each and one for the whole page, a copy button |
 | **The critiques** — `round-<n>/critique/<slug>.md` | Impeccable's critique of each direction, when Impeccable is present; its questions are carried to the page |
 | **The verbatim feedback** — `round-<n>/feedback.md` | the human's words as said, the agent's reading beside each, then what the next round changes |
 
@@ -209,8 +209,7 @@ The Architect launches the researcher with the first-round brief of
 - Whoever draws loads Impeccable, when present, runs `<impeccable>
   context`, and reads `reference/craft-floor.md` and the mode file
   `context` names, in Impeccable's folder, before any markup.
-- Two to six directions, within step 4's critique cap when Impeccable
-  critiques them, that differ on named axes — the
+- The round's directions (step 4) differ on named axes — the
   grouping, how much shows at once, how the supporting content shows, how
   one acts — never in colour alone.
 - Each is named in two or three words, never a letter. Under each go its
@@ -264,9 +263,9 @@ The Architect launches the researcher with the first-round brief of
     usage says so, after writing `round-<n>/eye/.gitignore`, `*` then
     `!.gitignore`;
   - read each `report.md`, which is text.
-- **How many critiques.** One critique per direction, at most four
-  directions per part of the screen — a screen in several parts counts
-  its cap part by part — and one re-critique of the fixed ones.
+- **How many directions, how many critiques.** Two to six directions per
+  part of the screen, so up to twelve on a screen in three parts, each
+  critiqued once, and the fixed ones once more.
 - With Impeccable, the Architect then runs `/impeccable critique <target>`
   on each direction, one after the other:
   - its brief carries the human's words of every earlier `feedback.md`,

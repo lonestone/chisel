@@ -18,7 +18,7 @@ only the defects a picture shows, in the checklist below.
 - One pass per round, one sub-agent for every direction at once.
 - It sees each direction's light phone and desktop captures at scale 1,
   from `round-<n>/captures/<slug>/`, so each direction makes two images.
-  The critique cap counts per part of the screen (SKILL.md step 4); the
+  The directions count per part of the screen (SKILL.md step 4); the
   eye still runs once per round, over every part's directions.
 - Dark mode and the scale-2 captures are the human's; the eye sees them
   only when the report flags them.
