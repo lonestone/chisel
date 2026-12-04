@@ -1,6 +1,53 @@
-# Code review: a third axis, Simplicity — the simplest code, in the shape the codebase already uses
+# Judge the design, not only its conformity: the Architect as technical lead, and a Simplicity axis in the review
 
-**Status:** draft — waits on Pierrick's answers to the four open questions
+**Status:** draft — waits on Pierrick's answers to the three questions below
+
+---
+
+> ❓ **QUESTIONS FOR PIERRICK** — the Architect cannot settle these alone.
+> Each comes with its options and a recommendation. The rest of the spec is
+> the Architect's proposal; the answers may move it.
+
+**Q1 · How much do we write for the Architect's judgement?** The analysis
+below finds that nothing in the workflow asks the Architect to judge the
+code it builds on, and that two sentences make a brief's wording law.
+
+- **A (recommended).** Change the role and remove what pushes to
+  conformity, add almost nothing: the Architect's row says it is the
+  technical lead; step 2 says a clear request skips the interview, not the
+  judgement; the spec's Architecture says, in one or two lines, what the
+  task builds on and against which model; a proposed refactor is a decision
+  for the human. About ten lines changed in `workflow.md`, one in the spec
+  template, one in `reference.md`. Replaces draft PR lonestone/chisel#12.
+- **B.** The role line alone, PR #12 as it stands. Cheapest, but nothing
+  removes the two sentences that turn a brief into law, and nothing in the
+  spec shows the human what was kept and why.
+- **C.** A checklist for the Architect before it writes (read the model,
+  list the ports, count the paths…). Rejected by the analysis itself: it is
+  one more directive, the kind Pierrick says makes the models dumber.
+
+**Q2 · The review: a third axis, or Standards widened?**
+
+- **A (recommended).** A third axis, **Simplicity**, a third fresh
+  sub-agent. Its source of truth is the repo's model and the code, not the
+  written rules nor the spec, and it may say the spec is too heavy. About
+  two thirds more on the cost of a review (section "Cost").
+- **B.** Standards widened with the two questions. No extra sub-agent, but
+  read against the written rules again, which is where the hole came from:
+  at Olympe's `ecran-base`, the Standards axis pushed the wrong way.
+
+**Q3 · Where the repo's model is declared.** The review and the Architect
+both need "the way the repo does it". The neighbouring code is not it: at
+`ecran-base` the code in place was the wrong model.
+
+- **A (recommended).** The reference line the task `chisel-revue-experts`
+  adds to `.agents/project.md` (`boilerplate`, `standards: <paths>`, or
+  nothing), one line read by three readers: the Architect, the Simplicity
+  axis, the expert review. This task then waits on that one, or ships the
+  line itself if it lands first.
+- **B.** A line of this task's own. Independent, but two lines for one fact.
+- **C.** No line: the reviewer reads `AGENTS.md` and the docs and guesses
+  the model. No dependency, but the model is guessed at each review.
 
 ---
 
@@ -8,188 +55,305 @@
 
 ## Context
 
-Pierrick, 27/11, relayed by Olympe: « il faudrait peut-être faire passer à
-Prométhée le fait que les reviews doivent poser la question de : est-ce que
-c'est simple, et est-ce que ça respecte la façon de faire de la codebase
-existante. Effectivement, peut-être moins ancré dans les specs, parce que là
-c'est un trou dans la raquette. »
+The same hole, seen five times in a week. Each time the workflow ran to the
+letter, the code review was green, and the human found the design wrong.
 
-What happened. Olympe's API step 2 (19,227 lines, pull requests closed
-without merge) ran the `code-review` skill on every lot, with its two axes.
-**Standards** judges the diff against the written rules and a baseline of
-Fowler smells. **Spec** judges it against the spec, and the spec itself
-carried the complexity. Nothing asked whether the code had the shape of the
-modules already there, or whether it was the simplest that does the job.
-The same day, in his crit review of Olympe pull request #143, Pierrick
-wrote « T'as plein de types et tout, ça me paraît tellement compliqué » and
-« tu as écrit un million de tests ».
+- **Olympe, API step 2** (27/11). 19,227 lines, pull requests closed
+  without merge. Standards judged the written rules, Spec judged conformity
+  to a spec that carried the complexity. Pierrick, in crit on Olympe #143:
+  « T'as plein de types et tout, ça me paraît tellement compliqué », « tu
+  as écrit un million de tests ». Then: « les reviews doivent poser la
+  question de : est-ce que c'est simple, et est-ce que ça respecte la façon
+  de faire de la codebase existante. […] peut-être moins ancré dans les
+  specs, parce que là c'est un trou dans la raquette. »
+- **music-downloader #100** (27/11). A doc listing states, endpoints and
+  screens line by line; Pierrick saw it, the review did not: « elle doit
+  expliquer comment ça se passe, comment ça marche, avec peut-être des
+  diagrammes de flow pour les choses compliquées, but it doesn't
+  re-explicate the code ».
+- **music-downloader #102** (28/11). The MikroORM snapshot had not moved
+  since 05/08 while fifty migrations were written by hand. A file that does
+  not change is not in a diff, so no review saw it: « comment les agents de
+  review ont pu lasiser passer ça ? » He wants no CI check: « il devrait
+  voir qu'il y a une migration and migration sort of snapshot modified,
+  it's not normal. […] It's not the point to de faire aussio
+  complicated. »
+- **Olympe, `ecran-base`, PR #170** (29/11). The code took the old code's
+  shape instead of the boilerplate's: TypeScript interfaces beside the
+  service instead of Zod schemas in `contracts/`, a batch id as a free
+  string copied in three places, free-function modules instead of
+  injectable services, ports kept from the vault's old CLI, rules ported
+  « presque ligne à ligne » from the vault's scripts. The spec said « Keep
+  the screen's ports. Swapping the two book implementations is the
+  smallest change that leaves the page […] untouched », and named neither
+  the repo's example module (`example/posts/`) nor its backend guide; the
+  task ran in one shot and the plan was approved on its migrations alone.
+  Standards saw a duplication and had it fixed by one more free-function
+  module, licensed by a line of the repo's general guide (« avoid
+  classes ») that contradicts its backend guide; Spec confirmed the spec.
+  Pierrick, in crit: « J'espère que tu ne t'aies pas trop basé sur
+  l'existant — p-e loin d'être propre — et que tu as bien pensé
+  l'architecture », then in the pane: « On avait réussi à ne pas retomber
+  dans ce piège. Et clairement la review ne gère pas ça bien (le drift). »
+  The rework that was merged says: « Designed fresh from
+  `apps/api/src/modules/example/posts/` and the backend guidelines, not
+  from the existing code. »
+- **Olympe, task tool, PRs #183 to #188** (3/12). A precise spec asked for
+  two task stores (Beads and the table) to keep a way back; reviews saw the
+  raw SQL, the façade service, the triple naming, and the Masons kept each
+  « on purpose », with a reason nobody judged. Pierrick: « une spec quand
+  même assez précise, des règles qui ont été respectées mais qui n'auraient
+  peut-être pas dû l'être. » The case file is in the vault, « 2026-12-03 -
+  Outil de tâches, cas d'étude de complexité ».
+- **Olympe, 4/12.** A brief said to change as few lines as possible; Beads and the
+  table ran side by side for seven slices. Pierrick: « T'es pas là pour
+  maintenir du code de merde, t'es là pour refactor le code de merde »,
+  « [les architects] devraient lutter contre ton brief s'ils considèrent
+  que ce n'est pas bien », and, on how: « j'ai jamais dit que je voulais
+  une seule ligne. Je voulais que tu réfléchisses », « Plus notre harness
+  est directif, plus on peut avoir ce genre de frustration, parce que ça
+  rend les modèles plus débiles. »
 
-The wisdom Pierrick pointed to the same day is « Cognitive load is what
-matters » (https://github.com/zakirullin/cognitive-load): reduce the load
-above what the task itself demands; « familiarity is not the same as
-simplicity »; « a little copying is better than a little dependency »; and a
-newcomer's confusion as the measure of the code. A fresh reviewer is that
-newcomer.
+## Why Chisel stacks instead of judging
+
+Read in `workflow.md`, `reference.md` and `discipline.md` as they are on
+`main`. Each sentence below is right for what it was written for; together
+they leave one gap.
+
+1. **Nobody in the chain is asked to judge the design.** The Architect's
+   row "reads the task, writes or sharpens the spec"; step 2 says that when
+   the task arrives clear, the Architect writes the spec « with no
+   interview ». Nothing asks it to look at the code the task builds on, or
+   at the repo's model, before writing. The charter calls it « the project
+   lead »; the workflow gives it a clerk's verbs.
+2. **A brief's wording becomes the human's decision.** `reference.md`,
+   "Zone ownership": the Architect approves a spec written from a clear
+   task, « and then the zones carry the task's own decisions, which are the
+   human's ». `discipline.md`, rule 3: « 🧑 zones are law ». So a design
+   constraint a secondmate wrote in a brief (change as few lines as possible,
+   keep the ports) reaches the spec as a human decision, and every role
+   below is bound to it.
+3. **Every role below the spec is built for fidelity.** The Mason stops when
+   « pushed outside the approved plan »; the Typist « decides nothing »;
+   « reality that contradicts the spec is reported ». That is right: the
+   cheap tiers must not redesign. But it means the design is exactly as
+   good as the spec, and nothing judges the spec but the human.
+4. **The code in place is the default model.** The common brief rule
+   « reuse existing code rather than copy it » is about duplication, but
+   read by a model it says: build on what is there. A refactor appears only
+   as an incident « met while coding », reported while « the work goes on ».
+5. **The review judges conformity, twice.** Standards judges the written
+   rules one by one, Spec judges the spec. When the spec carries the
+   complexity, both are green. Rules read one by one also contradict each
+   other (at `ecran-base`, the general guide's « avoid classes » against
+   the backend guide's service per feature), and the reviewer picks one; an example module, read whole,
+   does not. A finding the Mason keeps, « on purpose », is answered in the
+   work document, and no one rules on the answer: at `ecran-base`, « the
+   idempotency key is the identity » dismissed the rule on UUIDs and audit
+   fields.
+6. **Files that should have changed are invisible.** A reviewer reads a
+   diff; a missing change has no hunk.
+
+**What this says to change.** Not more rules: points 1 to 4 are fixed by
+giving the Architect its role back and removing the two sentences that
+turn a wording into law. Points 5 and 6 need the review to ask a question it
+does not ask today. Pierrick's « réfléchis » applies to the Architect; the
+reviewers get a short brief, as their peers have.
+
+**Where the judgement stops.** An Architect that refactors everything, or
+never delivers, fails the other way. The limit:
+
+- it judges what the task builds on, not the whole repo; the rest it notes
+  for a task of its own, or for the expert review;
+- it proposes, the human decides: a refactor goes in the spec with its size,
+  its risk and what the task costs without it, as a question for the human;
+- the request's intent stays; contesting is not leaving the scope, nor
+  overriding a go;
+- a transitional path (two implementations, a kept port, « the time to
+  switch ») is written with what ends it: a date, a task, a condition.
+
+**Smallest is not simplest.** The smallest change is judged on the diff;
+the simplest on the code after it: what the next reader must hold in mind.
+A small diff that leaves two ways of doing one thing is not simple. The
+Architect and the reviewers judge the code after.
 
 ## Scope
 
 **Included:**
-- A third axis in the `code-review` skill, **Simplicity**, run as a third
-  fresh sub-agent in parallel with the other two. It asks two questions:
-  is this the simplest code that does the job, and does it follow the way
-  the existing code already does it?
-- A bounded method for the reviewer to find "the way the code already does
-  it" without reading the whole repo.
-- A finding format that always carries the simpler version, and says
-  whether the complexity comes from the code or from the spec.
-- The route of a finding that comes from the spec: to the Architect, never
-  fixed by the Mason on its own (step 6 of `workflow.md`).
-- The axis's reasons in `methodology.md`, and the intention that ships the
-  change to equipped repos.
+- `workflow.md`: the Architect's row, step 2, the common brief rule on
+  reusing code, step 6's kept findings, step 2's spec line (see "The
+  changes").
+- `reference.md`, "Zone ownership": a design constraint the human did not
+  state is not the human's decision.
+- The spec template: one line in Architecture.
+- The `code-review` skill: a third axis, Simplicity; one line in Standards
+  on what should have changed with the diff.
+- `methodology.md`: why the Architect judges, and why three axes.
+- The intentions that ship these changes.
 
 **Not Included:**
-- Any change to the Standards and Spec axes, their briefs or the smell
-  baseline.
-- A check of the spec's simplicity at the spec step: the spec stays the
-  human's to approve. The plan step is open question 3.
-- A new glue line naming reference modules: open question 4.
-- Measuring cognitive load with a tool or a metric.
+- The repo's model line itself (Q3): the task `chisel-revue-experts` owns
+  it.
+- A CI check of any kind (Pierrick, 28/11).
+- The project-specific rule « a migration comes with its snapshot »: it is
+  MikroORM's, and lives in the project's standards (for the boilerplate,
+  lonestone-boilerplate#229).
+- The variants of the task-tool case by changed objectives: Crucible's.
+- The simplified version of the task tool, which Olympe will bring to
+  compare: not anticipated here.
+- The rules the task `chisel-workflow` is changing in the same files (the
+  close step, the commit rule, the docs growth).
 
-## Acceptance Criteria
+## The changes
 
-- [ ] **three-axes** — `socle/agents/skills/code-review/SKILL.md` describes
-  three axes (Standards, Spec, Simplicity), its `description` frontmatter
-  says so, and its step 4 spawns three sub-agents in one turn.
-- [ ] **simplicity-brief** — the skill carries the Simplicity sub-agent's
-  prompt: the two questions, the checklist of "The checklist" below, the
-  method of "Finding the existing way" below, and the finding format of
-  "What a finding says" below.
-- [ ] **spec-read-last** — the Simplicity brief tells the reviewer to judge
-  the diff and its references first, and to open the spec only to say, for
-  each finding, whether its source is the code or the spec.
-- [ ] **spec-route** — step 6 of `socle/agents/workflow.md` says that a
+**The Architect (workflow.md, reference.md, the spec template).**
+
+- *Its row*, replacing PR #12's line: « The technical lead. Reads the task
+  and the code it builds on, judges both against the repo's model, writes
+  or sharpens the spec, and proposes a refactor when the request would
+  build on code that should change. Launches a Mason… » (the rest as now).
+- *Step 2*: « with no interview » becomes « with no interview, but not
+  without judgement: read the code the task builds on and the repo's
+  model first ». A refactor the Architect finds needed goes into the spec as
+  a decision for the human, with its size, its risk and what the task costs
+  without it; a transitional path carries what ends it.
+- *Zone ownership*: « the zones carry the task's own decisions, which are
+  the human's » gains « — the human's words, not the wording of a brief
+  that relays them: a design constraint the human did not state is the
+  Architect's to judge ».
+- *The spec template's Architecture*: one more sentence: « What the task
+  keeps of the code in place, and why; where it departs from the repo's
+  model, and why. »
+- *The common brief rule* « reuse existing code rather than copy it »
+  becomes « copy no code: reuse what follows the repo's model ».
+- *Step 6*: a finding the Mason keeps is listed in its close report with
+  its reason, and the Architect rules on it at "After the close". A
   finding whose source is the spec goes to the Architect, who rules or
   brings it to the human; the Mason does not simplify against the spec on
   its own.
-- [ ] **aggregate-three** — the skill's aggregate step presents three
-  sections, never merged or reranked, with one summary line per axis.
-- [ ] **why-three** — `socle/agents/methodology.md`'s section on the review
-  axes says why Simplicity is an axis of its own.
-- [ ] **upstream-note** — the skill's `x-upstream.changes` names the third
-  axis as a chisel adaptation.
-- [ ] **copies-identical** — `.agents/` holds the same text as `socle/agents/`
-  for every file touched.
-- [ ] **intention** — an intention under `socle/intentions/unreleased/` is
-  listed in `src/socle-files.ts`, classification `informational`.
-- [ ] **dry-run-olympe** — the new axis, run by hand on a lot of Olympe's
-  `api-etape2` branch of at most 3,000 changed lines, returns at least one
-  finding on types or on test volume, each with its simpler version; the
-  report and its real token count are written in the work document.
+
+**The review (the `code-review` skill).**
+
+- *Standards gains one line*: « When a standard says two files change
+  together (a migration and its snapshot, a schema and its generated
+  client), and the diff changes one, check the other is in it; its absence
+  is a finding. »
+- *A third axis, Simplicity*, run in parallel with the other two, fresh,
+  frontier tier. Its brief:
+
+  > Two questions on this diff: is it the simplest code that does the job,
+  > judged on the code after the change, not on the size of the diff? Does
+  > it follow the repo's model? The model is `<the declared reference>`;
+  > the code the diff replaces is not the model.
+  >
+  > Read the diff, then at most three files that show the model (its
+  > example module, or the neighbour that follows it, at the fixed point),
+  > then the spec, last: only to say, for each finding, whether its source
+  > is the code or the spec.
+  >
+  > Things to look for, not a gate: a pattern other than the model's for
+  > a thing the model does (contracts, entities, services, data access,
+  > errors, tests); a helper or type that exists already; types beyond the
+  > model's need; files or layers that only pass through; more tests than
+  > the model has for the same weight; a doc that retells the code instead
+  > of explaining how it works; a second way of doing one thing, with
+  > nothing that ends the first.
+  >
+  > At most seven findings, heaviest first. Each says where, what it costs
+  > the next reader, the model file it compares with, the simpler version
+  > (a sketch of ten lines at most, or the exact moves) and its source,
+  > `code` or `spec` with the spec line quoted. « This is complicated »
+  > with no simpler version is not a finding. End with: simplest that does
+  > the job, yes or no.
+
+The two questions are Pierrick's, the list is the reviewer's memory aid,
+and the article he cited the same day, « Cognitive load is what matters »
+(https://github.com/zakirullin/cognitive-load), is the reasoning:
+« familiarity is not the same as simplicity », « a little copying is
+better than a little dependency », and a newcomer's confusion as the
+measure. A fresh reviewer is that newcomer.
+
+## Acceptance Criteria
+
+- [ ] **architect-is-lead** — the Architect's row in the roles table of
+  `workflow.md` says it is the technical lead, judges the request and the
+  code it builds on against the repo's model, and may propose a refactor.
+- [ ] **clear-is-not-unjudged** — step 2 no longer lets a clear task skip
+  the reading of the code it builds on and of the repo's model.
+- [ ] **refactor-is-a-decision** — step 2 says a needed refactor goes into
+  the spec as a decision for the human, with size, risk and the cost of
+  doing without; and a transitional path carries what ends it.
+- [ ] **brief-is-not-law** — "Zone ownership" in `reference.md` says a
+  design constraint the human did not state is the Architect's to judge.
+- [ ] **spec-says-what-it-keeps** — the spec template's Architecture asks
+  what the task keeps of the code in place, and where it departs from the
+  model, each with why.
+- [ ] **reuse-follows-model** — the common brief rule on reusing code names
+  the repo's model, not the code in place.
+- [ ] **kept-findings-ruled** — step 6 sends a kept finding, and a finding
+  whose source is the spec, to the Architect.
+- [ ] **absence-is-a-finding** — the Standards brief carries the line on
+  files that change together.
+- [ ] **three-axes** — the `code-review` skill describes and spawns three
+  axes; its description and `x-upstream.changes` say so; the aggregate keeps
+  three sections, never merged or reranked.
+- [ ] **simplicity-brief** — the skill carries the Simplicity brief of "The
+  changes", spec read last, the model named, the finding format.
+- [ ] **why-written** — `methodology.md` says why the Architect judges and
+  why Simplicity is an axis of its own.
+- [ ] **pr-12-replaced** — lonestone/chisel#12 is closed by the human or
+  folded into this task's pull request.
+- [ ] **copies-identical** — `.agents/` holds the same text as
+  `socle/agents/` for every file touched.
+- [ ] **intention** — the intentions are under `socle/intentions/unreleased/`
+  and listed in `src/socle-files.ts`.
+- [ ] **dry-run-ecran-base** — the new Simplicity brief, run by hand on the
+  diff Pierrick refused at round 1 of his crit review of Olympe's
+  `ecran-base` (before the rework `20261129-2051-ecran-base-boilerplate`),
+  names at least two of the four drifts (interfaces for contracts, the
+  batch without entity, free functions for services, the kept ports), with
+  their simpler version and source `spec` for the kept ports; the report
+  and its real token count go in the work document.
+- [ ] **dry-run-task-tool** — the same on the diff of Olympe PR #186 names
+  the double store and the raw SQL, with source `spec` for the first.
 - [ ] **suite-green** — `deno task check` and `deno task test` pass.
 
 ## Seams
 
-- **The `code-review` skill**: its input is unchanged (a fixed point); its
-  output gains a `## Simplicity` section beside `## Standards` and
-  `## Spec`.
-- **The Mason's step 6**: a Simplicity finding is fixed like any finding
-  when its source is the code; reported to the Architect when its source is
-  the spec.
+- **The Architect's spec**: its Architecture now says what it keeps and
+  against which model; the human reads it there.
+- **The `code-review` skill**: same input; output gains `## Simplicity`.
+- **The Mason's close report**: gains the findings it kept, with reasons.
+- **The repo's model line** in `.agents/project.md`: read, not owned (Q3).
 
 ## Architecture
 
-**System design.** One more parallel sub-agent in the skill, same tier
-(frontier), same freshness, its own brief. It reads three things in this
-order: the diff, a few reference files it picks itself at the fixed point,
-then the spec. No new file, script or glue line.
-
 ```
-code-review ─┬─ Standards  (written rules + smell baseline)  ─┐
-             ├─ Spec       (spec document)                    ├─ three sections, side by side
-             └─ Simplicity (diff → neighbours → spec, last)   ─┘
+the repo's model (project.md, Q3)
+   │
+   ├──► Architect, step 2 ── reads the code it builds on, judges it,
+   │        writes "what we keep, why" ── proposes a refactor → human
+   │
+   └──► code-review ─┬─ Standards  (written rules + baseline + "what should
+                     │               have changed with it")
+                     ├─ Spec       (the spec, unchanged)
+                     └─ Simplicity (diff → model files → spec, last)
+                                      │
+                     Mason: fixes code-source findings; kept or
+                     spec-source findings → Architect → human
 ```
 
-### The form: a third axis, not a wider Standards
+**System design.** No new file, script, role or step. The Architect's
+judgement is a change of role and the removal of two sentences, not a
+procedure. The review gains one sub-agent with the same shape as the other
+two.
 
-Each axis judges against one source of truth. Standards' source is what the
-repo **wrote**; Spec's is the **spec**. Simplicity's source is the **code
-already there**, plus a judgement that can find the spec itself too heavy.
-That is a different source, a different reading (it must open files outside
-the diff), and a verdict the other two cannot give. Folded into Standards,
-it would be read against the written rules again, and would inherit the
-anchor the hole came from. The skill's own reason for separate axes holds
-here: kept apart, one axis cannot mask another. The price is one more
-sub-agent per review (see "Cost").
-
-### Finding the existing way
-
-The reviewer finds its references itself, bounded:
-
-1. From `git diff --stat`, take each file the diff **adds**, and each file
-   it changes heavily.
-2. For each, look at the fixed point (`git ls-tree -r --name-only
-   <fixed-point>`) for its **neighbours**: same directory first, then the
-   same kind of file elsewhere (same suffix or name pattern, as
-   `*.service.ts`, `*.routes.ts`, `*.test.ts`). Pick the one closest in
-   role, the most recently changed when several fit.
-3. Add any model the repo names in writing: "follow module X" in
-   `AGENTS.md`, `CONTRIBUTING.md` or the reading list of
-   `.agents/project.md`.
-4. Read **at most three** reference files, at the fixed point
-   (`git show <fixed-point>:<path>`), with their tests when the diff adds
-   tests: about 1,000 lines in all. For a file the diff only changes, its
-   unchanged part is the reference.
-5. Name the references used at the top of the report. A diff with no
-   neighbour (the first module of its kind) says so, and the second
-   question is then not asked.
-
-### The checklist
-
-Each item is a judgement call, read as *what it is → the simpler version*.
-The smell baseline of Standards already covers Speculative Generality,
-Middle Man and Duplicated Code; this list does not repeat them.
-
-- **Off the pattern** — the diff does something a neighbour already does,
-  in another way: layout, naming, error handling, validation, data access,
-  wiring, test style, a new library. → do it the neighbour's way; cite the
-  file.
-- **Reinvented** — a helper, type or component that exists already. →
-  reuse it.
-- **Type ceremony** — types, interfaces, generics or enums beyond what the
-  neighbours declare for the same need; a type that mirrors another; a
-  type per call site. → derive from the canonical type, or inline.
-- **Too many pieces** — files, functions, classes or layers that only pass
-  through (the deletion test of the `codebase-design` skill); a seam with
-  one adapter. → merge them, inline them.
-- **Test volume** — more tests than the neighbours have for the same
-  weight of code; several tests of one behaviour; tests below the agreed
-  seams; tests of the framework. → keep the seam tests; name the ones to
-  delete.
-- **Tangled conditions** — a compound condition with no named
-  intermediates; nesting where an early return reads flat. → named
-  booleans, early returns.
-- **Shared too early** — a shared abstraction made to remove a small
-  repetition, tying modules that change apart. → a little copying.
-- **Clever** — framework magic or a non-idiomatic trick the reviewer had
-  to decode. → the plain idiom.
-
-### What a finding says
-
-At most seven findings, ordered by what they would remove, the heaviest
-first. Each one:
-
-- **where**: the file and hunk;
-- **what it costs**: what a reader must hold in mind to follow it;
-- **against**: the reference file it compares with, or "no neighbour";
-- **simpler**: the simpler version itself, a sketch of ten lines at most
-  or the exact moves (delete X, inline Y into Z, reuse W from V), and the
-  lines it would remove, roughly;
-- **source**: `code`, or `spec` with the spec line quoted and the simpler
-  requirement proposed.
-
-"This is complicated" with no simpler version is not a finding. The report
-ends with one line: *simplest that does the job: yes, or no*, and the
-finding that weighs most.
+**Files to modify:** `socle/agents/workflow.md`, `socle/agents/reference.md`,
+`socle/agents/methodology.md`, `socle/agents/skills/code-review/SKILL.md`,
+`socle/templates/000-template.spec.md`, their copies (`.agents/`,
+`project-management/000-template.spec.md`), `socle/intentions/unreleased/`,
+`src/socle-files.ts`, `PHILOSOPHY.md` (its "two-axis review").
+**Files to avoid:** the `chisel-lead-ux` task's files.
 
 ---
 
@@ -197,106 +361,101 @@ finding that weighs most.
 
 ## Implementation Decisions
 
-1. **A third axis** (proposed): see "The form". Open question 1.
-2. **The spec is read last** (proposed). Pierrick: « peut-être moins ancré
-   dans les specs ». The reviewer forms its findings from the diff and the
-   neighbours, then opens the spec only to give each its source. Read
-   first, the spec would make its complexity look like a requirement.
-3. **A spec-source finding is the Architect's** (proposed). Step 5 already
-   says reality that contradicts the spec is reported; a simpler
-   requirement is a change of spec, which belongs to the Architect and, for
-   a decision of the human, to the human.
-4. **Frontier tier** (proposed), as the two other axes: telling the simplest
-   version apart is judgement, the work the cheaper tiers do worst.
-5. **Seven findings at most, under 500 words plus sketches** (proposed): a
-   flood of nitpicks is itself load. The other axes ask under 400 words; the
-   sketches need the room.
-6. **When the two questions disagree**: open question 2.
-7. **Writing**: the skill and the intention go through the
-   `writing-for-agents` skill, as `CONTRIBUTING.md` asks.
+1. **The spec is read last by the Simplicity reviewer.** Read first, its
+   complexity looks like a requirement (« moins ancré dans les specs »).
+2. **The model is not the code in place.** The `ecran-base` case: the old
+   code was the wrong model. When the repo declares none (Q3, C), the
+   reviewer compares with the neighbours and says so in its report.
+3. **The model wins over the neighbours; simplicity works inside the
+   model.** A simpler way than the model's is a lesson for the model's
+   owner, not a finding against the task: the expert review's « Lessons for
+   the reference » takes it.
+4. **Frontier tier for the new axis**, as the other two.
+5. **Seven findings at most**: a flood of nitpicks is load too.
+6. **No step-4 rule.** The Architect's judgement as technical lead applies
+   to the plan it reads; no sentence of its own. At `ecran-base` the plan
+   already showed the interfaces, the text batch column and the ported
+   functions: a lead that judges would have stopped it there, in one shot
+   as in the full lane.
+7. **The doc that retells the code** is one item of the Simplicity list.
+   The rule it rests on, « never a text version of the code », is the
+   `chisel-workflow` task's (`discipline.md`, "Docs present and point");
+   the item cites it once that lands.
+8. **Writing**: the skill, the workflow text and the intentions go through
+   the `writing-for-agents` skill.
 
-## Open questions for Pierrick
+## Overlaps with other tasks
 
-1. **The form.** a) A third axis, Simplicity, a third sub-agent
-   (recommended: its own source of truth, cannot be masked, can judge the
-   spec). b) Standards widened with the two questions: no extra sub-agent,
-   but read again against the written rules, where the hole came from.
-2. **When the existing way is not the simplest.** a) The existing way wins
-   inside the diff; a simpler pattern than the neighbours' is reported once
-   as a note about the codebase, not a finding to fix in the task
-   (recommended: two ways of doing one thing cost more than one heavy way).
-   b) Simplicity wins: the finding asks for the simpler way even against the
-   neighbours.
-3. **Ask the same two questions at the plan reading too?** a) Yes, one
-   sentence in step 4 of `workflow.md`: the Architect asks them of the
-   plan, where 19,000 lines are still a page (recommended: the cheapest
-   place to catch it, and Olympe's step 2 would have been stopped there).
-   b) No, the code review only, as asked.
-4. **Where the reference code comes from.** a) The neighbours the reviewer
-   finds, plus what the repo already names in writing (recommended: no new
-   setting to keep up). b) Also a new optional line in `.agents/project.md`
-   naming the model modules (the boilerplate's examples, say), asked by the
-   setup questionnaire: a sure reference, but one more glue line and an
-   intention of kind `migration`.
+- **`chisel-workflow`** changes `workflow.md` (the close step, the brief's
+  commit rule) and the Standards brief of `code-review` (docs growth). No
+  rule of the two overlaps; the same paragraphs do. Whichever lands second
+  rebases on the first.
+- **`chisel-revue-experts`** adds the model line (Q3) and an expert review
+  whose axis 1 judges drift from the model on the whole repo, at an
+  interval. This task judges one task's diff and its spec. Same reference,
+  two moments; neither repeats the other's brief.
+- **PR lonestone/chisel#12** (draft): its line is the Architect's row here,
+  reworded. Close it, or fold it in.
 
 ## Cost
 
-An estimate, not measured: the dry run of the `dry-run-olympe` criterion
-measures it.
+Estimates, measured by the two dry runs.
 
-One review sub-agent holds, at its largest: its own runtime prompt and
-tools (about 15,000 tokens), the brief (about 2,000), the diff (about 13
-tokens a line: 40,000 for Olympe's 3,000-line `api-lot2`, 7,000 to 20,000
-for a usual 500-to-1,500-line task), the references (about 1,000 lines,
-13,000 tokens), and its searches (about 3,000). For a usual task that is
-40,000 to 55,000 tokens at the peak, over about a dozen calls: some 400,000
-to 550,000 input tokens read, most of them from the cache, and 4,000 to
-6,000 out. Against the Standards sub-agent, which reads no references, that
-is about 40 % more; since the Spec sub-agent costs about what Standards
-does, the third axis adds about two thirds to today's two-axis review.
+- **The Simplicity axis.** One sub-agent holds about 15,000 tokens of
+  runtime and tools, 2,000 of brief, the diff (about 13 tokens a line:
+  7,000 to 20,000 for a usual 500-to-1,500-line task), about 13,000 for
+  three model files, 3,000 of searches: 40,000 to 55,000 at its peak, over
+  a dozen calls, most of the input read from the cache. About 40 % more
+  than the Standards sub-agent, which reads no model files; about two
+  thirds more on the whole review.
+- **The Architect's reading at step 2.** The code the task builds on and
+  the model's example: 20,000 to 40,000 tokens once per task, on the
+  Architect's thread. Against the cost it saves: the task tool's six pull
+  requests cost 76 $ and are being redone.
+- **The Standards line**: nothing measurable.
 
 ## Testing Strategy
 
-- The gate commands (`deno task check`, `deno task test`): the socle files
-  list, the identical copies, the intention's format.
-- The dry run of `dry-run-olympe`: the brief run by hand on a real lot whose
-  review missed what Pierrick saw. Read-only on Olympe's repo.
+- The gates: socle files list, identical copies, intentions.
+- The two dry runs, read-only on Olympe's repo: two diffs whose reviews
+  missed what Pierrick saw.
 
 ## Slices & Dependencies
 
-- **Slices:** one pass (blocked by: Pierrick's answers to the open
-  questions).
-- **Files to modify:** `socle/agents/skills/code-review/SKILL.md`,
-  `socle/agents/workflow.md` (step 6; step 4 if question 3 is a),
-  `socle/agents/methodology.md`, their copies in `.agents/`, a new
-  `socle/intentions/unreleased/<slug>.md`, `src/socle-files.ts`,
-  `PHILOSOPHY.md` (its line on the review: "two-axis").
-- **Files to avoid:** the `chisel-lead-ux` task's files, on review on their
-  own branch; the Standards and Spec briefs and the smell baseline.
+- One pass, blocked by the answers to Q1 to Q3, and, under Q3 A, by the
+  model line of `chisel-revue-experts`.
 
 ## Deliverables
 
-- [ ] The skill, the workflow and methodology changes, the intention.
-- [ ] The dry run's report and token count, in the work document.
+- [ ] The workflow, reference, template, skill and methodology changes.
+- [ ] The intentions.
+- [ ] The two dry runs' reports and token counts, in the work document.
 
 ## References
 
-- `.agents/skills/code-review/SKILL.md`, "Why two axes": the reason the axes
-  stay separate.
-- `.agents/skills/codebase-design/SKILL.md`, "Principles": the deletion test
-  and "one adapter means a hypothetical seam".
-- `.agents/workflow.md`, steps 5 and 6: reality that contradicts the spec is
-  reported; the Mason fixes or answers each finding.
-- https://github.com/zakirullin/cognitive-load: the sections "Complex
-  conditionals", "Nested ifs", "Too many small methods, classes or modules",
-  "Abusing DRY principle", "Tight coupling with a framework", "Layered
-  architecture", "Cognitive load in familiar projects".
+- `.agents/workflow.md`, "The roles", step 2, step 6 and "Sub-agents": the
+  sentences the analysis quotes.
+- `.agents/reference.md`, "Zone ownership": where a task's decisions
+  become the human's.
+- `.agents/skills/code-review/SKILL.md`, "Why two axes": why axes stay
+  apart.
+- `project-management/tasks/20261128-1809-revue-experts.spec.md`, on the
+  branch `chisel-revue-experts`, "Architecture": the model line and axis 1.
+- The vault, « 2026-12-03 - Outil de tâches, cas d'étude de complexité »:
+  the task-tool case.
+- Olympe, `project-management/archive/20261129-1757-ecran-base.*` (the
+  refused version) and `20261129-2051-ecran-base-boilerplate.*` (the
+  rework), and the crit review `~/.crit/reviews/37e6263ba7ea/review.json`:
+  the `ecran-base` case.
 
 ## Notes
 
-- Architect, 27/11 15:48: the spec is written from Pierrick's words relayed
-  by the secondmate `promethee`; no grilling yet. The four open questions go
-  to Pierrick through it.
+- Architect, 27/11 15:48: first version, from Pierrick's words of 27/11.
+- Architect, 4/12: rewritten on the brief's additions of 27/11 (doc), 28/11
+  (snapshot), 29/11 (drift), 3/12 (task tool) and 4/12 (contesting the
+  brief, « réfléchis »). The four questions of the first version: the form
+  is Q2; « existing or simplest » is settled by decision 3; the plan
+  reading by decision 6; the reference by Q3.
 
 ## Retrospective
 
