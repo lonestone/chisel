@@ -95,7 +95,7 @@ the findings in the work document; fix each one or answer it there.
 
 **7. Close — Mason.** Check the spec's acceptance criteria against reality, one
 by one: tick each criterion met and name its proof beside it; leave a criterion
-not met open and say why. When
+not met open and say why beside it. When
 the task touches a screen, take the after captures into the proofs folder of §J
 · Review. Write the work document's `**Depth:**` line: the depth chosen, the
 floor the diff computed with the `visual-proof` skill, and why the task went

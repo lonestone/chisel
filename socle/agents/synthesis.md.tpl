@@ -15,9 +15,8 @@ it answers. -->
 
 ## Merge risk
 
-<!-- Two verdicts, each `low`, `medium` or `high`, and its reason in one
-sentence. The reasons point the reviewer to where to look first. A
-judgement, not a score. -->
+<!-- Two verdicts, each with its reason in one sentence. The reasons point
+the reviewer to where to look first. A judgement, not a score. -->
 
 - **Impact if wrong:** <low | medium | high> — <what breaks, and for whom,
   if the change is wrong>.

@@ -36,8 +36,8 @@ reviewer skips the two lines meant to guide the reading.
 ## Observable Gaps
 
 1. **What the human knows.** Signal: none in the repo. Say it to the
-   human in two sentences: each synthesis now opens, after "What changed
-   and why", with a merge risk, the impact if the change is wrong and the
+   human in two sentences: each synthesis now carries, after "What
+   changed and why", a merge risk: the impact if the change is wrong and the
    cost of reverting it, each `low`, `medium` or `high` with a reason that
    says where to look first; and the close checks the spec's acceptance
    criteria one by one, a ticked box naming its proof, an unmet one left
