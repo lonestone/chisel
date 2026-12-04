@@ -13,6 +13,15 @@ other readings. -->
 <!-- Two or three paragraphs of prose: what the PR delivers, and the problem
 it answers. -->
 
+## Merge risk
+
+<!-- Two verdicts, each with its reason in one sentence. The reasons point
+the reviewer to where to look first. A judgement, not a score. -->
+
+- **Impact if wrong:** <low | medium | high> — <what breaks, and for whom,
+  if the change is wrong>.
+- **Cost to revert:** <low | medium | high> — <what going back takes>.
+
 ## Critical decisions
 
 <!-- Each decision, with its reason and the alternative left aside. -->
