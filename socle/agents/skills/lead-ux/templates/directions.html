@@ -50,7 +50,10 @@
 
   - The frame shows the direction's own captures, taken on its own target
     at its own width; each links to that target: its file under
-    directions/, or the app route's URL.
+    directions/, or the app route's URL. The 1280 picture comes first, the
+    390 one second: under 40rem the line moves above the frame and the
+    first picture is hidden, so a phone shows the name, then the phone
+    picture alone.
   - data-preferred, span.tag and p.preferred go on one article only, the
     preferred one. A direction no request names carries
     <p class="answers">proposal — no request names it yet</p>.
@@ -107,8 +110,13 @@
     display: grid; grid-template-columns: 3fr 1fr; gap: .5rem;
     align-items: start; margin: 0 0 .75rem; max-width: 100%;
   }
-  @media (max-width: 40rem) { .frame { grid-template-columns: 1fr; } }
   .frame a { display: block; min-width: 0; }
+  @media (max-width: 40rem) {
+    .direction { display: flex; flex-direction: column; }
+    .line { order: -1; margin: 0 0 .5rem; }
+    .frame { grid-template-columns: 1fr; }
+    .frame a:first-child { display: none; }
+  }
   .frame img {
     display: block; width: 100%; height: auto; max-height: 36rem;
     object-fit: cover; object-position: top;

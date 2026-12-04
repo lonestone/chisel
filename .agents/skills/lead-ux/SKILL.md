@@ -101,7 +101,7 @@ the spec's file name without `.spec.md`.
 | Deliverable | What it holds |
 |---|---|
 | **The survey** — `survey.md` | what the real data says, the screen as it is, *Asked for or placed*, *To keep*, what other products do; written before any direction is drawn, completed between rounds |
-| **The directions page** — `round-<n>/directions.html` | two to six directions side by side, four at most when Impeccable critiques them, on the same real data, each its screen first, then one line with its name and idea, the rest folded; a field under each and one for the whole page, a copy button |
+| **The directions page** — `round-<n>/directions.html` | two to six directions side by side, four at most per part of the screen when Impeccable critiques them, on the same real data, each its screen first, then one line with its name and idea, the rest folded — on a narrow screen, its name, then its phone picture alone; a field under each and one for the whole page, a copy button |
 | **The critiques** — `round-<n>/critique/<slug>.md` | Impeccable's critique of each direction, when Impeccable is present; its questions are carried to the page |
 | **The verbatim feedback** — `round-<n>/feedback.md` | the human's words as said, the agent's reading beside each, then what the next round changes |
 
@@ -209,10 +209,10 @@ The Architect launches the researcher with the first-round brief of
 - Whoever draws loads Impeccable, when present, runs `<impeccable>
   context`, and reads `reference/craft-floor.md` and the mode file
   `context` names, in Impeccable's folder, before any markup.
-- Two to six directions, four at most when Impeccable critiques them
-  (step 4), that differ on named axes — the grouping, how much shows at
-  once, how the supporting content shows, how one acts — never in colour
-  alone.
+- Two to six directions, four at most per part of the screen when
+  Impeccable critiques them (step 4), that differ on named axes — the
+  grouping, how much shows at once, how the supporting content shows, how
+  one acts — never in colour alone.
 - Each is named in two or three words, never a letter. Under each go its
   idea, what it sacrifices, and "answers: …", the human's request it
   answers and the gesture that follows it, or the mark "proposal" when no
@@ -244,8 +244,9 @@ The Architect launches the researcher with the first-round brief of
 - every direction shows the real data and has its name, its idea, what it
   sacrifices, and its "answers:" line or its "proposal" mark;
 - each direction shows its screen first, then one line, its name and its
-  idea; the rest folds under it, closed; the page's known limits are one
-  line each;
+  idea; the rest folds under it, closed; on a narrow screen, its name
+  comes first, then its phone picture alone; the page's known limits are
+  one line each;
 - exactly one direction is marked preferred, with its reason;
 - the page has a field under each direction, one for the whole page, and
   the copy button.
@@ -264,7 +265,9 @@ The Architect launches the researcher with the first-round brief of
     `!.gitignore`;
   - read each `report.md`, which is text.
 - **How many critiques.** One critique per direction, at most 4
-  directions in a round, and one re-critique of the fixed ones.
+  directions per part of the screen, and one re-critique of the fixed
+  ones. A screen in several parts, each drawn on its own, counts its cap
+  per part.
 - With Impeccable, the Architect then runs `/impeccable critique <target>`
   on each direction, one after the other:
   - its brief carries the human's words of every earlier `feedback.md`,
