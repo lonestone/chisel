@@ -93,7 +93,9 @@ the task. Its reviewers are fresh sub-agents that never saw the session
 that wrote the code — never skip this step, even for a small retouch. Write
 the findings in the work document; fix each one or answer it there.
 
-**7. Close — Mason.** Tick the spec's acceptance criteria against reality. When
+**7. Close — Mason.** Check the spec's acceptance criteria against reality, one
+by one: tick each criterion met and name its proof beside it; leave a criterion
+not met open and say why. When
 the task touches a screen, take the after captures into the proofs folder of §J
 · Review. Write the work document's `**Depth:**` line: the depth chosen, the
 floor the diff computed with the `visual-proof` skill, and why the task went
@@ -126,7 +128,7 @@ synthesis is committed in it. The human reads in three readings, in this
 order, and may stop after the first.
 
 - **Strategic: the synthesis.** One article page at most, never one
-  sentence, written at step 7: what changed and why, the critical
+  sentence, written at step 7: what changed and why, the merge risk, the critical
   decisions, the data schema before and after, any large architecture
   change. The human may stop there with comments, and the review goes no
   further.
