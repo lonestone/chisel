@@ -118,6 +118,27 @@ sentences turn a brief's wording into a decision of the human.
     that only edits files in place lives in shapes already chosen; a new
     file is where a pattern gets picked. All five cases of the Context
     added files.
+
+    *Checked, 4/12, on the pull requests themselves* (doubt raised by
+    Prométhée: the stacking happened in files already there). The task
+    tool's code PRs all add files: #183 (the entities, `item-lookup`),
+    #184 (`beads-import.ts`), #185 (the five files of `attention/`), #186
+    (`task-store.ts`, `beads-task.store.ts`, `table-task.store.ts`); #187
+    is docs, #188 82 lines in one file. Beads and the table side by side
+    for seven slices was written in the rollout plan of
+    `taches-simplifier-1` (#189, a spec and a plan, no code), then carried
+    by #190, which adds seven files (a migration, `work.module.ts`…).
+    `ecran-base` (#170) and music-downloader #100 add theirs too. A schema
+    change always adds one: its migration. A1 would have run on every one
+    of them. The Repeated Switches of #186 sat in files already there
+    (`journal.service.ts`, `question.service.ts`), but Simplicity reads the
+    whole diff once it runs, not only the new files.
+
+    What A1 misses: a diff that only grows files in place, a second path
+    added inside an existing service. The task-tool case shows the stacking
+    is decided earlier, in the spec or its plan: there the Architect's
+    judgement (Q1, sentence 2: a transitional path says what ends it)
+    catches it, not a review of one slice.
   - **A2.** Simplicity runs on every review.
 - **B.** Standards widened with the two questions. No extra sub-agent, but
   read against the written rules again, which is where the hole came from:
