@@ -27,6 +27,12 @@ round-2 review found two real gaps, both fixed: a detector that could not
 scan lost the rest of the report, and the human's scale-2 page capture
 had been dropped.
 
+2026-12-04, the Owner's two answers: the cap of four critiqued
+directions counts per part of the screen, not per round; on a phone, the
+directions page shows each name, then its phone picture alone. A fresh
+eye confirmed the name now sits in the first screen. Still open for the
+Architect: whether "two to six directions" counts per page or per part.
+
 ---
 
 ## 57. 2026-11-27 — Usage before technique: the lead-ux skill
