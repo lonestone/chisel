@@ -74,6 +74,9 @@ sentences turn a brief's wording into a decision of the human.
   > **Proposed:** copy no code: reuse what follows the repo's model;
 
   Replaces draft PR lonestone/chisel#12, whose one line is sentence 1.
+
+  > **Pierrick, 4/12, in crit, on these five sentences:** « C'est pas
+  > mal. » Read as leaning to A; still to confirm.
 - **B.** The role line alone, PR #12 as it stands. Cheapest, but nothing
   removes the two sentences that turn a brief into law, and nothing in the
   spec shows the human what was kept and why.
@@ -83,10 +86,39 @@ sentences turn a brief's wording into a decision of the human.
 
 **Q2 · The review: a third axis, or Standards widened?**
 
+> **Pierrick, 4/12, in crit:** « trois axes n'est pas con. […] Le problème
+> c'est que si c'est dans les règles du repo […] ce troisième axe, il se
+> retrouve un peu à répéter standards, parce que standards, il est déjà un
+> peu en lecture du repository. […] donc effectivement pourquoi pas. Mais
+> ça a un cout ! »
+>
+> Read as: a third axis, if it does not repeat Standards and its cost is
+> held. Option A below now answers both; still to confirm.
+
 - **A (recommended).** A third axis, **Simplicity**, a third fresh
-  sub-agent. Its source of truth is the repo's model and the code, not the
-  written rules nor the spec, and it may say the spec is too heavy. About
-  two thirds more on the cost of a review (section "Cost").
+  sub-agent, and a clean split with Standards so that neither repeats the
+  other:
+  - **Standards judges the written rules, and only them**: each finding
+    quotes a rule of the repo. Plus the line on files that change together.
+  - **Simplicity judges the design against the model's code**, and quotes
+    no rule: each finding names a model file and gives the simpler
+    version. A finding a written rule already covers is Standards', and
+    Simplicity leaves it out.
+  - **The smell baseline moves from Standards to Simplicity.** Today
+    Standards carries a fixed list of Fowler smells (Middle Man, Repeated
+    Switches, Duplicated Code…) that has nothing to do with the repo's
+    rules: it is already a simplicity judgement, lodged in the wrong axis.
+    At the task tool, those were the findings the Mason kept.
+
+  The cost (section "Cost"): Simplicity reads the diff plus three model
+  files, about 30,000 tokens fixed plus the diff, at its peak; Standards
+  sheds the baseline, a small saving. A review that runs Simplicity costs
+  a little under two thirds more than today. To hold it lower, a choice:
+  - **A1 (recommended).** Simplicity runs when the diff adds a file. A diff
+    that only edits files in place lives in shapes already chosen; a new
+    file is where a pattern gets picked. All five cases of the Context
+    added files.
+  - **A2.** Simplicity runs on every review.
 - **B.** Standards widened with the two questions. No extra sub-agent, but
   read against the written rules again, which is where the hole came from:
   at Olympe's `ecran-base`, the Standards axis pushed the wrong way.
@@ -241,8 +273,9 @@ Architect and the reviewers judge the code after.
 - `reference.md`, "Zone ownership": a design constraint the human did not
   state is not the human's decision.
 - The spec template: one line in Architecture.
-- The `code-review` skill: a third axis, Simplicity; one line in Standards
-  on what should have changed with the diff.
+- The `code-review` skill: a third axis, Simplicity, run when the diff
+  adds a file (Q2 A1); the smell baseline moved from Standards to it; one
+  line in Standards on what should have changed with the diff.
 - `methodology.md`: why the Architect judges, and why three axes.
 - The intentions that ship these changes.
 
@@ -281,6 +314,10 @@ Architect and the reviewers judge the code after.
   together (a migration and its snapshot, a schema and its generated
   client), and the diff changes one, check the other is in it; its absence
   is a finding. »
+- *Standards loses the smell baseline*, which moves, unchanged with its two
+  rules (the repo overrides; always a judgement call), into the Simplicity
+  brief. Standards' brief keeps (a), the documented rules, and drops (b),
+  the baseline smells.
 - *A third axis, Simplicity*, run in parallel with the other two, fresh,
   frontier tier. Its brief:
 
@@ -300,7 +337,10 @@ Architect and the reviewers judge the code after.
   > model's need; files or layers that only pass through; more tests than
   > the model has for the same weight; a doc that retells the code instead
   > of explaining how it works; a second way of doing one thing, with
-  > nothing that ends the first.
+  > nothing that ends the first; the smells of the baseline below.
+  >
+  > The written rules are the Standards reviewer's: a finding a rule of
+  > the repo already covers, leave it out.
   >
   > At most seven findings, heaviest first. Each says where, what it costs
   > the next reader, the model file it compares with, the simpler version
@@ -342,6 +382,11 @@ measure. A fresh reviewer is that newcomer.
   three sections, never merged or reranked.
 - [ ] **simplicity-brief** — the skill carries the Simplicity brief of "The
   changes", spec read last, the model named, the finding format.
+- [ ] **no-repeat** — the smell baseline lives in the Simplicity brief
+  only; Standards' findings each quote a written rule; Simplicity's quote
+  none. At the two dry runs, no finding appears in both axes.
+- [ ] **simplicity-when** — the skill runs Simplicity when the diff adds a
+  file, and says so in its report when it skips it.
 - [ ] **why-written** — `methodology.md` says why the Architect judges and
   why Simplicity is an axis of its own.
 - [ ] **pr-12-replaced** — lonestone/chisel#12 is closed by the human or
@@ -377,10 +422,11 @@ the repo's model (project.md, Q3)
    ├──► Architect, step 2 ── reads the code it builds on, judges it,
    │        writes "what we keep, why" ── proposes a refactor → human
    │
-   └──► code-review ─┬─ Standards  (written rules + baseline + "what should
+   └──► code-review ─┬─ Standards  (written rules only + "what should
                      │               have changed with it")
                      ├─ Spec       (the spec, unchanged)
-                     └─ Simplicity (diff → model files → spec, last)
+                     └─ Simplicity (diff → model files → spec, last;
+                                    smell baseline; when the diff adds a file)
                                       │
                      Mason: fixes code-source findings; kept or
                      spec-source findings → Architect → human
@@ -451,6 +497,12 @@ Estimates, measured by the two dry runs.
   a dozen calls, most of the input read from the cache. About 40 % more
   than the Standards sub-agent, which reads no model files; about two
   thirds more on the whole review.
+- **What brings it down.** Standards sheds the smell baseline: a shorter
+  brief, and fewer findings to write; Simplicity, run only when the diff
+  adds a file (Q2 A1), is skipped on the small fixes. On a review that
+  runs it: a little under two thirds more than today, the baseline's few
+  thousand tokens saved. On one that skips it: a little less than today.
+  The dry runs measure both.
 - **The Architect's reading at step 2.** The code the task builds on and
   the model's example: 20,000 to 40,000 tokens once per task, on the
   Architect's thread. Against the cost it saves: the task tool's six pull
