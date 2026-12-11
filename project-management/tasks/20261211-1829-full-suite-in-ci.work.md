@@ -244,14 +244,17 @@ Never `deno task test`.
 
 - 2026-12-11 — Read the charter, discipline, workflow, spec and every file
   in scope; wrote this plan. No code.
+- 2026-12-11 — Typist, group (a): glue template and this glue §F and §I,
+  discipline rule 4, spec template and `slice-task` criterion; mirrors
+  identical.
 
 ## Implementation Checkboxes
 
-- [ ] Glue template §F and §I
-- [ ] This repo's glue §F and §I
-- [ ] Discipline rule 4, both copies
-- [ ] Spec template criterion, both copies
-- [ ] `slice-task` criterion, both copies
+- [x] Glue template §F and §I
+- [x] This repo's glue §F and §I
+- [x] Discipline rule 4, both copies
+- [x] Spec template criterion, both copies
+- [x] `slice-task` criterion, both copies
 - [ ] `ci.yml`: no push trigger, Test skipped on the Release PR
 - [ ] `chisel-release`, `CONTRIBUTING.md`, `RELEASING.md`, `test/TESTS.md`
 - [ ] The intention, listed in `src/socle-files.ts`
