@@ -51,7 +51,7 @@ branches that edit that page.
 - **The intention never edits a project's CI.** Its last gap puts the
   question to the human, with chisel's `ci.yml` as the example, and closes
   once the human has answered. The first draft had the agent edit the CI;
-  the spec review caught it and the Mason fixed it.
+  the code review caught it and the Mason fixed it.
 
 ## Data schema, before → after
 
