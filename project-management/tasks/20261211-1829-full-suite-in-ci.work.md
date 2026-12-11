@@ -247,6 +247,11 @@ Never `deno task test`.
 - 2026-12-11 — Typist, group (a): glue template and this glue §F and §I,
   discipline rule 4, spec template and `slice-task` criterion; mirrors
   identical.
+- 2026-12-11 — Typist, group (b): `ci.yml` (pull requests only, Test
+  skipped on the Release PR), `chisel-release` step 3, `CONTRIBUTING.md`,
+  `RELEASING.md`, `test/TESTS.md`.
+- 2026-12-11 — Typist, group (c): the intention, listed in
+  `src/socle-files.ts`.
 
 ## Implementation Checkboxes
 
@@ -255,10 +260,10 @@ Never `deno task test`.
 - [x] Discipline rule 4, both copies
 - [x] Spec template criterion, both copies
 - [x] `slice-task` criterion, both copies
-- [ ] `ci.yml`: no push trigger, Test skipped on the Release PR
-- [ ] `chisel-release`, `CONTRIBUTING.md`, `RELEASING.md`, `test/TESTS.md`
-- [ ] The intention, listed in `src/socle-files.ts`
-- [ ] Gates green, mirrors identical
+- [x] `ci.yml`: no push trigger, Test skipped on the Release PR
+- [x] `chisel-release`, `CONTRIBUTING.md`, `RELEASING.md`, `test/TESTS.md`
+- [x] The intention, listed in `src/socle-files.ts`
+- [x] Gates green, mirrors identical
 
 ## Notes & Snippets
 
