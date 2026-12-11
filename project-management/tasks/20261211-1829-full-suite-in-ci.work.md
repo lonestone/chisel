@@ -1,0 +1,295 @@
+# The full suite runs only in CI, on the pull request, once — work
+
+Created by the Mason at the plan step, 2026-12-11. Spec:
+`project-management/tasks/20261211-1829-full-suite-in-ci.spec.md`.
+
+**Plan:** waiting for the Architect's reading.
+<!-- Once approved: approved by <who>, <date>[, with the corrections below]. -->
+
+**Depth:** written at the close.
+<!-- chosen <the spec's Review depth line, or §J's default>; floor
+<captures, or none>, from <the screens the diff touches, or "no screen
+touched">; at the floor, or above it: <what was added>, because <why>. -->
+
+## Program Design
+
+The change is prose and one workflow file. The rule lives once, in §F of
+the glue (template and this repo's copy); the discipline repeats it in one
+sentence; every other page only stops asking for the suite. `workflow.md`
+(both copies) is not touched. Each entry below gives the exact new text.
+
+### Mirrors to keep identical
+
+- `.agents/discipline.md` ↔ `socle/agents/discipline.md`
+- `.agents/skills/slice-task/SKILL.md` ↔ `socle/agents/skills/slice-task/SKILL.md`
+- `project-management/000-template.spec.md` ↔ `socle/templates/000-template.spec.md`
+
+`.agents/project.md` is this repo's glue, not a mirror of
+`socle/agents/project.md.tpl`: same comment text in §F and §I, its own
+values. `.agents/skills/chisel-release/` has no socle copy.
+
+### 1. `socle/agents/project.md.tpl` — §F and §I
+
+§F, the comment and the lines become:
+
+```markdown
+## F · Gate commands
+
+<!-- Questionnaire asks: lint / test / test-one-file / build /
+browser-check commands, prefilled from repo exploration + package.json
+where possible.
+
+The gate commands are what a task's session runs: Lint, Build, the
+Browser check when UI behaviour changed, and Test one file on each test
+file the change touches. The Test line is the full suite: a session never
+runs it; CI runs it on the pull request, once. A project with no CI says
+so on its Test line, and whoever opens the pull request runs the suite
+once, locally, just before. -->
+
+- **Lint:** _(none configured — example: `npm run lint`)_
+- **Test:** _(none configured — example: `npm test`)_
+- **Test one file:** _(none configured — example: `npx vitest run <file>`)_
+- **Build:** _(none configured — example: `npm run build`)_
+- **Browser check:** _(none configured — example: `npm run dev` + manual check)_
+```
+
+§I, a line between Merge and Publish (the comment unchanged):
+
+```markdown
+- **Merge:** ask the human
+- **Before merging:** the pull request is up to date with its base:
+  `git fetch origin <base> <head>`, then `git merge-base --is-ancestor
+  origin/<base> origin/<head>` exits 0. When it exits 1, merge
+  `origin/<base>` into the branch, push, and wait for its CI to pass
+  before merging.
+- **Publish:** ask the human
+```
+
+The "Before merging" line acts on whoever merges (agent or human), and
+says which way the check reads (exit 0 = up to date). It merges the base
+in rather than rebasing: no forced push needed.
+
+### 2. `.agents/project.md` — §F and §I
+
+Same §F comment as the template, word for word. The lines:
+
+```markdown
+- **Lint:** `deno task check` (format, lint, type check)
+- **Test:** `deno task test` — CI only, on the pull request
+- **Test one file:** `deno test -A <file>`
+- **Build:** _(none configured — example: `npm run build`)_
+- **Browser check:** _(none configured — example: `npm run dev` + manual check)_
+```
+
+§I: the same "Before merging" line as the template, between Merge and
+Publish. "Before publishing" unchanged ("then the gates of Section F"
+stays true: the gate commands, the suite left out).
+
+### 3. `discipline.md` rule 4 (both copies)
+
+```markdown
+4. **Verify before "done".** Run the project's gate commands declared in
+   `.agents/project.md` §F (lint, the test files of the change, build; a
+   browser check when UI behaviour changed). The full suite never runs in
+   a task's session: it runs once, on the pull request, as §F says.
+   Evidence first — red output is reported as red, never narrated as
+   green.
+```
+
+"as §F says" carries the no-CI fallback without restating it.
+
+### 4. The spec template (both copies)
+
+`- [ ] **suite-green** — all tests pass` becomes:
+
+```markdown
+- [ ] **gates-green** — the gate commands of `.agents/project.md` §F pass;
+  the full suite runs in the pull request's CI
+```
+
+### 5. `slice-task` skill (both copies)
+
+Same replacement of its `suite-green` line, same new text as the template.
+
+### 6. `.github/workflows/ci.yml`
+
+- `on:` keeps only `pull_request:` (the `push: branches: [main]` block goes).
+- The Test step copies the Release PR skip of `pr-lint.yml`'s "Lint every
+  commit of the branch":
+
+```yaml
+      # The Release PR carries no code of its own: the suite ran on the
+      # pull requests it releases.
+      - name: Test
+        env:
+          LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+        run: |
+          if [[ ",${LABELS}," == *",autorelease: pending,"* ]]; then
+            echo "Release PR (autorelease: pending). Skipping."
+            exit 0
+          fi
+          deno task test
+```
+
+The Check step is unchanged; the job name "Check and test" (a required
+check in `scripts/github-repo-settings.md`) is unchanged, and a skipped
+step still leaves the job green.
+
+### 7. Maintainer docs
+
+- `.agents/skills/chisel-release/SKILL.md`, step 3 "Gates": the block
+  becomes
+
+  ```sh
+  deno task release-check promoted origin/main
+  deno task check
+  deno test -A test/integrity.test.ts
+  ```
+
+  and "Done when all three exit 0" stays true. One sentence after it:
+  "The full suite does not run on the Release PR: CI skips it there, and
+  `integrity` is the test file of what the promotion moves." (See the
+  question below.)
+- `CONTRIBUTING.md`, "Gates": "`deno task check` and `deno test -A` on the
+  test files the change touches pass before any pull request is opened;
+  `deno task test`, the full suite, runs in CI on the pull request. `deno
+  fmt` covers …" (rest unchanged).
+- `RELEASING.md`, the pieces table, `ci.yml` row: "\"Check and test\", on
+  every pull request: `deno task check`, then `deno task test`, which the
+  Release PR skips."
+- `test/TESTS.md`: "Run it: `deno task test` (everything — CI runs it on the
+  pull request), `deno test -A test/check.test.ts` (one file), …"; and
+  "Both tasks are green before a commit." becomes "`deno task check` and
+  the test files a change touches are green before a commit; the whole
+  suite runs in CI."
+- `README.md`: unchanged (it says how to run the suite by hand).
+
+### 8. The intention — `socle/intentions/unreleased/full-suite-in-ci.md`
+
+Listed in `src/socle-files.ts` after `intentions/baseline.md`, where the
+unreleased ones went last time. Outline, full text to be typed from it:
+
+- Frontmatter: `id: unreleased/full-suite-in-ci`, `classification: migration`.
+- Title: "The full suite runs in CI, on the pull request, once".
+- **Goal** — §F of the glue has a Test one file line and says the Test line
+  (the full suite) is CI's, run on the pull request once; §I has a Before
+  merging line; the human has answered whether the project's CI follows.
+- **Why** — agents ran the whole suite in every session and CI ran it
+  again, and sessions stacked suites on one machine. The discipline, the
+  spec template and `slice-task` now say a session runs the test files of
+  its change; the update copies them, but the glue is the project's and
+  the update never writes it, so §F keeps naming the full suite as a gate
+  command until it changes. With no CI run on the main branch after a
+  merge, a pull request behind its base merges code no CI ran with the
+  base: the Before merging line checks it, since a free forge cannot
+  enforce it.
+- **Applies When** — §F has no Test one file line; §I has no Before
+  merging line; a CI workflow runs the full suite on a push to the main
+  branch, or on a release-please Release PR.
+- **Do Not Apply When** — the repo has no `.agents/project.md`: the
+  baseline intention writes one.
+- **Observable Gaps** —
+  1. *The command for one test file.* Signal: no Test one file line.
+     Find the runner's one-file command (package.json, test config,
+     README), write it after Test, and §F's comment from the reference.
+     Done when the line names a command and the comment says the Test
+     line is CI's.
+  2. *A project with no CI.* Signal: no CI configuration runs the Test
+     line on a pull request. Tell the human; write on the Test line that no
+     CI runs it. Done when the Test line says CI runs it, or that none does.
+  3. *Before merging.* Signal: no Before merging line in §I. Copy it from
+     the reference. Done when §I has it.
+  4. *The project's CI.* Signal: a CI workflow runs the full suite on a
+     push to the main branch, or on the Release PR. Put the question to the
+     human, with chisel's own `ci.yml` as the example (pull requests only,
+     the Test step skipped on `autorelease: pending`); change it only on
+     his word. Done when he has answered and the CI matches the answer.
+- **Out of Scope** — the glue's other sections; the workflow and the
+  discipline (managed files the update copies); a CI's other jobs
+  (lint, build, release).
+- **Reference Paths** — `.agents/project.md` **adapt** (§F and §I, with the
+  project's commands); `.agents/discipline.md`,
+  `project-management/000-template.spec.md`,
+  `.agents/skills/slice-task/SKILL.md` **copy**, by the update.
+- **Validation** — §F has a `Test one file` line; §F's comment says the
+  Test line runs in CI, on the pull request; §I has a `Before merging`
+  line; the human's answer on the CI is in the session's notes.
+- **Record Result** — `chisel record unreleased/full-suite-in-ci --applied`,
+  or `--skipped "<reason>"` after the human's word.
+
+### Order and gates
+
+One pass, one Typist, one commit per group: (a) glue template + this
+glue + discipline + spec template + slice-task; (b) `ci.yml` + maintainer
+docs; (c) intention + `socle-files.ts`. Gate after each: `deno task check`,
+then `deno test -A test/integrity.test.ts test/init.test.ts
+test/check.test.ts` in the background; `diff` silent on each mirror pair.
+Never `deno task test`.
+
+### Decisions the spec left to the plan
+
+- The new line is named **Test one file** and sits right after **Test**.
+- The no-CI suite is run by "whoever opens the pull request", just before:
+  in chisel that is the Architect, after the close, outside the Mason's
+  session — so the discipline's "never in a task's session" holds.
+- The renamed criterion is `gates-green`, the name this spec already uses.
+- The out-of-date branch is updated by merging the base in, never by a
+  rebase (a rebase needs a forced push).
+- The `chisel-setup` skill is not touched: it writes §F from the
+  reference, so the new line and its comment come with it; its "§I's two
+  lines" sentence still names the two lines it answers.
+
+## Worklog
+
+- 2026-12-11 — Read the charter, discipline, workflow, spec and every file
+  in scope; wrote this plan. No code.
+
+## Implementation Checkboxes
+
+- [ ] Glue template §F and §I
+- [ ] This repo's glue §F and §I
+- [ ] Discipline rule 4, both copies
+- [ ] Spec template criterion, both copies
+- [ ] `slice-task` criterion, both copies
+- [ ] `ci.yml`: no push trigger, Test skipped on the Release PR
+- [ ] `chisel-release`, `CONTRIBUTING.md`, `RELEASING.md`, `test/TESTS.md`
+- [ ] The intention, listed in `src/socle-files.ts`
+- [ ] Gates green, mirrors identical
+
+## Notes & Snippets
+
+- Chisel-lead-ux's coming sentence "Push only once the gate commands of
+  `.agents/project.md` pass locally" stays true and cheap: the gate
+  commands are now the check plus the test files of the change.
+- `grep -rn "deno task test"` outside `project-management/` and `.github/`
+  after the change: `README.md`, `test/TESTS.md`, `CONTRIBUTING.md` (says
+  CI runs it), `RELEASING.md` (the CI row), `.agents/project.md` (Test
+  line, CI only). `deno.json` defines it as `"test": "deno test -A test/"`.
+
+## Plan report (sent to the Architect)
+
+Plan: §F of the glue (template and this repo) gets a **Test one file**
+line after **Test**, and its comment says the gate commands run the test
+files of the change, the Test line being CI's, once on the pull request,
+or run once locally by whoever opens it in a project with no CI. §I gets a
+**Before merging** line (`git fetch` + `git merge-base --is-ancestor`,
+exit 0 = up to date; else merge the base in, push, wait for CI). Rule 4
+of the discipline says it in one sentence; `suite-green` becomes
+`gates-green` in the spec template and `slice-task`; `ci.yml` drops
+`push: main` and skips Test on `autorelease: pending`; four maintainer docs
+stop asking for the suite; a `migration` intention with four gaps. One
+Typist on Sonnet, three commits.
+
+Questions:
+
+1. **The Release PR runs no test at all.** CI skips the suite there, and
+   the promotion edits `src/socle-files.ts` and moves intention files,
+   which `test/integrity.test.ts` guards. I propose the `chisel-release`
+   skill run `deno test -A test/integrity.test.ts` in place of
+   `deno task test` (the "test files of the change" rule applied). Or
+   drop the test line there entirely and rely on `release-check promoted`.
+2. **No-CI fallback, who runs it.** I write "whoever opens the pull
+   request runs the suite once, locally, just before", so it stays out of
+   a Mason's session. OK?
+
+## Diff-Review Findings
