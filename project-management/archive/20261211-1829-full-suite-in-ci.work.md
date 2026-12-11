@@ -1,15 +1,14 @@
 # The full suite runs only in CI, on the pull request, once — work
 
 Created by the Mason at the plan step, 2026-12-11. Spec:
-`project-management/tasks/20261211-1829-full-suite-in-ci.spec.md`.
+`project-management/archive/20261211-1829-full-suite-in-ci.spec.md`.
 
 **Plan:** approved by the Architect (crewmate chisel-tests-en-ci), 2026-12-11, resumed by the Mason's agent id in the Architect's session, with these rulings: question 1 — the recommended answer (`deno test -A test/integrity.test.ts` in `chisel-release` step 3); question 2 — "whoever opens the pull request runs it once, locally, just before" accepted; correction — the intention's gap 4 says "the human's word", never "his word".
 <!-- Once approved: approved by <who>, <date>[, with the corrections below]. -->
 
-**Depth:** written at the close.
-<!-- chosen <the spec's Review depth line, or §J's default>; floor
-<captures, or none>, from <the screens the diff touches, or "no screen
-touched">; at the floor, or above it: <what was added>, because <why>. -->
+**Depth:** chosen `full` (the spec's Review depth line); floor none, from
+"no screen touched" (prose, one workflow file, one line of
+`src/socle-files.ts`); at the floor.
 
 ## Program Design
 

@@ -1,6 +1,6 @@
 # The full suite runs only in CI, on the pull request, once
 
-**Status:** in-progress
+**Status:** done
 **Review depth:** full
 **One shot:** the human asked for it; final review kept
 
@@ -68,41 +68,41 @@ pull request and again on each push to `main`.
 
 ## Acceptance Criteria
 
-- [ ] **glue-template-splits-the-tests** — `socle/agents/project.md.tpl`
+- [x] **glue-template-splits-the-tests** — `socle/agents/project.md.tpl`
   §F has a line for the command that runs one test file, and says in its
   comment that a session runs the gate commands with that line on the test
   files its change touches, never the full **Test** line, which CI runs on
   the pull request, once; a project with no CI says so on its Test line and
   runs the suite once, locally, just before the pull request.
-- [ ] **this-glue-splits-the-tests** — `.agents/project.md` §F says the same
+- [x] **this-glue-splits-the-tests** — `.agents/project.md` §F says the same
   for this repo: `deno test -A <file>` for one file, `deno task test` in CI
   only.
-- [ ] **discipline-says-it** — `discipline.md` rule 4 ("Verify before
+- [x] **discipline-says-it** — `discipline.md` rule 4 ("Verify before
   done"), identical in `.agents/` and `socle/agents/`, names the test files
   of the change instead of "tests", and says the full suite never runs in
   a task's session.
-- [ ] **template-criterion-can-be-ticked** — the spec template (both
+- [x] **template-criterion-can-be-ticked** — the spec template (both
   copies) and the `slice-task` skill (both copies) no longer carry
   "suite-green — all tests pass"; their criterion is ticked from the gate
   commands, the full suite left to the pull request's CI.
-- [ ] **merge-checks-up-to-date** — §I of the glue template and of this
+- [x] **merge-checks-up-to-date** — §I of the glue template and of this
   repo's glue has a "Before merging" line: the pull request is up to date
   with its base, checked with a git command any forge allows, and brought up
   to date (then its CI waited for) when it is not.
-- [ ] **ci-only-on-pull-requests** — `.github/workflows/ci.yml` has no
+- [x] **ci-only-on-pull-requests** — `.github/workflows/ci.yml` has no
   `push:` trigger, and its Test step carries the same `autorelease: pending`
   skip as `pr-lint.yml`; the Check step still runs.
-- [ ] **no-local-suite-in-this-repo** — `grep -rn "deno task test"` outside
+- [x] **no-local-suite-in-this-repo** — `grep -rn "deno task test"` outside
   `project-management/` and `.github/` finds only the places that say the
   suite is CI's, or how to run it by hand on purpose (`test/TESTS.md`,
   `README.md`, `deno.json`).
-- [ ] **intention-ships** — `socle/intentions/unreleased/full-suite-in-ci.md`
+- [x] **intention-ships** — `socle/intentions/unreleased/full-suite-in-ci.md`
   exists, classified `migration`, follows `socle/intentions/TEMPLATE.md`,
   and is listed in `src/socle-files.ts`.
-- [ ] **mirrors-identical** — every changed file under `.agents/` that has
+- [x] **mirrors-identical** — every changed file under `.agents/` that has
   a `socle/` copy is byte-identical to it (`diff` silent), and the two spec
   templates too.
-- [ ] **gates-green** — `deno task check` passes, and the test files the
+- [x] **gates-green** — `deno task check` passes, and the test files the
   change touches pass (`deno test -A` on `test/integrity.test.ts`,
   `test/init.test.ts`, `test/check.test.ts`); the full suite runs in the
   pull request's CI.
@@ -157,7 +157,7 @@ merge ("After the close") ─► §I: Before merging — PR up to date with its 
 
 ## Deliverables
 
-- [ ] The changed pages, the intention, `ci.yml`, the synthesis.
+- [x] The changed pages, the intention, `ci.yml`, the synthesis.
 
 ## References
 
