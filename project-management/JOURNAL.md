@@ -5,6 +5,31 @@ ships.
 
 ---
 
+## 57. 2026-12-11 — The full suite runs only in CI
+
+The Owner ruled that full suites run in CI, on the pull request, once,
+after a night where another project's agents stacked full suites on one
+machine. §F of the glue now says what a session runs: the gate commands,
+with a new **Test one file** line on the test files of the change. The
+**Test** line, the full suite, is CI's. A project with no CI runs it once,
+locally, before the pull request. Discipline rule 4 says it in one
+sentence, and `suite-green` becomes `gates-green` in the spec template
+and `slice-task`. §I gains a **Before merging** line: the pull request is
+up to date with its base, checked with `git merge-base --is-ancestor`. This
+repo's `ci.yml` runs on pull requests only and skips the suite on the
+Release PR. The `chisel-release` skill runs `test/integrity.test.ts`
+instead of the suite. The intention `unreleased/full-suite-in-ci`
+(migration) carries the change to equipped repos.
+
+The task ran in one shot. The Mason planned it, the Architect ruled on two
+questions, and a Sonnet Typist typed it in three commits. The fresh spec
+reviewer caught the intention's draft telling an agent to edit a
+project's CI, which both the spec and `chisel-update` forbid; the Mason
+fixed it. The task never ran `deno task test`: the pull request's CI runs
+it.
+
+---
+
 ## 56. 2026-11-22 — A touched screen has a proof
 
 Slice 04 of the human-review task gives the review its second reading.

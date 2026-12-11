@@ -23,9 +23,11 @@ feature; the only difference is the paperwork.
    surface it.
 
 4. **Verify before "done".** Run the project's gate commands declared in
-   `.agents/project.md` §F (lint, tests, build; a browser check when UI
-   behaviour changed). Evidence first — red output is reported as red, never
-   narrated as green.
+   `.agents/project.md` §F (lint, the test files of the change, build; a
+   browser check when UI behaviour changed). The full suite never runs in
+   a task's session: it runs once, on the pull request, as §F says.
+   Evidence first — red output is reported as red, never narrated as
+   green.
 
 5. **The bridge rule.** No task artifact for casual conversation or a
    quick fix. But when a conversation turns into real, scoped, multi-step

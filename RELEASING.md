@@ -90,7 +90,7 @@ after a promotion, promote again.
 |---|---|
 | `release-please-config.json`, `.release-please-manifest.json` | How release-please versions chisel: `simple` type, `v` tags, version mirrored into `deno.json`, history read from the commit before v2. The manifest holds the last released version. |
 | `.github/workflows/release.yml` | On a push to `main`: release-please, then, when a release was created, the notes and the publish. Run by hand with a tag, it retries the publish only. |
-| `.github/workflows/ci.yml` | "Check and test": `deno task check` and `deno task test`. |
+| `.github/workflows/ci.yml` | "Check and test", on every pull request: `deno task check`, then `deno task test`, which the Release PR skips. |
 | `.github/workflows/pr-lint.yml` | "PR title and description" and "Commits": every commit and the squash title are conventional. |
 | `.github/workflows/intention-gate.yml` | "Intention gate": a pull request that changes `socle/` adds an intention, or carries the `no-intention` label. |
 | `.github/workflows/intention-promote.yml` | "Intention promote": on the Release PR only, every intention is promoted. Its failure message is the command to run. |

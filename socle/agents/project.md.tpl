@@ -100,11 +100,20 @@ questionnaire directly. -->
 
 ## F · Gate commands
 
-<!-- Questionnaire asks: lint / test / build / browser-check commands,
-prefilled from repo exploration + package.json where possible. -->
+<!-- Questionnaire asks: lint / test / test-one-file / build /
+browser-check commands, prefilled from repo exploration + package.json
+where possible.
+
+The gate commands are what a task's session runs: Lint, Build, the
+Browser check when UI behaviour changed, and Test one file on each test
+file the change touches. The Test line is the full suite: a session never
+runs it; CI runs it on the pull request, once. A project with no CI says
+so on its Test line, and whoever opens the pull request runs the suite
+once, locally, just before. -->
 
 - **Lint:** _(none configured — example: `npm run lint`)_
 - **Test:** _(none configured — example: `npm test`)_
+- **Test one file:** _(none configured — example: `npx vitest run <file>`)_
 - **Build:** _(none configured — example: `npm run build`)_
 - **Browser check:** _(none configured — example: `npm run dev` + manual check)_
 
@@ -147,6 +156,11 @@ action — never inferred from a "go" given on another subject. A glue
 without this section means the default. -->
 
 - **Merge:** ask the human
+- **Before merging:** the pull request is up to date with its base:
+  `git fetch origin <base> <head>`, then `git merge-base --is-ancestor
+  origin/<base> origin/<head>` exits 0. When it exits 1, merge
+  `origin/<base>` into the branch, push, and wait for its CI to pass
+  before merging.
 - **Publish:** ask the human
 
 ## J · Review
