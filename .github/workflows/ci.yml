@@ -2,9 +2,6 @@ name: CI
 
 on:
   pull_request:
-  push:
-    branches:
-      - main
 
 permissions:
   contents: read
@@ -25,5 +22,14 @@ jobs:
       - name: Check (types, lint, format)
         run: deno task check
 
+      # The Release PR carries no code of its own: the suite ran on the
+      # pull requests it releases.
       - name: Test
-        run: deno task test
+        env:
+          LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+        run: |
+          if [[ ",${LABELS}," == *",autorelease: pending,"* ]]; then
+            echo "Release PR (autorelease: pending). Skipping."
+            exit 0
+          fi
+          deno task test

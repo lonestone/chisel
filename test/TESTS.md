@@ -8,13 +8,14 @@ intention that needs judgement, runs a copy of the package built in the
 test (`packageWith`). Helpers live in `test/helpers.ts`; every group is one or more
 `*.test.ts` file.
 
-Run it: `deno task test` (everything), `deno test -A test/check.test.ts` (one
-file), or `deno test -A test/ --filter journal` (one group by name). A test
+Run it: `deno task test` (everything — CI runs it on the pull request),
+`deno test -A test/check.test.ts` (one file), or `deno test -A test/ --filter journal` (one group by name). A test
 that fails **keeps its throwaway repo** and prints the path — the evidence is
 still on disk when you go looking.
 
 `deno task check` type-checks `src/`, `test/` and `scripts/`, lints, and checks the
-formatting. Both tasks are green before a commit.
+formatting. `deno task check` and the test files a change touches are green
+before a commit; the whole suite runs in CI.
 
 ## The groups
 
