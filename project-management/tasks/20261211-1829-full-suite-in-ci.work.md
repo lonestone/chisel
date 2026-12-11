@@ -3,7 +3,7 @@
 Created by the Mason at the plan step, 2026-12-11. Spec:
 `project-management/tasks/20261211-1829-full-suite-in-ci.spec.md`.
 
-**Plan:** waiting for the Architect's reading.
+**Plan:** approved by the Architect (crewmate chisel-tests-en-ci), 2026-12-11, resumed by the Mason's agent id in the Architect's session, with these rulings: question 1 — the recommended answer (`deno test -A test/integrity.test.ts` in `chisel-release` step 3); question 2 — "whoever opens the pull request runs it once, locally, just before" accepted; correction — the intention's gap 4 says "the human's word", never "his word".
 <!-- Once approved: approved by <who>, <date>[, with the corrections below]. -->
 
 **Depth:** written at the close.
@@ -203,7 +203,8 @@ unreleased ones went last time. Outline, full text to be typed from it:
      push to the main branch, or on the Release PR. Put the question to the
      human, with chisel's own `ci.yml` as the example (pull requests only,
      the Test step skipped on `autorelease: pending`); change it only on
-     his word. Done when he has answered and the CI matches the answer.
+     the human's word. Done when the human has answered and the CI
+     matches the answer.
 - **Out of Scope** — the glue's other sections; the workflow and the
   discipline (managed files the update copies); a CI's other jobs
   (lint, build, release).
