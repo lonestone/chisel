@@ -53,12 +53,15 @@ it, since a free forge cannot enforce it.
 4. **The project's CI.** Signal: a CI workflow runs the full suite on a
    push to the main branch, or on the Release PR. Put the question to the
    human, with chisel's own `ci.yml` as the example (pull requests only, the
-   Test step skipped on `autorelease: pending`). Change it only on the
-   human's word.
-   Done when: the human has answered and the CI matches the answer.
+   Test step skipped on `autorelease: pending`). The CI is the project's:
+   the human changes it, or asks for it as a task of its own.
+   Done when: the human has answered.
 
 ## Out of Scope
 
+- The commands already in §F: the intention adds a line, and every
+  existing command keeps its value.
+- The project's CI configuration: gap 4 asks the question, never edits it.
 - The glue's other sections.
 - The workflow and the discipline: managed files the update copies.
 - A CI's other jobs (lint, build, release).
@@ -76,7 +79,7 @@ it, since a free forge cannot enforce it.
 - §F has a `Test one file` line.
 - §F's comment says the Test line runs in CI, on the pull request.
 - §I has a `Before merging` line.
-- The human's answer on the CI is in the session's notes.
+- The human has answered gap 4's question on the CI.
 
 ## Record Result
 

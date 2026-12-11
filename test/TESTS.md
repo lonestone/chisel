@@ -9,8 +9,9 @@ test (`packageWith`). Helpers live in `test/helpers.ts`; every group is one or m
 `*.test.ts` file.
 
 Run it: `deno task test` (everything — CI runs it on the pull request),
-`deno test -A test/check.test.ts` (one file), or `deno test -A test/ --filter journal` (one group by name). A test
-that fails **keeps its throwaway repo** and prints the path — the evidence is
+`deno test -A test/check.test.ts` (one file), or
+`deno test -A test/ --filter journal` (one group by name). A test that
+fails **keeps its throwaway repo** and prints the path — the evidence is
 still on disk when you go looking.
 
 `deno task check` type-checks `src/`, `test/` and `scripts/`, lints, and checks the

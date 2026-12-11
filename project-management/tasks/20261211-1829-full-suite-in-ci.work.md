@@ -252,6 +252,10 @@ Never `deno task test`.
   `RELEASING.md`, `test/TESTS.md`.
 - 2026-12-11 — Typist, group (c): the intention, listed in
   `src/socle-files.ts`.
+- 2026-12-11 — Mason, after `code-review`: fixed the intention's gap 4,
+  Out of Scope and Validation, and re-wrapped `test/TESTS.md`. The Mason
+  typed these itself under the retouch exception: a few lines, each
+  dictated by a finding.
 
 ## Implementation Checkboxes
 
@@ -302,3 +306,55 @@ Questions:
    a Mason's session. OK?
 
 ## Diff-Review Findings
+
+`code-review` against `origin/main`, two fresh reviewers, 2026-12-11.
+
+### Spec
+
+- **The intention's gap 4 had the agent edit the project's CI.** The spec
+  says "Another project's CI configuration: the intention puts the
+  question to its human, it does not edit it", and the `chisel-update`
+  skill's "What is never touched" list names CI. **Fixed:** gap 4 is done
+  when the human has answered. The CI is the human's to change, or to ask
+  for as a task of its own. Out of Scope now names the project's CI.
+- **Gap 1 against "the project's own answers … gate commands" of
+  `chisel-update`.** The spec asks for the new line. **Fixed:** Out of
+  Scope says the intention adds a line and every existing command keeps
+  its value.
+- **Validation "in the session's notes" named no file.** **Fixed:** "The
+  human has answered gap 4's question on the CI."
+- **`chisel-setup` prefills §F only from `lint`, `test`, `typecheck` and
+  `build`.** **Answered, no change:** setup writes §F from the reference,
+  which carries the Test one file line and its example, and asks for the
+  section's commands. The spec leaves setup out of scope.
+- **Before merging: a fork's head is not on `origin`, and exit 128 (a bad
+  ref) is not exit 1.** **Answered, no change:** the line says exit 0 means
+  up to date, which is the direction that matters. An error exit is a
+  failed command, which the discipline already has the agent report. Fork
+  pull requests are not a case the glue describes today.
+- The ten acceptance criteria hold against the tree, per the reviewer's own
+  run of the grep and the `diff`s.
+
+### Standards
+
+- **`test/TESTS.md` had a line of about 115 characters.** **Fixed:**
+  re-wrapped.
+- **"Once" while `pull_request` re-runs on every push.** **Answered, no
+  change:** "once" is the Owner's ruling ("une fois"), copied by the spec's
+  criteria. It means one run per pull request in CI, not one per session
+  plus one in CI. A re-run after a push is that same pull request's CI.
+- **The rule is repeated in rule 4, `gates-green`, `CONTRIBUTING.md`,
+  `test/TESTS.md` and `chisel-release`.** **Answered, no change:** the spec
+  makes §F the source and asks rule 4 to repeat it in one sentence, since
+  the discipline applies with no task ("Seams"). `gates-green` is the
+  criterion the spec asks the template to carry. The maintainer pages are
+  in scope because they used to ask for the suite. Each one says only what
+  its reader does.
+- **"Change it only on the human's word" was a no-op next to
+  `chisel-update`.** **Fixed:** the sentence went with the gap 4 fix.
+- **`release-please` named in a socle intention.** **Answered:** it is a
+  signal ("Applies When"). A repo without it never matches that bullet,
+  which is harmless.
+- **`README.md` still says `deno task test` runs the suite.** **Answered:**
+  the `no-local-suite-in-this-repo` criterion allows it. It says how to run
+  the suite by hand.
