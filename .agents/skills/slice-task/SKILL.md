@@ -113,8 +113,7 @@ user's perspective — not a layer-by-layer implementation list.
 ## Acceptance criteria
 
 - [ ] **descriptive-name** (machine-verifiable)
-- [ ] **gates-green** — the gate commands of `.agents/project.md` §F pass;
-  the full suite runs in the pull request's CI
+- [ ] **gates-green** — the gate commands of `.agents/project.md` §F pass
 
 ---
 

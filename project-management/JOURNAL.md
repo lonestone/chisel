@@ -9,24 +9,33 @@ ships.
 
 The Owner ruled that full suites run in CI, on the pull request, once,
 after a night where another project's agents stacked full suites on one
-machine. §F of the glue now says what a session runs: the gate commands,
-with a new **Test one file** line on the test files of the change. The
-**Test** line, the full suite, is CI's. A project with no CI runs it once,
-locally, before the pull request. Discipline rule 4 says it in one
-sentence, and `suite-green` becomes `gates-green` in the spec template
-and `slice-task`. §I gains a **Before merging** line: the pull request is
+machine. §F's comment in the glue is now the one place that says which
+tests run where: the gate commands, with a new **Test one file** line on
+the test files of the change; the **Test** line, the full suite, once per
+pull request in CI, and locally only to debug a CI failure, one task at a
+time. A project with no CI runs it once, locally, before the pull request.
+Discipline rule 4, `CONTRIBUTING.md` and `test/TESTS.md` point to §F, and
+`suite-green` becomes `gates-green` in the spec template and
+`slice-task`. §I gains a **Before merging** line: the pull request is
 up to date with its base, checked with `git merge-base --is-ancestor`. This
-repo's `ci.yml` runs on pull requests only and skips the suite on the
-Release PR. The `chisel-release` skill runs `test/integrity.test.ts`
-instead of the suite. The intention `unreleased/full-suite-in-ci`
+repo's `ci.yml` runs on pull requests only, the Release PR included. The
+`chisel-release` skill runs `test/integrity.test.ts` locally instead of
+the suite. The intention `unreleased/full-suite-in-ci`
 (migration) carries the change to equipped repos.
 
 The task ran in one shot. The Mason planned it, the Architect ruled on two
-questions, and a Sonnet Typist typed it in three commits. The fresh spec
+questions, and a Sonnet Typist typed it in three commits. The fresh code
 reviewer caught the intention's draft telling an agent to edit a
 project's CI, which both the spec and `chisel-update` forbid; the Mason
 fixed it. The task never ran `deno task test`: the pull request's CI runs
 it.
+
+The Owner's review (2026-12-12) sent it back for one round: the first
+draft said a session *never* runs the full suite, which left an agent no
+way to debug a CI failure; it skipped the suite on the Release PR, the
+last check before a release; and it said the rule in five files. The round
+lifted the ban, restored the suite on the Release PR, and wrote the rule
+once, in §F's comment.
 
 ---
 

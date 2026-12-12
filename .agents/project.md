@@ -107,15 +107,17 @@ questionnaire directly. -->
 browser-check commands, prefilled from repo exploration + package.json
 where possible.
 
-The gate commands are what a task's session runs: Lint, Build, the
-Browser check when UI behaviour changed, and Test one file on each test
-file the change touches. The Test line is the full suite: a session never
-runs it; CI runs it on the pull request, once. A project with no CI says
-so on its Test line, and whoever opens the pull request runs the suite
-once, locally, just before. -->
+This comment is the one place that says which tests run where; the
+other files point here. A task runs Lint, Build, the Browser check when
+UI behaviour changed, and Test one file on each test file the change
+touches. The Test line is the full suite: it runs once per pull request,
+in CI. A session runs it locally to debug a CI failure, one task at a
+time on a machine. A project with no CI says so on its Test line, and
+whoever opens the pull request runs the suite once, locally, just
+before. -->
 
 - **Lint:** `deno task check` (format, lint, type check)
-- **Test:** `deno task test` — CI only, on the pull request
+- **Test:** `deno task test` — the full suite, in CI (see above)
 - **Test one file:** `deno test -A <file>`
 - **Build:** _(none configured — example: `npm run build`)_
 - **Browser check:** _(none configured — example: `npm run dev` + manual check)_

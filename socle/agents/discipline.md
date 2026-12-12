@@ -23,9 +23,8 @@ feature; the only difference is the paperwork.
    surface it.
 
 4. **Verify before "done".** Run the project's gate commands declared in
-   `.agents/project.md` §F (lint, the test files of the change, build; a
-   browser check when UI behaviour changed). The full suite never runs in
-   a task's session: it runs once, on the pull request, as §F says.
+   `.agents/project.md` §F (lint, tests, build; a browser check when UI
+   behaviour changed); §F says which tests run locally and which in CI.
    Evidence first — red output is reported as red, never narrated as
    green.
 

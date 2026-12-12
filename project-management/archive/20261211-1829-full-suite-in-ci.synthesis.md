@@ -10,16 +10,17 @@ Code step, the Mason and Typist briefs, the human review's fixes. The
 spec template's `suite-green` criterion and the release skill did too, and
 this repo's CI ran the suite again after each merge into `main`.
 
-The rule now lives in one place: §F of the glue (the template and this
-repo's copy). The gate commands are what a task's session runs: Lint,
-Build, the Browser check when it applies, and a new **Test one file**
-line on each test file the change touches. The **Test** line stays: it is
-the full suite, which CI runs on the pull request. Discipline rule 4 says
-it in one sentence. `suite-green — all tests pass` becomes `gates-green`
-in the spec template and `slice-task`. §I gains a **Before merging** line,
+The rule now lives in one place: §F's comment in the glue (the template
+and this repo's copy). A task runs Lint, Build, the Browser check when it
+applies, and a new **Test one file** line on each test file the change
+touches. The **Test** line stays: it is the full suite, which runs once
+per pull request, in CI, and locally only to debug a CI failure, one task
+at a time on a machine. Discipline rule 4, `CONTRIBUTING.md` and
+`test/TESTS.md` point to §F without restating it. `suite-green — all tests
+pass` becomes `gates-green — the gate commands of §F pass` in the spec
+template and `slice-task`. §I gains a **Before merging** line,
 since nothing runs on `main` after the merge any more. `ci.yml` runs on
-pull requests only and skips its Test step on the Release PR. Four
-maintainer pages stop asking for the suite in a session. A `migration`
+pull requests only, the Release PR included. A `migration`
 intention carries the change to repos already equipped, whose glue
 `chisel update` never writes.
 
@@ -43,15 +44,30 @@ branches that edit that page.
   date. Otherwise the base is merged into the branch, the branch is pushed,
   and its CI is awaited. Merging the base in avoids a rebase, which would
   need a forced push.
-- **The Release PR is not tested in full.** CI skips the suite there, and
-  `deno task check` still runs. The `chisel-release` skill replaces
-  `deno task test` with `deno test -A test/integrity.test.ts`, the test file
-  that guards what the promotion moves. This is the Architect's ruling on
-  the plan's first question.
+- **The Release PR is tested in full, in CI**: the last check before a
+  release. Locally, the `chisel-release` skill replaces `deno task test`
+  with `deno test -A test/integrity.test.ts`, the test file that guards
+  what the promotion moves. This is the Architect's ruling on the plan's
+  first question.
 - **The intention never edits a project's CI.** Its last gap puts the
   question to the human, with chisel's `ci.yml` as the example, and closes
   once the human has answered. The first draft had the agent edit the CI;
   the code review caught it and the Mason fixed it.
+
+## Correction round, 2026-12-12
+
+Your review sent the first draft back on three points, now fixed:
+
+- It said a session *never* runs the full suite. An agent whose pull
+  request fails in CI needs it to debug. §F now allows it for that, one
+  task at a time, and no file says "never" about the suite.
+- It skipped the suite on the Release PR. The skip and its code are gone
+  from `ci.yml`.
+- It said the rule in five files. §F's comment says it; the others link
+  there.
+
+No CI run on `main` after a merge is restored: that part of the ruling
+stands.
 
 ## Data schema, before → after
 
@@ -63,7 +79,7 @@ The glue (`.agents/project.md`):
 ```
 →
 ```
-§F  Lint · Test (full suite, CI's) · Test one file · Build · Browser check
+§F  Lint · Test (full suite, in CI) · Test one file · Build · Browser check
 §I  Merge · Before merging · Publish
 ```
 
