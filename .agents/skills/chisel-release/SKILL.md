@@ -73,9 +73,8 @@ consent to ship.
    ```
 
    Done when all three exit 0. A failure stops the release: report the
-   command and its output. The full suite does not run on the Release PR:
-   CI skips it there, and `integrity` is the test file of what the
-   promotion moves.
+   command and its output. The full suite runs in the Release PR's CI;
+   `integrity` is the test file of what the promotion moves.
 
 4. **Push and stop.** Commit the promotion as
    `chore(release): promote the intentions of <version>` and push the

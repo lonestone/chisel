@@ -22,14 +22,5 @@ jobs:
       - name: Check (types, lint, format)
         run: deno task check
 
-      # The Release PR carries no code of its own: the suite ran on the
-      # pull requests it releases.
       - name: Test
-        env:
-          LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
-        run: |
-          if [[ ",${LABELS}," == *",autorelease: pending,"* ]]; then
-            echo "Release PR (autorelease: pending). Skipping."
-            exit 0
-          fi
-          deno task test
+        run: deno task test
