@@ -254,12 +254,15 @@ differing without a map, four new).
   map beside the after, page, report), its mirror, `socle-files.ts`, golden
   tree: `proofs-page`, `captures`, `init`, `integrity` green, `deno task check`
   green.
+- 2026-12-16, Typist: test 3 red (stale maps, size changes, left-out files
+  absent), then the script's truth table, mirrored: green. The test's first
+  expected count (8 screens) was my miscount of the fixture, corrected to 7.
 
 ## Implementation Checkboxes
 
 - [x] Node helpers moved to `test/helpers.ts`; tests 1 and 2 red, then the
       script, its mirror, `socle-files.ts`, the golden tree: green
-- [ ] Test 3: the truth table and stale maps
+- [x] Test 3: the truth table and stale maps
 - [ ] Tests 4 and 5: escaping, nested folders, videos
 - [ ] Test 6: the `.gitignore` gesture in `captures.ts` and its mirror
 - [ ] `visual-proof` skill, `workflow.md` steps 7 and 8, §J comments

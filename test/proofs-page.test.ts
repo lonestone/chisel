@@ -172,3 +172,105 @@ Deno.test({
       );
     }),
 });
+
+const images = (text: string) =>
+  [...text.matchAll(/<img [^>]*src="data:image\/png;base64,([^"]+)"/g)]
+    .map((match) => match[1]);
+
+Deno.test({
+  name:
+    "proofs-page: each case of the truth table says what the files say, no more",
+  ignore: !NODE,
+  fn: () =>
+    withRepo(async (workspace) => {
+      const folder = await workspace.dir("table.proofs");
+      const longAgo = new Date(Date.now() - 3600 * 1000);
+
+      // Bytes differ, no map: the page does not claim to know where.
+      await put(folder, "before/nomap.png", png(390, 900, "nomap-before"));
+      await put(folder, "after/nomap.png", png(390, 900, "nomap-after"));
+      // Bytes differ, and the map is from an earlier run: not shown.
+      await put(folder, "before/stale.png", png(390, 900, "stale-before"));
+      await put(folder, "after/stale.png", png(390, 900, "stale-after"));
+      await put(folder, "after/stale.diff.png", png(390, 900, "stale-map"));
+      await Deno.utime(join(folder, "after/stale.diff.png"), longAgo, longAgo);
+      // A file that is not a PNG: its size is unknown, nothing crashes.
+      await put(folder, "before/broken.png", "not a png, one way");
+      await put(folder, "after/broken.png", "not a png, another way");
+      // The size changes, with a fresh map, and with a stale one.
+      await put(folder, "before/sized.png", png(390, 2001, "sized-before"));
+      await put(folder, "after/sized.png", png(390, 1958, "sized-after"));
+      await put(folder, "after/sized.diff.png", png(390, 2001, "sized-map"));
+      await put(folder, "before/sizedstale.png", png(390, 2001, "ss-before"));
+      await put(folder, "after/sizedstale.png", png(390, 1958, "ss-after"));
+      await put(folder, "after/sizedstale.diff.png", png(390, 2001, "ss-map"));
+      await Deno.utime(
+        join(folder, "after/sizedstale.diff.png"),
+        longAgo,
+        longAgo,
+      );
+      // Before only.
+      await put(folder, "before/gone.png", png(390, 900, "gone"));
+      // Same bytes, and a leftover map beside them.
+      await put(folder, "before/same.png", png(390, 900, "same"));
+      await put(folder, "after/same.png", png(390, 900, "same"));
+      await put(folder, "after/same.diff.png", png(390, 900, "same-map"));
+      // Files that are no screen.
+      await put(folder, "README.md", "notes");
+      await put(folder, "after/orphan.diff.png", png(390, 900, "orphan"));
+      await put(folder, "before/x.diff.png", png(390, 900, "x"));
+      await put(folder, "diff/y.png", png(390, 900, "y"));
+
+      const expected = [
+        join(folder, "proofs.html"),
+        "7 screens: 2 size changed, 3 differs, 1 no after, 1 identical.",
+        "- size changed: sized (390×2001 → 390×1958)",
+        "- size changed: sizedstale (390×2001 → 390×1958; the diff map is from an earlier run)",
+        "- differs: broken (unknown size → unknown size; no diff map shows where)",
+        "- differs: nomap (390×900 → 390×900; no diff map shows where)",
+        "- differs: stale (390×900 → 390×900; the diff map is from an earlier run)",
+        "- no after: gone (before 390×900)",
+        "- identical: same (390×900)",
+        "Left out of the page:",
+        "- README.md",
+        "- after/orphan.diff.png",
+        "- after/same.diff.png",
+        "- before/x.diff.png",
+        "- diff/y.png",
+        "",
+      ].join("\n");
+      const first = await run(folder);
+      assertEquals(first.code, 0, first.stderr);
+      assertEquals(first.stdout, expected);
+
+      // A second run overwrites the page; its own files are not left out.
+      const second = await run(folder);
+      assertEquals(second.stdout, expected);
+
+      const html = await Deno.readTextFile(join(folder, "proofs.html"));
+      const section = (name: string) =>
+        html.match(
+          new RegExp(`<details open data-screen="${name}"[\\s\\S]*?</details>`),
+        )?.[0] ?? "";
+      assertEquals(images(section("sized")).length, 3);
+      assertEquals(images(section("sizedstale")).length, 2);
+      assertEquals(images(section("stale")).length, 2);
+      assertEquals(images(section("nomap")).length, 2);
+      assertEquals(images(section("gone")), [
+        encodeBase64(png(390, 900, "gone")),
+      ]);
+      assertStringIncludes(section("gone"), "No after capture");
+      assertStringIncludes(section("stale"), "from an earlier run");
+      assertStringIncludes(section("nomap"), "no diff map shows where");
+      assertStringIncludes(html, "Left out of the page");
+      assertStringIncludes(html, "after/orphan.diff.png");
+      assert(
+        !images(html).includes(encodeBase64(png(390, 900, "stale-map"))),
+        "a map from an earlier run is not shown",
+      );
+      assert(
+        !images(html).includes(encodeBase64(png(390, 900, "same-map"))),
+        "a leftover map beside identical files is not shown",
+      );
+    }),
+});

@@ -21,6 +21,7 @@ export type Screen = {
   before?: string;
   after?: string;
   map?: string;
+  staleMap?: string; // a diff map from an earlier run: never shown, only mentioned
   beforeSize?: Size;
   afterSize?: Size;
 };
@@ -50,6 +51,10 @@ export function pngSize(bytes: Uint8Array): Size | undefined {
 
 const sameBytes = (a: Uint8Array, b: Uint8Array): boolean => Buffer.compare(a, b) === 0;
 
+// A map written by captures.ts comes after all its captures, so an honest one
+// is never older than its pair; a second of slack absorbs a copy or a checkout.
+const MAP_SLACK_MS = 1000;
+
 export function readProofs(folder: string): Proofs {
   if (!existsSync(folder) || !statSync(folder).isDirectory()) throw new Error(`no such folder: ${folder}`);
   const files = readdirSync(folder, { recursive: true, withFileTypes: true })
@@ -57,25 +62,37 @@ export function readProofs(folder: string): Proofs {
     .map((entry) => relative(folder, join(entry.parentPath, entry.name)).split("\\").join("/"));
   const under = (dir: string) => files.filter((f) => f.startsWith(`${dir}/`) && f.endsWith(".png") && !f.endsWith(".diff.png")).map((f) => f.slice(dir.length + 1, -4));
   const names = [...new Set([...under("before"), ...under("after")])];
+  const shown = new Set<string>();
+  const mtime = (path: string) => statSync(join(folder, path)).mtimeMs;
   const screens: Screen[] = names.map((name) => {
     const before = `before/${name}.png`;
     const after = `after/${name}.png`;
     const hasBefore = files.includes(before);
     const hasAfter = files.includes(after);
+    shown.add(before).add(after);
     if (!hasBefore) return { name, status: "new", after, afterSize: pngSize(readFileSync(join(folder, after))) };
     if (!hasAfter) return { name, status: "no-after", before, beforeSize: pngSize(readFileSync(join(folder, before))) };
     const b = readFileSync(join(folder, before));
     const a = readFileSync(join(folder, after));
     const screen: Screen = { name, status: "differs", before, after, beforeSize: pngSize(b), afterSize: pngSize(a) };
-    if (sameBytes(a, b)) screen.status = "identical";
-    else if (files.includes(`after/${name}.diff.png`)) {
-      screen.status = "changed";
-      screen.map = `after/${name}.diff.png`;
+    if (sameBytes(a, b)) {
+      screen.status = "identical";
+      return screen;
     }
+    const map = `after/${name}.diff.png`;
+    if (files.includes(map)) {
+      shown.add(map);
+      if (mtime(map) >= Math.max(mtime(before), mtime(after)) - MAP_SLACK_MS) screen.map = map;
+      else screen.staleMap = map;
+    }
+    const sizes = screen.beforeSize && screen.afterSize && (screen.beforeSize.width !== screen.afterSize.width || screen.beforeSize.height !== screen.afterSize.height);
+    if (sizes) screen.status = "size-changed";
+    else if (screen.map) screen.status = "changed";
     return screen;
   });
   screens.sort((x, y) => rankOf(x.status) - rankOf(y.status) || x.name.localeCompare(y.name, "en", { numeric: true }));
-  return { screens, videos: [], leftOut: [] };
+  const leftOut = files.filter((f) => !shown.has(f) && f !== "proofs.html" && basename(f) !== ".gitignore").sort();
+  return { screens, videos: [], leftOut };
 }
 
 export function escapeHtml(text: string): string {
@@ -115,6 +132,9 @@ export function renderPage(folder: string, proofs: Proofs): string {
         `<div class="row">${figure(folder, "Identical", s.after, s.name, "")}</div></section>`).join("\n") +
       `\n</details>`
     : "";
+  const leftOut = proofs.leftOut.length
+    ? `<section><h2>Left out of the page</h2><ul>${proofs.leftOut.map((f) => `<li>${escapeHtml(f)}</li>`).join("")}</ul></section>`
+    : "";
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -139,6 +159,7 @@ img { max-width: 100%; height: auto; }
 <p>${counts(proofs.screens)}</p>
 ${sections}
 ${folded}
+${leftOut}
 </body>
 </html>
 `;
@@ -147,12 +168,14 @@ ${folded}
 function sizeLine(s: Screen): string {
   if (s.status === "new") return `after ${sizeText(s.afterSize)}`;
   if (s.status === "no-after") return `before ${sizeText(s.beforeSize)}`;
-  return `${sizeText(s.beforeSize)} → ${sizeText(s.afterSize)}`;
+  const note = s.staleMap ? "the diff map is from an earlier run" : s.status === "differs" ? "no diff map shows where" : "";
+  return `${sizeText(s.beforeSize)} → ${sizeText(s.afterSize)}${note ? `; ${note}` : ""}`;
 }
 
 export function textReport(page: string, proofs: Proofs): string {
   const lines = [page, counts(proofs.screens)];
   for (const s of proofs.screens) lines.push(`- ${labelOf(s.status)}: ${s.name} (${s.status === "identical" ? sizeText(s.afterSize) : sizeLine(s)})`);
+  if (proofs.leftOut.length) lines.push("Left out of the page:", ...proofs.leftOut.map((f) => `- ${f}`));
   return lines.join("\n");
 }
 
