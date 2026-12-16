@@ -285,6 +285,14 @@ differing without a map, four new).
   wide as an image, pushed a new screen's image out of view: one CSS line
   narrows it. Typed here, with two sentences of the prose: a retouch of a
   few lines.
+- 2026-12-16, Typist: review fixes. Test red, then the warning when the
+  folder's own `.gitignore` has no `*` line (report only, page untouched);
+  `sizes` renamed `sizeDiffers`; the slack comment says why `cp -a`; the test
+  helpers `images` and `section` moved to file level. Skill, step 8 "Proofs"
+  bullet (e2e results as text, no page without capture or recording) and the
+  intention (gap 5 and its validation only for another command; Why names
+  §J and step 8 in full, and what it replaces) amended; `TESTS.md` row
+  updated; mirrors identical.
 
 ## Implementation Checkboxes
 

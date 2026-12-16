@@ -14,15 +14,18 @@ remake the proofs, with no image.
 
 ## Why
 
-Chisel used to say the proof files go in the folder §J names, are tracked
-by git, and are each linked from the pull request's description. The repo
-filled with images (one repo holds 175 images, about 29 MB), and the human
-did not know what to look at: one image per click, no diff map, no word on
-what changed. Now the proofs folder is never committed. The `visual-proof`
-skill ships a page command that builds one page from it, and step 8 of
-`.agents/workflow.md` opens that page with `crit preview`. A repo that
-keeps the old wording keeps telling its agents to commit proofs, and each
-task adds images to its history for good.
+Chisel used to say the proof files go in the folder that §J · Review of
+`.agents/project.md` names, are tracked by git, and are each linked from
+the pull request's description. This intention replaces what
+`0.5.0/visual-proof` says of proofs linked from the pull request's
+description. The repo filled with images (one repo holds 175 images, about
+29 MB), and the human did not know what to look at: one image per click, no
+diff map, no word on what changed. Now the proofs folder is never
+committed. The `visual-proof` skill ships a page command that builds one
+page from it, and Human review (step 8) of `.agents/workflow.md` opens that
+page with `crit preview`. A repo that keeps the old wording keeps telling
+its agents to commit proofs, and each task adds images to its history for
+good.
 
 ## Applies When
 
@@ -69,7 +72,8 @@ None beyond the human's decision.
    `git check-ignore` on a file of its output folder says the file is not
    ignored. The shipped commands write a `.gitignore` holding `*` in their
    folder, so only another command is concerned. Make that folder ignored.
-   Done when: `git check-ignore` names a file of its output folder.
+   Done when: for each screenshot or recording command other than the one
+   the skill ships, `git check-ignore` names a file of its output folder.
 6. **A linter or type checker.** Signal: its configuration excludes
    `captures.ts` by name. Add
    `.agents/skills/visual-proof/scripts/proofs-page.ts` beside it.
@@ -97,7 +101,8 @@ None beyond the human's decision.
 - `git ls-files` under the proofs folder and the `*.proofs/` folders lists
   nothing the human did not choose to keep.
 - `git check-ignore` names a file of the output folder of each screenshot
-  or recording command §J names.
+  or recording command §J names other than the one the skill ships (whose
+  folder has no `.gitignore` before its first run).
 - No linter or type checker configuration that excludes `captures.ts` lacks
   `proofs-page.ts`.
 

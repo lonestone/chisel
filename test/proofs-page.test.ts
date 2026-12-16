@@ -35,7 +35,17 @@ const SCRIPT = join(
 import type { Proofs } from "../socle/agents/skills/visual-proof/scripts/proofs-page.ts";
 
 const NODE = recentNode();
+// Keeps the type-only import used, so that `deno task check` covers the script.
 export type { Proofs };
+
+const images = (text: string) =>
+  [...text.matchAll(/<img [^>]*src="data:image\/png;base64,([^"]+)"/g)]
+    .map((match) => match[1]);
+
+const section = (html: string, name: string) =>
+  html.match(
+    new RegExp(`<details open data-screen="${name}"[\\s\\S]*?</details>`),
+  )?.[0] ?? "";
 
 /** A PNG signature, an IHDR chunk with the size, then bytes that tell files apart. */
 function png(width: number, height: number, tag: string): Uint8Array {
@@ -148,20 +158,13 @@ Deno.test({
       assert(place("home") < place("fresh"), "changed before new");
       assert(place("fresh") < place("stable"), "new before identical");
 
-      const section = (name: string) =>
-        html.match(
-          new RegExp(`<details open data-screen="${name}"[\\s\\S]*?</details>`),
-        )?.[0] ?? "";
-      const images = (text: string) =>
-        [...text.matchAll(/<img [^>]*src="data:image\/png;base64,([^"]+)"/g)]
-          .map((match) => match[1]);
-      assertEquals(images(section("home")), [
+      assertEquals(images(section(html, "home")), [
         encodeBase64(homeBefore),
         encodeBase64(homeAfter),
         encodeBase64(homeMap),
       ]);
-      assertEquals(images(section("fresh")), [encodeBase64(fresh)]);
-      assertStringIncludes(section("fresh"), "No before capture");
+      assertEquals(images(section(html, "fresh")), [encodeBase64(fresh)]);
+      assertStringIncludes(section(html, "fresh"), "No before capture");
 
       const folded = html.match(
         /<details>(?:(?!<details)[\s\S])*?data-screen="stable"[\s\S]*?<\/details>/,
@@ -188,10 +191,6 @@ Deno.test({
       );
     }),
 });
-
-const images = (text: string) =>
-  [...text.matchAll(/<img [^>]*src="data:image\/png;base64,([^"]+)"/g)]
-    .map((match) => match[1]);
 
 Deno.test({
   name:
@@ -264,20 +263,16 @@ Deno.test({
       assertEquals(second.stdout, expected);
 
       const html = await Deno.readTextFile(join(folder, "proofs.html"));
-      const section = (name: string) =>
-        html.match(
-          new RegExp(`<details open data-screen="${name}"[\\s\\S]*?</details>`),
-        )?.[0] ?? "";
-      assertEquals(images(section("sized")).length, 3);
-      assertEquals(images(section("sizedstale")).length, 2);
-      assertEquals(images(section("stale")).length, 2);
-      assertEquals(images(section("nomap")).length, 2);
-      assertEquals(images(section("gone")), [
+      assertEquals(images(section(html, "sized")).length, 3);
+      assertEquals(images(section(html, "sizedstale")).length, 2);
+      assertEquals(images(section(html, "stale")).length, 2);
+      assertEquals(images(section(html, "nomap")).length, 2);
+      assertEquals(images(section(html, "gone")), [
         encodeBase64(png(390, 900, "gone")),
       ]);
-      assertStringIncludes(section("gone"), "No after capture");
-      assertStringIncludes(section("stale"), "from an earlier run");
-      assertStringIncludes(section("nomap"), "no diff map shows where");
+      assertStringIncludes(section(html, "gone"), "No after capture");
+      assertStringIncludes(section(html, "stale"), "from an earlier run");
+      assertStringIncludes(section(html, "nomap"), "no diff map shows where");
       assertStringIncludes(html, "Left out of the page");
       assertStringIncludes(html, "after/orphan.diff.png");
       assert(
@@ -382,5 +377,38 @@ Deno.test({
         alone.stdout,
         "0 screens.\nRecordings:\n- clip.webm",
       );
+    }),
+});
+
+Deno.test({
+  name:
+    "proofs-page: a .gitignore that does not ignore everything is kept and warned about",
+  ignore: !NODE,
+  fn: () =>
+    withRepo(async (workspace) => {
+      const warning =
+        "Warning: the .gitignore of this folder does not ignore everything; its files may enter git.";
+      const open = await workspace.dir("open.proofs");
+      await put(open, "after/home.png", png(390, 900, "home"));
+      await put(open, ".gitignore", "*.tmp\n");
+      const warned = await run(open);
+      assertEquals(warned.code, 0, warned.stderr);
+      assertEquals(warned.stdout.trimEnd().split("\n").at(-1), warning);
+      assertEquals(
+        await Deno.readTextFile(join(open, ".gitignore")),
+        "*.tmp\n",
+      );
+      assert(
+        !(await Deno.readTextFile(join(open, "proofs.html"))).includes(
+          "Warning",
+        ),
+      );
+
+      const closed = await workspace.dir("closed.proofs");
+      await put(closed, "after/home.png", png(390, 900, "home"));
+      await put(closed, ".gitignore", " *  \n");
+      const quiet = await run(closed);
+      assertEquals(quiet.code, 0, quiet.stderr);
+      assert(!quiet.stdout.includes("Warning"));
     }),
 });

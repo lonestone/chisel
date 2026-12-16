@@ -52,7 +52,10 @@ export function pngSize(bytes: Uint8Array): Size | undefined {
 const sameBytes = (a: Uint8Array, b: Uint8Array): boolean => Buffer.compare(a, b) === 0;
 
 // A map written by captures.ts comes after all its captures, so an honest one
-// is never older than its pair; a second of slack absorbs a copy or a checkout.
+// is never older than its pair. A second of slack absorbs files written in any
+// order by a checkout or a copy. The guess relies on file times: a copy that
+// resets them (`cp -r`) can make an old map look fresh, so copy a proofs
+// folder with `cp -a`.
 const MAP_SLACK_MS = 1000;
 
 export function readProofs(folder: string): Proofs {
@@ -85,8 +88,8 @@ export function readProofs(folder: string): Proofs {
       if (mtime(map) >= Math.max(mtime(before), mtime(after)) - MAP_SLACK_MS) screen.map = map;
       else screen.staleMap = map;
     }
-    const sizes = screen.beforeSize && screen.afterSize && (screen.beforeSize.width !== screen.afterSize.width || screen.beforeSize.height !== screen.afterSize.height);
-    if (sizes) screen.status = "size-changed";
+    const sizeDiffers = screen.beforeSize && screen.afterSize && (screen.beforeSize.width !== screen.afterSize.width || screen.beforeSize.height !== screen.afterSize.height);
+    if (sizeDiffers) screen.status = "size-changed";
     else if (screen.map) screen.status = "changed";
     return screen;
   });
@@ -198,8 +201,11 @@ function main(): void {
   if (!proofs.screens.length && !proofs.videos.length) throw new Error(`no capture or video found under ${folder}`);
   const page = join(folder, "proofs.html");
   writeFileSync(page, renderPage(folder, proofs));
-  if (!existsSync(join(folder, ".gitignore"))) writeFileSync(join(folder, ".gitignore"), "*\n");
-  console.log(textReport(page, proofs));
+  const ignore = join(folder, ".gitignore");
+  if (!existsSync(ignore)) writeFileSync(ignore, "*\n");
+  const report = textReport(page, proofs);
+  const ignoresAll = readFileSync(ignore, "utf8").split("\n").some((line) => line.trim() === "*");
+  console.log(ignoresAll ? report : `${report}\nWarning: the .gitignore of this folder does not ignore everything; its files may enter git.`);
 }
 
 if (import.meta.main) {

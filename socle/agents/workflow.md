@@ -133,17 +133,19 @@ order, and may stop after the first.
 - **Proofs: what the depth and the floor demand.** The captures,
   recordings and e2e results the spec's depth line asks for, plus the
   captures the floor adds when the diff touches a screen. They are read
-  after the synthesis and before the guide, on one page: the proofs page,
-  which the page command of the `visual-proof` skill builds in the proofs
-  folder of §J · Review. The folder is never committed. The Architect opens
-  the page with `crit preview <proofs folder>/proofs.html`, in the
-  background, gives the link to the human with the review, and writes in the
-  pull request's description the link, the verdict of each screen in text,
-  and the commands that remake the proofs; no image there. When the link no
-  longer answers, run `crit preview` again on the file; once the folder is
-  gone, remake it with the commands of the description. The human looks at
-  the page himself. A kind of proof the project has no command for is named
-  there as missing.
+  after the synthesis and before the guide. The captures and recordings
+  are read on one page: the proofs page, which the page command of the
+  `visual-proof` skill builds in the proofs folder of §J · Review; with
+  neither a capture nor a recording, there is no page. The folder is never
+  committed. The Architect opens the page with
+  `crit preview <proofs folder>/proofs.html`, in the background, gives the
+  link to the human with the review, and writes in the pull request's
+  description the link, the verdict of each screen in text, the e2e results
+  in text and the commands that remake the proofs; no image there. When the
+  link no longer answers, run `crit preview` again on the file; once the
+  folder is gone, remake it with the commands of the description. The human
+  looks at the page himself. A kind of proof the project has no command for
+  is named there as missing.
 - **Reading guide: the crit story.** The Architect writes it with
   `crit story --guide` and the project's guide, on the PR diff. Its first
   chapter holds only the synthesis file's hunk, and its prologue says to

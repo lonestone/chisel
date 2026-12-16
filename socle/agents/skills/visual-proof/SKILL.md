@@ -20,8 +20,10 @@ and the human sees the images.
 - **Screenshot command**: captures pages and compares them before → after.
   It is usually the command this skill ships,
   `node .agents/skills/visual-proof/scripts/captures.ts`.
-- **Proofs folder**: where the proof files go. They are never committed:
-  the commands keep the folder ignored by git.
+- **Proofs folder**: where the proof files go. They are never committed.
+  The shipped capture command ignores the folder it writes into, and the
+  page command ignores the whole proofs folder: run it as soon as a
+  recording or another command's capture lands there.
 
 Use only the commands §J names. A line left at _(none …)_ means the task has
 no proof of that kind, and the review says so. The app runs as the Browser
@@ -116,7 +118,8 @@ reads the files of the proofs folder (`before/`, `after/`,
 `proofs.html` in it. The images are inside the page; recordings stay beside
 it as files. It prints the page's path and one line per screen. It writes
 nothing when it finds no capture and no recording. It needs Node 24.2 or
-later.
+later. On an older Node it can silently do nothing: check that it printed
+the page's path.
 
 Each screen has one of six statuses:
 
@@ -129,7 +132,9 @@ Each screen has one of six statuses:
 | no after | A before capture, no after: the screen was removed or not captured again. |
 | identical | The bytes are equal, and only then. |
 
-Files it shows nowhere are listed as left out.
+A diff map from an earlier run is not shown, and the screen's line says so.
+Every other file it shows nowhere is listed as left out. The file times
+tell an old map, so copy a proofs folder with `cp -a`.
 
 ## Looking: a fresh sub-agent
 
@@ -145,9 +150,10 @@ When the text does not settle it, a fresh sub-agent on the mid tier of
 
 Never open a capture with your own Read tool, not even one: the paths go
 to a fresh sub-agent, since one capture read stays in your context for
-every later call. Never open the proofs page either, in a browser or with
-Read: it holds every image. Launch a new sub-agent for each round, since
-one that saw the old version sees what it expects.
+every later call. Never look at the proofs page either, in a browser or with
+Read: it holds every image. It is served for the human. Launch a new
+sub-agent for each round, since one that saw the old version sees what it
+expects.
 
 ## The proofs at the review
 
@@ -157,11 +163,13 @@ the Architect:
 
 - the page's path;
 - the verdict of each screen, in text;
+- the e2e results, in text: they are not on the page;
 - the commands that remake the proofs: the capture command on the base
   commit, then on the head commit with `--avant`, then the page command.
 
-Step 8 of `.agents/workflow.md` says how the page is opened and what the
-pull request says. A proof the depth asks for that the project has no
+Human review (step 8) of `.agents/workflow.md` says how the page is opened
+and what the pull request says. With neither a capture nor a recording,
+there is no page. A proof the depth asks for that the project has no
 command for is named there as missing.
 
 ## The depth record
