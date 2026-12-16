@@ -299,6 +299,11 @@ differing without a map, four new).
   updated; mirrors identical.
 - 2026-12-16, Mason: code review, fixes typed by the Typist, criteria
   checked one by one (below), closed.
+- 2026-12-16, Mason, after the close: three corrections asked for by the
+  Architect before the human review, in b3c32e7, then the review's fixes in
+  838b27c. Typed here, not by a Typist: some forty lines of one script, found by
+  measuring in `crit preview` at each step. Numbers and findings are under
+  « Corrections before the human review ».
 
 ## Implementation Checkboxes
 
@@ -365,6 +370,53 @@ in 041c476, typed by the Typist.
 5. Gap 6 is not in the spec. **Kept**, written in the spec's Notes.
 6. Four places where the program says more than the spec's design.
    **Written in the spec's Notes.**
+
+## Corrections before the human review
+
+2026-12-16, from cddd4d3. Measured by a Playwright script on a real
+`crit preview`; nobody looked at an image.
+
+1. **Dark mode was white on white.** The page declared
+   `color-scheme: light dark` and no background; crit's iframe backdrop is
+   white. The page now sets both colours on its root, in both schemes. Pixels
+   that stand out from the backdrop, dark, 1280: title 0 → 6601, summary
+   0 → 1321, first screen name 0 → 1245. Contrast of the three: 16.9:1 in
+   light, 14.7:1 in dark, at 1280 and 390.
+2. **« Real size » on each image.** A button opens a `<dialog>` that reuses
+   the image's own data, with « Back to the page » always in view. A 1440 px
+   capture goes from 405 px (303 at 390) to 1440, and back to the same scroll
+   position. Works with mouse, touch, Enter, Space and Escape, in crit's
+   comment mode (its default) and browse mode. A few lines of script were
+   needed: in comment mode crit takes every click before the page's elements.
+3. **A size change with no map says « no diff map shows where »**, and a page
+   with a map says what its red means. `captures.ts` paints red the pixels
+   whose summed difference passes 24, the rest pale grey, over the area both
+   captures share.
+
+Review of `git diff cddd4d3...b3c32e7`, two fresh reviewers on opus. Fixes in
+838b27c, which no reviewer has read.
+
+### Standards (corrections)
+
+1. crit's shortcuts stayed dead after the enlarged image was closed, the
+   focus being back on the control. **Fixed**: only Enter and Space are kept
+   from crit then; its other keys were seen arriving.
+2. The comment said a click elsewhere always leaves a comment; with the image
+   enlarged, any click closes it. **Comment fixed, behaviour kept**: a comment
+   placed there would point at an element that is removed on closing. To
+   comment, click the small image.
+3. The colour test pinned the source's spelling. **Fixed**: it computes the
+   contrast of both schemes, 7:1 at least.
+4. Nothing tests the script's behaviour. **Half fixed**: the test checks that
+   it parses. The clicks were played by hand-run script only, not in CI, and
+   `TESTS.md` says so.
+
+### Spec (corrections)
+
+1. In comment mode the closed « identical » fold did not open, so its images
+   could not be reached. **Fixed**, and the recordings' links with it, which
+   crit blocked the same way. Both checked in comment mode.
+2. Same as Standards 2.
 
 ## Criteria, one by one
 
