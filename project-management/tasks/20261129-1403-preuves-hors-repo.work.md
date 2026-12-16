@@ -257,13 +257,16 @@ differing without a map, four new).
 - 2026-12-16, Typist: test 3 red (stale maps, size changes, left-out files
   absent), then the script's truth table, mirrored: green. The test's first
   expected count (8 screens) was my miscount of the fixture, corrected to 7.
+- 2026-12-16, Typist: test 4 (escaping, nested folders) was green at once, the
+  first slice already escaped and paired by path; test 5 red (videos), then
+  the recordings section and the report's "Recordings:" block: green.
 
 ## Implementation Checkboxes
 
 - [x] Node helpers moved to `test/helpers.ts`; tests 1 and 2 red, then the
       script, its mirror, `socle-files.ts`, the golden tree: green
 - [x] Test 3: the truth table and stale maps
-- [ ] Tests 4 and 5: escaping, nested folders, videos
+- [x] Tests 4 and 5: escaping, nested folders, videos
 - [ ] Test 6: the `.gitignore` gesture in `captures.ts` and its mirror
 - [ ] `visual-proof` skill, `workflow.md` steps 7 and 8, §J comments
 - [ ] The intention

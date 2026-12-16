@@ -274,3 +274,97 @@ Deno.test({
       );
     }),
 });
+
+Deno.test({
+  name:
+    "proofs-page: a name is escaped wherever it lands, and folders of tests pair up",
+  ignore: !NODE,
+  fn: () =>
+    withRepo(async (workspace) => {
+      const folder = await workspace.dir("names.proofs");
+      const name = `a<b&"c'd`;
+      await put(folder, `before/${name}.png`, png(390, 900, "one"));
+      await put(folder, `after/${name}.png`, png(390, 900, "two"));
+      await put(folder, "before/spec-1/home.png", png(390, 900, "n-before"));
+      await put(folder, "after/spec-1/home.png", png(390, 900, "n-after"));
+      await put(folder, "after/spec-1/home.diff.png", png(390, 900, "n-map"));
+      await put(folder, "notes/<i>.txt", "x");
+
+      const result = await run(folder);
+      assertEquals(result.code, 0, result.stderr);
+      assertStringIncludes(
+        result.stdout,
+        "- changed: spec-1/home (390×900 → 390×900)\n",
+      );
+      assertStringIncludes(result.stdout, `- differs: ${name} (`);
+
+      const html = await Deno.readTextFile(join(folder, "proofs.html"));
+      assertStringIncludes(html, 'data-screen="a&#60;b&#38;&#34;c&#39;d"');
+      assertStringIncludes(html, 'alt="Before: a&#60;b&#38;&#34;c&#39;d"');
+      assertStringIncludes(html, "<li>notes/&#60;i&#62;.txt</li>");
+      assert(!html.includes(name), "the raw name is nowhere on the page");
+      assert(!html.includes("<i>"), "no markup came from a file name");
+      assertEquals(
+        images(
+          html.match(
+            /<details open data-screen="spec-1\/home"[\s\S]*?<\/details>/,
+          )
+            ?.[0] ?? "",
+        ).length,
+        3,
+      );
+    }),
+});
+
+Deno.test({
+  name:
+    "proofs-page: a recording is a link to the file beside the page, never embedded",
+  ignore: !NODE,
+  fn: () =>
+    withRepo(async (workspace) => {
+      const folder = await workspace.dir("videos.proofs");
+      await put(folder, "after/home.png", png(390, 900, "home"));
+      const clip = new Uint8Array([0x1a, 0x45, 0xdf, 0xa3, 7, 7, 7, 7]);
+      await put(folder, "rec/clip one.webm", clip);
+      await put(folder, "a b/c#d.mp4", clip);
+
+      const result = await run(folder);
+      assertEquals(result.code, 0, result.stderr);
+      assertEquals(
+        result.stdout,
+        [
+          join(folder, "proofs.html"),
+          "1 screen: 1 new.",
+          "- new: home (after 390×900)",
+          "Recordings:",
+          "- a b/c#d.mp4",
+          "- rec/clip one.webm",
+          "",
+        ].join("\n"),
+      );
+
+      const html = await Deno.readTextFile(join(folder, "proofs.html"));
+      assertStringIncludes(
+        html,
+        '<video controls preload="metadata" src="rec/clip%20one.webm">',
+      );
+      assertStringIncludes(html, 'src="a%20b/c%23d.mp4"');
+      assertStringIncludes(html, 'href="rec/clip%20one.webm"');
+      assertStringIncludes(html, "beside the page");
+      assert(!html.includes(encodeBase64(clip)), "no recording is embedded");
+      assert(
+        !html.includes("<li>rec/clip one.webm</li>"),
+        "a recording is not a left-out file",
+      );
+
+      // A folder with recordings and no capture still gets a page.
+      const only = await workspace.dir("only.proofs");
+      await put(only, "clip.webm", clip);
+      const alone = await run(only);
+      assertEquals(alone.code, 0, alone.stderr);
+      assertStringIncludes(
+        alone.stdout,
+        "0 screens.\nRecordings:\n- clip.webm",
+      );
+    }),
+});

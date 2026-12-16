@@ -91,8 +91,9 @@ export function readProofs(folder: string): Proofs {
     return screen;
   });
   screens.sort((x, y) => rankOf(x.status) - rankOf(y.status) || x.name.localeCompare(y.name, "en", { numeric: true }));
-  const leftOut = files.filter((f) => !shown.has(f) && f !== "proofs.html" && basename(f) !== ".gitignore").sort();
-  return { screens, videos: [], leftOut };
+  const videos = files.filter((f) => /\.(webm|mp4)$/i.test(f)).sort();
+  const leftOut = files.filter((f) => !shown.has(f) && !videos.includes(f) && f !== "proofs.html" && basename(f) !== ".gitignore").sort();
+  return { screens, videos, leftOut };
 }
 
 export function escapeHtml(text: string): string {
@@ -132,6 +133,14 @@ export function renderPage(folder: string, proofs: Proofs): string {
         `<div class="row">${figure(folder, "Identical", s.after, s.name, "")}</div></section>`).join("\n") +
       `\n</details>`
     : "";
+  const href = (path: string) => path.split("/").map(encodeURIComponent).join("/");
+  const recordings = proofs.videos.length
+    ? `<section><h2>Recordings</h2>` +
+      `<p>The recordings are files beside the page, not inside it: if you move the page alone, they do not follow.</p>` +
+      proofs.videos.map((v) => `<figure><video controls preload="metadata" src="${escapeHtml(href(v))}"></video>` +
+        `<figcaption><a href="${escapeHtml(href(v))}">${escapeHtml(v)}</a></figcaption></figure>`).join("\n") +
+      `</section>`
+    : "";
   const leftOut = proofs.leftOut.length
     ? `<section><h2>Left out of the page</h2><ul>${proofs.leftOut.map((f) => `<li>${escapeHtml(f)}</li>`).join("")}</ul></section>`
     : "";
@@ -158,6 +167,7 @@ img { max-width: 100%; height: auto; }
 <h1>${escapeHtml(basename(folder))}</h1>
 <p>${counts(proofs.screens)}</p>
 ${sections}
+${recordings}
 ${folded}
 ${leftOut}
 </body>
@@ -175,6 +185,7 @@ function sizeLine(s: Screen): string {
 export function textReport(page: string, proofs: Proofs): string {
   const lines = [page, counts(proofs.screens)];
   for (const s of proofs.screens) lines.push(`- ${labelOf(s.status)}: ${s.name} (${s.status === "identical" ? sizeText(s.afterSize) : sizeLine(s)})`);
+  if (proofs.videos.length) lines.push("Recordings:", ...proofs.videos.map((v) => `- ${v}`));
   if (proofs.leftOut.length) lines.push("Left out of the page:", ...proofs.leftOut.map((f) => `- ${f}`));
   return lines.join("\n");
 }
