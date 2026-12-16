@@ -271,6 +271,14 @@ differing without a map, four new).
   the step 8 "Proofs" bullet of `workflow.md` and §J's comment (template and
   this repo) rewritten; mirrors identical. Gates: `deno task check` green;
   `proofs-page` 6, `captures`, `init`, `integrity` green.
+- 2026-12-16, Typist: the intention `unreleased/proofs-leave-the-repo`
+  written (migration, six gaps), listed in `src/socle-files.ts` after
+  `baseline.md`; no golden tree change needed. `TESTS.md` rows `proofs-page`
+  and `captures` checked, still true, unchanged. Mirrors identical (the only
+  difference is `chisel-release`, which exists only under `.agents/`). The
+  grep for the old phrases, across line breaks too, finds nothing in `socle/`
+  or `.agents/`. Gates: `deno task check` green; the seven test files green
+  (42 passed, 1 ignored).
 
 ## Implementation Checkboxes
 
@@ -280,8 +288,8 @@ differing without a map, four new).
 - [x] Tests 4 and 5: escaping, nested folders, videos
 - [x] Test 6: the `.gitignore` gesture in `captures.ts` and its mirror
 - [x] `visual-proof` skill, `workflow.md` steps 7 and 8, §J comments
-- [ ] The intention
-- [ ] `TESTS.md`; mirrors byte-identical; `deno task check`; touched tests
+- [x] The intention
+- [x] `TESTS.md`; mirrors byte-identical; `deno task check`; touched tests
 - [ ] The dogfood pages and their layout report
 
 ## Notes & Snippets
