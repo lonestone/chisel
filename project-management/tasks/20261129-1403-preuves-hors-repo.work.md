@@ -249,10 +249,15 @@ differing without a map, four new).
   Found on the way: music-downloader is on this machine after all, as a
   production checkout (`~/ContainersData/dockhand/git-repos/Production/music-downloader-prod`),
   with 66 tracked files in proof folders, eleven of them videos. Read only.
+- 2026-12-16, Typist: Node helpers moved to `test/helpers.ts`; tests 1 and 2
+  red (script absent), then `proofs-page.ts` (first slice: presence, bytes,
+  map beside the after, page, report), its mirror, `socle-files.ts`, golden
+  tree: `proofs-page`, `captures`, `init`, `integrity` green, `deno task check`
+  green.
 
 ## Implementation Checkboxes
 
-- [ ] Node helpers moved to `test/helpers.ts`; tests 1 and 2 red, then the
+- [x] Node helpers moved to `test/helpers.ts`; tests 1 and 2 red, then the
       script, its mirror, `socle-files.ts`, the golden tree: green
 - [ ] Test 3: the truth table and stale maps
 - [ ] Tests 4 and 5: escaping, nested folders, videos

@@ -1,0 +1,177 @@
+#!/usr/bin/env node
+// SPDX-License-Identifier: MIT
+// proofs-page: turn a proofs folder (before/ and after/ captures, diff maps,
+// recordings) into one proofs.html a human opens to look, and a text report
+// an agent can quote without opening any image. The page holds its images
+// inline, so it moves alone; it reads the files only, never the output of
+// captures.ts. Writes nothing when the folder holds no capture and no video.
+//
+// Usage:
+//   node proofs-page.ts <proofs folder>
+
+import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { argv, exit } from "node:process";
+import { basename, join, relative } from "node:path";
+
+export type Size = { width: number; height: number };
+export type Status = "changed" | "size-changed" | "differs" | "new" | "no-after" | "identical";
+export type Screen = {
+  name: string;
+  status: Status;
+  before?: string;
+  after?: string;
+  map?: string;
+  beforeSize?: Size;
+  afterSize?: Size;
+};
+export type Proofs = { screens: Screen[]; videos: string[]; leftOut: string[] };
+
+// Label and order of every status, in one place.
+const STATUSES: { status: Status; label: string }[] = [
+  { status: "changed", label: "changed" },
+  { status: "size-changed", label: "size changed" },
+  { status: "differs", label: "differs" },
+  { status: "new", label: "new" },
+  { status: "no-after", label: "no after" },
+  { status: "identical", label: "identical" },
+];
+const labelOf = (status: Status): string => STATUSES.find((s) => s.status === status)!.label;
+const rankOf = (status: Status): number => STATUSES.findIndex((s) => s.status === status);
+
+const SIGNATURE = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
+
+export function pngSize(bytes: Uint8Array): Size | undefined {
+  if (bytes.length < 24) return undefined;
+  if (!SIGNATURE.every((byte, i) => bytes[i] === byte)) return undefined;
+  if (String.fromCharCode(...bytes.slice(12, 16)) !== "IHDR") return undefined;
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  return { width: view.getUint32(16), height: view.getUint32(20) };
+}
+
+const sameBytes = (a: Uint8Array, b: Uint8Array): boolean => Buffer.compare(a, b) === 0;
+
+export function readProofs(folder: string): Proofs {
+  if (!existsSync(folder) || !statSync(folder).isDirectory()) throw new Error(`no such folder: ${folder}`);
+  const files = readdirSync(folder, { recursive: true, withFileTypes: true })
+    .filter((entry) => entry.isFile())
+    .map((entry) => relative(folder, join(entry.parentPath, entry.name)).split("\\").join("/"));
+  const under = (dir: string) => files.filter((f) => f.startsWith(`${dir}/`) && f.endsWith(".png") && !f.endsWith(".diff.png")).map((f) => f.slice(dir.length + 1, -4));
+  const names = [...new Set([...under("before"), ...under("after")])];
+  const screens: Screen[] = names.map((name) => {
+    const before = `before/${name}.png`;
+    const after = `after/${name}.png`;
+    const hasBefore = files.includes(before);
+    const hasAfter = files.includes(after);
+    if (!hasBefore) return { name, status: "new", after, afterSize: pngSize(readFileSync(join(folder, after))) };
+    if (!hasAfter) return { name, status: "no-after", before, beforeSize: pngSize(readFileSync(join(folder, before))) };
+    const b = readFileSync(join(folder, before));
+    const a = readFileSync(join(folder, after));
+    const screen: Screen = { name, status: "differs", before, after, beforeSize: pngSize(b), afterSize: pngSize(a) };
+    if (sameBytes(a, b)) screen.status = "identical";
+    else if (files.includes(`after/${name}.diff.png`)) {
+      screen.status = "changed";
+      screen.map = `after/${name}.diff.png`;
+    }
+    return screen;
+  });
+  screens.sort((x, y) => rankOf(x.status) - rankOf(y.status) || x.name.localeCompare(y.name, "en", { numeric: true }));
+  return { screens, videos: [], leftOut: [] };
+}
+
+export function escapeHtml(text: string): string {
+  return text.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+}
+
+function dataUri(folder: string, path: string): string {
+  return `data:image/png;base64,${readFileSync(join(folder, path)).toString("base64")}`;
+}
+
+function figure(folder: string, caption: string, path: string | undefined, name: string, absent: string): string {
+  if (!path) return `<figure><figcaption>${caption}</figcaption><p>${absent}</p></figure>`;
+  return `<figure><figcaption>${caption}</figcaption><img alt="${escapeHtml(`${caption}: ${name}`)}" src="${dataUri(folder, path)}"></figure>`;
+}
+
+const sizeText = (size: Size | undefined): string => (size ? `${size.width}×${size.height}` : "unknown size");
+
+function counts(screens: Screen[]): string {
+  const parts = STATUSES.map(({ status, label }) => ({ n: screens.filter((s) => s.status === status).length, label })).filter((p) => p.n > 0);
+  const noun = screens.length === 1 ? "screen" : "screens";
+  return `${screens.length} ${noun}${parts.length ? `: ${parts.map((p) => `${p.n} ${p.label}`).join(", ")}` : ""}.`;
+}
+
+export function renderPage(folder: string, proofs: Proofs): string {
+  const open = proofs.screens.filter((s) => s.status !== "identical");
+  const identical = proofs.screens.filter((s) => s.status === "identical");
+  const sections = open.map((s) =>
+    `<details open data-screen="${escapeHtml(s.name)}" data-status="${s.status}">` +
+    `<summary>${escapeHtml(s.name)} <span class="badge">${labelOf(s.status)}</span></summary>` +
+    `<p>${escapeHtml(sizeLine(s))}</p>` +
+    `<div class="row">${figure(folder, "Before", s.before, s.name, "No before capture.")}${figure(folder, "After", s.after, s.name, "No after capture.")}${s.map ? figure(folder, "Diff map", s.map, s.name, "") : ""}</div>` +
+    `</details>`).join("\n");
+  const folded = identical.length
+    ? `<details><summary>${identical.length} identical</summary>\n` +
+      identical.map((s) =>
+        `<section data-screen="${escapeHtml(s.name)}" data-status="identical"><h2>${escapeHtml(s.name)}</h2>` +
+        `<div class="row">${figure(folder, "Identical", s.after, s.name, "")}</div></section>`).join("\n") +
+      `\n</details>`
+    : "";
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${escapeHtml(basename(folder))}</title>
+<style>
+:root { color-scheme: light dark; }
+body { margin: 0; padding: 1rem; font: 16px/1.5 system-ui, sans-serif; overflow-wrap: anywhere; }
+.badge { font-size: .85em; border: 1px solid currentColor; border-radius: .25rem; padding: 0 .4rem; }
+.row { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 1rem; }
+figure { margin: 0; min-width: 0; }
+img { max-width: 100%; height: auto; }
+@media (max-width: 700px) {
+  .row { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; }
+  figure { flex: 0 0 85%; scroll-snap-align: start; }
+}
+</style>
+</head>
+<body>
+<h1>${escapeHtml(basename(folder))}</h1>
+<p>${counts(proofs.screens)}</p>
+${sections}
+${folded}
+</body>
+</html>
+`;
+}
+
+function sizeLine(s: Screen): string {
+  if (s.status === "new") return `after ${sizeText(s.afterSize)}`;
+  if (s.status === "no-after") return `before ${sizeText(s.beforeSize)}`;
+  return `${sizeText(s.beforeSize)} → ${sizeText(s.afterSize)}`;
+}
+
+export function textReport(page: string, proofs: Proofs): string {
+  const lines = [page, counts(proofs.screens)];
+  for (const s of proofs.screens) lines.push(`- ${labelOf(s.status)}: ${s.name} (${s.status === "identical" ? sizeText(s.afterSize) : sizeLine(s)})`);
+  return lines.join("\n");
+}
+
+function main(): void {
+  const folder = argv[2];
+  if (!folder || argv.length > 3) throw new Error("usage: node proofs-page.ts <proofs folder>");
+  const proofs = readProofs(folder);
+  if (!proofs.screens.length && !proofs.videos.length) throw new Error(`no capture or video found under ${folder}`);
+  const page = join(folder, "proofs.html");
+  writeFileSync(page, renderPage(folder, proofs));
+  if (!existsSync(join(folder, ".gitignore"))) writeFileSync(join(folder, ".gitignore"), "*\n");
+  console.log(textReport(page, proofs));
+}
+
+if (import.meta.main) {
+  try {
+    main();
+  } catch (e) {
+    console.error(`proofs-page: ${e instanceof Error ? e.message : String(e)}`);
+    exit(1);
+  }
+}

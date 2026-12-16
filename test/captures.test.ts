@@ -10,7 +10,7 @@ import {
   assertStringIncludes,
 } from "@std/assert";
 import { join, toFileUrl } from "@std/path";
-import { REPO_ROOT } from "./helpers.ts";
+import { node, recentNode, REPO_ROOT } from "./helpers.ts";
 
 const SCRIPT = join(
   REPO_ROOT,
@@ -22,42 +22,8 @@ const SCRIPT = join(
   "captures.ts",
 );
 
-function recentNode(): boolean {
-  try {
-    const out = new Deno.Command("node", {
-      args: ["--version"],
-      stdout: "piped",
-      stderr: "null",
-    }).outputSync();
-    if (!out.success) return false;
-    const [major, minor] = new TextDecoder().decode(out.stdout).trim()
-      .replace(/^v/, "").split(".").map(Number);
-    return major > 24 || (major === 24 && minor >= 2);
-  } catch {
-    return false;
-  }
-}
-
 const NODE = recentNode();
 const PLAYWRIGHT = Deno.env.get("CHISEL_TEST_PLAYWRIGHT");
-
-async function node(
-  args: string[],
-  cwd?: string,
-): Promise<{ code: number; stdout: string; stderr: string }> {
-  const out = await new Deno.Command("node", {
-    args,
-    cwd,
-    stdout: "piped",
-    stderr: "piped",
-  }).output();
-  const decode = (bytes: Uint8Array) => new TextDecoder().decode(bytes);
-  return {
-    code: out.code,
-    stdout: decode(out.stdout),
-    stderr: decode(out.stderr),
-  };
-}
 
 Deno.test("captures: the copy carries nothing of the machines it came from", async () => {
   const text = await Deno.readTextFile(SCRIPT);
