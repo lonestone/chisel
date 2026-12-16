@@ -1,6 +1,6 @@
 # The visual proofs leave the repo, and the human gets one page to look at
 
-**Status:** in-progress — spec approved by Pierrick on 12/12/2026
+**Status:** done — spec approved by Pierrick on 12/12/2026
 **Review depth:** full
 
 ---
@@ -30,8 +30,10 @@
 >   commit per repo, each move validated by the human as a `migration`
 >   does. History is not rewritten. Olympe tracks 175 proof images, about
 >   29 MB (counted on the local checkout, which may be behind its `main`);
->   crucible has proof folders on disk but none tracked; music-downloader
->   is not on this machine, not checked.
+>   crucible has proof folders on disk but none tracked; ~~music-downloader
+>   is not on this machine, not checked~~ (corrected 2026-12-16:
+>   music-downloader is on this machine, as a production checkout; it
+>   tracks 66 files in proof folders, eleven of them videos).
 
 > ✅ **Spec approved (12/12).** Pierrick, in promethee's pane: « 5 (preuves
 > hors repo) : spec approuvée. Le critère suite-green suit la règle des
@@ -110,31 +112,31 @@ Olympe or herdr.
 
 ## Acceptance Criteria
 
-- [ ] **proofs-never-tracked** — after the capture command and the page
+- [x] **proofs-never-tracked** — after the capture command and the page
       command ran into a fresh proofs folder, `git status --porcelain`
       shows nothing under that folder, with no line added to the repo's
       `.gitignore`.
-- [ ] **page-self-contained** — the page is one `.html` file that shows
+- [x] **page-self-contained** — the page is one `.html` file that shows
       every image with no other file beside it (images embedded); moved
       alone to another folder, it still shows them.
-- [ ] **page-says-what-to-look-at** — on a folder holding a changed
+- [x] **page-says-what-to-look-at** — on a folder holding a changed
       screen, an unchanged one and a new one, the page lists the changed
       one first with its before, after and diff map side by side, marks the
       new one, and folds the unchanged one; a test checks it on fixture
       PNGs.
-- [ ] **page-without-agent-eyes** — the skill says the agent never opens
+- [x] **page-without-agent-eyes** — the skill says the agent never opens
       the page or its images; the page command prints its path and a text
       summary only.
-- [ ] **no-committed-proofs-in-socle** — no file under `socle/` still says
+- [x] **no-committed-proofs-in-socle** — no file under `socle/` still says
       the proofs are committed or that the PR links each image
       (`grep -rniE "committed with the work|links each one" socle/` finds
       nothing about proofs).
-- [ ] **review-step-opens-page** — step 8 of `workflow.md` says the
+- [x] **review-step-opens-page** — step 8 of `workflow.md` says the
       Architect opens the page with `crit preview`, gives its link to the
       human with the review, and writes it in the PR with the verdicts and
       the remake commands; and says what to do when the page is no longer
       served (reopen it from the folder, or remake it).
-- [ ] **intention-shipped** — one `migration` intention under
+- [x] **intention-shipped** — one `migration` intention under
       `socle/intentions/unreleased/`, following `socle/intentions/TEMPLATE.md`.
 - [ ] **dogfood-page** — the review of this task shows a page built by the
       new command from one of olympe's committed proof folders (copied
@@ -243,11 +245,11 @@ page command.
 
 ## Deliverables
 
-- [ ] The page script, its test, the `.gitignore` gesture in `captures.ts`.
-- [ ] `visual-proof` skill, `workflow.md` steps 7 and 8, §J comment
+- [x] The page script, its test, the `.gitignore` gesture in `captures.ts`.
+- [x] `visual-proof` skill, `workflow.md` steps 7 and 8, §J comment
       (template and this repo), spec template if needed.
-- [ ] The intention.
-- [ ] A dogfood page for the review.
+- [x] The intention.
+- [x] A dogfood page for the review (built; the human opens it).
 
 ## References
 
@@ -270,7 +272,17 @@ page command.
 - 2026-11-29, Architect: the Harness-side follow-up —
   `crit-review` serving `crit preview` on the tailnet — belongs to
   promethee, not to this task.
+- 2026-12-16, Mason: where the code says more than this design, from the
+  approved plan and the code review. Two more statuses, « differs » (bytes
+  differ, no up-to-date map) and « no after ». The verdicts read the bytes,
+  the PNG sizes and the files' dates, not only which files exist. The page
+  command writes no `.gitignore` in a folder with no capture and no
+  recording, and warns when one already there does not hold `*`. The
+  intention removes images, maps and videos, names every other tracked file
+  to the human, and has a sixth gap, the linter that excludes `captures.ts`
+  by name.
 
 ## Retrospective
 
-Added at the close.
+The proposals are in the Mason's close report, for the Architect and the
+human to rule on. None is applied.

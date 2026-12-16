@@ -1,7 +1,7 @@
 # The visual proofs leave the repo, and the human gets one page to look at — work
 
 Created by the Mason at the plan step, 2026-12-16. Spec:
-`project-management/tasks/20261129-1403-preuves-hors-repo.spec.md`.
+`project-management/archive/20261129-1403-preuves-hors-repo.spec.md`.
 
 **Plan:** approved by the Architect, 2026-12-16; Mason resumed by the id
 `afab367a8858f6ff1`. Rulings on the three questions: 1, yes, the intention
@@ -9,7 +9,11 @@ removes images, maps and videos and names every other file to the human; 2,
 yes, the layout is checked by `captures.ts` and its text report, nobody opens
 the images; 3, leave the stale map, noted for `chisel-visual-proof-any`.
 
-**Depth:** written at the close.
+**Depth:** chosen `full` (the spec's line); floor `captures`, because the
+diff creates a page a human reads; at the floor. §J names no screenshot
+command here, so the proof is the two dogfood pages themselves and the text
+report of `captures.ts` run on them, not captures at the review. No before:
+the page is new.
 
 ## Program Design
 
@@ -293,6 +297,8 @@ differing without a map, four new).
   intention (gap 5 and its validation only for another command; Why names
   §J and step 8 in full, and what it replaces) amended; `TESTS.md` row
   updated; mirrors identical.
+- 2026-12-16, Mason: code review, fixes typed by the Typist, criteria
+  checked one by one (below), closed.
 
 ## Implementation Checkboxes
 
@@ -316,4 +322,88 @@ differing without a map, four new).
 
 ## Diff-Review Findings
 
-None yet.
+`git diff origin/main...HEAD` at a776e74, two fresh reviewers on opus. Fixes
+in 041c476, typed by the Typist.
+
+### Standards
+
+1. The intention's third check fails on a correct repo: the shipped
+   command's folder has no `.gitignore` before a first run. **Fixed**: only
+   the other commands are checked, in gap 5 too.
+2. « §J » before it is introduced, « step 8 » without its name. **Fixed.**
+3. « The commands keep the folder ignored » is false for a recording saved
+   at the root before the page command runs. **Fixed in the skill**: it says
+   which command ignores what, and to run the page command as soon as a
+   recording lands.
+4. « Files it shows nowhere are listed » is false for a stale map, which the
+   screen's line mentions. **Fixed.**
+5. « Never open the page » against the Architect who serves it. **Fixed**:
+   never look at it.
+6. An older Node may do nothing, in silence. **Fixed**: the skill says to
+   check that the path was printed.
+7. After `cp -r`, which resets the times, a stale map looks fresh.
+   **Answered and documented** (code comment and skill: `cp -a`). The plan's
+   « never a false verdict » was too strong: the status then says
+   « changed », which is true, but shows an old map. The cure is for
+   `captures.ts` to delete old maps: `chisel-visual-proof-any`.
+8. Smells: two test helpers duplicated, `sizes` naming a boolean, an export
+   without a reason. **Fixed.** The unwrapped line of step 7 is **kept**:
+   pull request #11 edits its neighbours.
+
+### Spec
+
+1. Same as Standards 1. **Fixed.**
+2. A folder with no PNG under `before/` or `after/` and no recording gets no
+   `.gitignore`; one already there without `*` is kept. **First half
+   kept**: the command exits 1 and says why, and writing there could hide a
+   wrong folder, the repo's root for example. **Second half fixed**: a
+   warning in the report.
+3. Step 8 said e2e results are read on the page. **Fixed**: they are text,
+   in the pull request's description; no page without capture or recording.
+4. `0.5.0/visual-proof` tells an updating repo the old practice. **Fixed**:
+   the new intention says it replaces that.
+5. Gap 6 is not in the spec. **Kept**, written in the spec's Notes.
+6. Four places where the program says more than the spec's design.
+   **Written in the spec's Notes.**
+
+## Criteria, one by one
+
+Run on 2026-12-16 at 041c476. `<scratch>` is the session's scratchpad,
+outside the repo.
+
+- **proofs-never-tracked**: in a fresh git repo, `captures.ts` for before
+  and after on a served site, then `git status --porcelain`: empty. Then
+  `proofs-page.ts t.proofs`: empty again. The repo's `.gitignore` is
+  unchanged (`git diff HEAD~1 --stat -- .gitignore`: empty).
+- **page-self-contained**: three pages copied alone into an empty folder,
+  opened by a script in headless Chromium that counts and looks at nothing:
+  `{ images: 5, shown: 5 }`, `{ images: 6, shown: 6 }`,
+  `{ images: 10, shown: 10 }`, no request besides the page. A recording is
+  a file beside the page, by the spec's choice left to the Mason.
+- **page-says-what-to-look-at**: `deno test -A test/proofs-page.test.ts`,
+  test « changed, new and identical screens, in order, and nothing for git
+  to see »: ok. On the fresh repo: « 3 screens: 1 changed, 1 new,
+  1 identical. »
+- **page-without-agent-eyes**: `SKILL.md`, « Never look at the proofs page
+  either, in a browser or with Read »; the command's whole output is the
+  path, the counts, and lines of text.
+- **no-committed-proofs-in-socle**:
+  `grep -rniE "committed with the work|links each one" socle/`: no hit,
+  exit 1. The old §J comment broke the phrase over two lines, so also
+  `grep -rPzoi "(committed\s+with\s+the\s+work|links\s+each\s+one)" socle/ .agents/`:
+  no hit, exit 1.
+- **review-step-opens-page**: the « Proofs » bullet of step 8, both copies,
+  read: `crit preview`, the link with the review, the description, the dead
+  link, the folder gone.
+- **intention-shipped**: `unreleased/proofs-leave-the-repo`, `migration`,
+  the nine sections in order; `test/integrity.test.ts`, « every shipped
+  intention parses »: ok.
+- **dogfood-page**: left open, the human opens it. Both pages are built in
+  `<scratch>/dogfood/`, from `cp -a` copies. `captures.ts` on them, light
+  and dark, at 390 and 1280: no page overflow, no console error, no outside
+  request; only the rows scroll sideways on a phone, as designed. Nobody
+  looked at the rendering.
+- **suite-green**: left open until CI is green. Local half: `deno task
+  check` green; `deno test -A` on `proofs-page`, `captures`, `init`,
+  `integrity`, `intentions`, `update`, `promote-intentions`, with
+  `CHISEL_TEST_PLAYWRIGHT` set: 44 passed, 0 failed, 0 ignored.
