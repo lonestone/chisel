@@ -21,9 +21,8 @@ and the cost of reverting it, each `low`, `medium` or `high` with a
 one-sentence reason. It is a judgement, not a score. A third line, "New
 structure", states a fact rather than a verdict: the entities, modules and
 services the change creates and the business rules it touches, or "none".
-Step 7 also said to
-tick the criteria without saying how, so a box could be ticked with no
-proof and an unmet criterion could go unsaid. Without knowing it, a
+Step 7 also said to tick the criteria without saying how, so a box could be
+ticked with no proof and an unmet criterion could go unsaid. Without knowing it, a
 reviewer skips the lines meant to guide the reading.
 
 ## Applies When
@@ -43,8 +42,9 @@ reviewer skips the lines meant to guide the reading.
    human in two sentences: each synthesis now carries, after "What
    changed and why", a merge risk: the impact if the change is wrong and the
    cost of reverting it, each `low`, `medium` or `high` with a reason that
-   says where to look first, then the new structure the change creates, or
-   "none"; and the close checks the spec's acceptance
+   says where to look first, then the entities, modules and services the
+   change creates and the business rules it touches, or "none"; and the
+   close checks the spec's acceptance
    criteria one by one, a ticked box naming its proof, an unmet one left
    open with why. A team whose own steps say otherwise reconciles them
    itself.
