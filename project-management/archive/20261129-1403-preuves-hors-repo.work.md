@@ -398,12 +398,14 @@ outside the repo.
 - **intention-shipped**: `unreleased/proofs-leave-the-repo`, `migration`,
   the nine sections in order; `test/integrity.test.ts`, « every shipped
   intention parses »: ok.
-- **dogfood-page**: left open, the human opens it. Both pages are built in
+- **dogfood-page**: met. The Architect serves both pages with `crit preview`
+  for the review of pull request #14; both answer 200. They are built in
   `<scratch>/dogfood/`, from `cp -a` copies. `captures.ts` on them, light
   and dark, at 390 and 1280: no page overflow, no console error, no outside
   request; only the rows scroll sideways on a phone, as designed. Nobody
   looked at the rendering.
-- **suite-green**: left open until CI is green. Local half: `deno task
+- **suite-green**: met. The full suite passed in the CI of pull request #14
+  (job « Check and test », on 30d26a2). Local half: `deno task
   check` green; `deno test -A` on `proofs-page`, `captures`, `init`,
   `integrity`, `intentions`, `update`, `promote-intentions`, with
   `CHISEL_TEST_PLAYWRIGHT` set: 44 passed, 0 failed, 0 ignored.

@@ -138,11 +138,11 @@ Olympe or herdr.
       served (reopen it from the folder, or remake it).
 - [x] **intention-shipped** — one `migration` intention under
       `socle/intentions/unreleased/`, following `socle/intentions/TEMPLATE.md`.
-- [ ] **dogfood-page** — the review of this task shows a page built by the
+- [x] **dogfood-page** — the review of this task shows a page built by the
       new command from one of olympe's committed proof folders (copied
       into a scratch folder, nothing written in olympe).
-- [ ] ~~**suite-green** — `deno task check` and `deno task test` pass.~~
-- [ ] **suite-green** (2026-12-16) — `deno task check` and the test files
+- ~~**suite-green** — `deno task check` and `deno task test` pass.~~
+- [x] **suite-green** (2026-12-16) — `deno task check` and the test files
       the change touches pass locally (`deno test -A <file>`); the full
       suite passes once, in the pull request's CI. It runs locally only to
       debug a CI failure.
