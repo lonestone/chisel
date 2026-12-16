@@ -109,7 +109,8 @@ function dataUri(folder: string, path: string): string {
 
 function figure(folder: string, caption: string, path: string | undefined, name: string, absent: string): string {
   if (!path) return `<figure><figcaption>${caption}</figcaption><p>${absent}</p></figure>`;
-  return `<figure><figcaption>${caption}</figcaption><img alt="${escapeHtml(`${caption}: ${name}`)}" src="${dataUri(folder, path)}"></figure>`;
+  const control = `<button type="button" class="real-size" aria-label="${escapeHtml(`Real size, ${caption}: ${name}`)}">Real size</button>`;
+  return `<figure><figcaption>${caption} ${control}</figcaption><img alt="${escapeHtml(`${caption}: ${name}`)}" src="${dataUri(folder, path)}"></figure>`;
 }
 
 const sizeText = (size: Size | undefined): string => (size ? `${size.width}×${size.height}` : "unknown size");
@@ -119,6 +120,30 @@ function counts(screens: Screen[]): string {
   const noun = screens.length === 1 ? "screen" : "screens";
   return `${screens.length} ${noun}${parts.length ? `: ${parts.map((p) => `${p.n} ${p.label}`).join(", ")}` : ""}.`;
 }
+
+// Shows one image at its real size, over the page. It listens on the window,
+// in the capture phase, because `crit preview` opens in comment mode, where its
+// own script takes every click and every Enter on a button: these two controls
+// answer first, and a click anywhere else still leaves a comment.
+const VIEWER = `<dialog id="viewer" aria-label="Image at its real size"><button type="button">Back to the page</button></dialog>
+<script>
+const viewer = document.getElementById("viewer");
+addEventListener("click", (event) => {
+  const control = event.target.closest("button.real-size");
+  if (!control && !viewer.open) return;
+  event.stopPropagation();
+  if (viewer.open) return viewer.close();
+  const { src, alt } = control.closest("figure").querySelector("img");
+  viewer.append(Object.assign(new Image(), { src, alt }));
+  control.focus(); // crit cancels the mouse press that would focus it; closing returns here
+  viewer.showModal();
+  viewer.scrollTo(0, 0);
+}, true);
+addEventListener("keydown", (event) => {
+  if (viewer.open || event.target.closest("button.real-size")) event.stopPropagation();
+}, true);
+viewer.addEventListener("close", () => viewer.querySelector("img").remove());
+</script>`;
 
 export function renderPage(folder: string, proofs: Proofs): string {
   const open = proofs.screens.filter((s) => s.status !== "identical");
@@ -154,12 +179,22 @@ export function renderPage(folder: string, proofs: Proofs): string {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escapeHtml(basename(resolve(folder)))}</title>
 <style>
-:root { color-scheme: light dark; }
+:root { color-scheme: light dark; --paper: #ffffff; --ink: #1b1d21; }
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #16181c; --ink: #e8eaed; }
+}
+html, body { background: var(--paper); color: var(--ink); }
+a { color: inherit; }
+button { font: inherit; color: inherit; background: var(--paper); border: 1px solid currentColor; border-radius: .25rem; padding: .25rem .6rem; cursor: pointer; }
 body { margin: 0; padding: 1rem; font: 16px/1.5 system-ui, sans-serif; overflow-wrap: anywhere; }
 .badge { font-size: .85em; border: 1px solid currentColor; border-radius: .25rem; padding: 0 .4rem; }
 .row { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 1rem; }
 figure { margin: 0; min-width: 0; }
 img { max-width: 100%; height: auto; }
+figcaption { margin-bottom: .4rem; }
+#viewer { width: 100%; height: 100%; max-width: none; max-height: none; box-sizing: border-box; margin: 0; padding: 0; border: 0; overflow: auto; overscroll-behavior: contain; background: var(--paper); color: var(--ink); }
+#viewer button { position: sticky; top: .5rem; left: .5rem; margin: .5rem; }
+#viewer img { display: block; max-width: none; }
 @media (max-width: 700px) {
   .row { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; }
   figure { flex: 0 0 85%; scroll-snap-align: start; }
@@ -170,10 +205,12 @@ img { max-width: 100%; height: auto; }
 <body>
 <h1>${escapeHtml(basename(resolve(folder)))}</h1>
 <p>${counts(proofs.screens)}</p>
+${proofs.screens.some((s) => s.map) ? "<p>On a diff map, red is what changes, in the area both captures share; the rest is pale grey.</p>" : ""}
 ${sections}
 ${recordings}
 ${folded}
 ${leftOut}
+${VIEWER}
 </body>
 </html>
 `;
@@ -182,7 +219,7 @@ ${leftOut}
 function sizeLine(s: Screen): string {
   if (s.status === "new") return `after ${sizeText(s.afterSize)}`;
   if (s.status === "no-after") return `before ${sizeText(s.beforeSize)}`;
-  const note = s.staleMap ? "the diff map is from an earlier run" : s.status === "differs" ? "no diff map shows where" : "";
+  const note = s.staleMap ? "the diff map is from an earlier run" : s.map ? "" : "no diff map shows where";
   return `${sizeText(s.beforeSize)} → ${sizeText(s.afterSize)}${note ? `; ${note}` : ""}`;
 }
 

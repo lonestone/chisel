@@ -181,7 +181,36 @@ Deno.test({
         ),
         `no other address: ${addresses.join(" ")}`,
       );
-      assert(!html.includes("<script"), "no script");
+      assertEquals(html.match(/<script/g)?.length, 1, "one inline script");
+
+      // A control to see each image at its real size, whose image is not
+      // written twice.
+      const controls = [
+        ...html.matchAll(/<button type="button" class="real-size"[^>]*>/g),
+      ];
+      assertEquals(controls.length, images(html).length);
+      assertStringIncludes(
+        html,
+        'class="real-size" aria-label="Real size, Before: home"',
+      );
+      assertMatch(
+        html,
+        /<dialog id="viewer"[^>]*><button[^>]*>Back to the page/,
+      );
+
+      // Inside `crit preview` the iframe has a white backdrop: the page sets
+      // its own background and text colours in both colour schemes.
+      assertMatch(html, /:root \{[^}]*--paper: #\w+; --ink: #\w+;/);
+      assertMatch(
+        html,
+        /prefers-color-scheme: dark\) \{\s*:root \{ --paper: #\w+; --ink: #\w+;/,
+      );
+      assertMatch(
+        html,
+        /html, body \{ background: var\(--paper\); color: var\(--ink\); \}/,
+      );
+
+      assertStringIncludes(html, "red is what changes");
 
       assertEquals(await gitIn(repo, "status", "--porcelain"), "");
       assertEquals(await Deno.readTextFile(join(folder, ".gitignore")), "*\n");
@@ -216,6 +245,8 @@ Deno.test({
       await put(folder, "before/sized.png", png(390, 2001, "sized-before"));
       await put(folder, "after/sized.png", png(390, 1958, "sized-after"));
       await put(folder, "after/sized.diff.png", png(390, 2001, "sized-map"));
+      await put(folder, "before/sizednomap.png", png(390, 2001, "sn-before"));
+      await put(folder, "after/sizednomap.png", png(390, 1958, "sn-after"));
       await put(folder, "before/sizedstale.png", png(390, 2001, "ss-before"));
       await put(folder, "after/sizedstale.png", png(390, 1958, "ss-after"));
       await put(folder, "after/sizedstale.diff.png", png(390, 2001, "ss-map"));
@@ -238,8 +269,9 @@ Deno.test({
 
       const expected = [
         join(folder, "proofs.html"),
-        "7 screens: 2 size changed, 3 differs, 1 no after, 1 identical.",
+        "8 screens: 3 size changed, 3 differs, 1 no after, 1 identical.",
         "- size changed: sized (390×2001 → 390×1958)",
+        "- size changed: sizednomap (390×2001 → 390×1958; no diff map shows where)",
         "- size changed: sizedstale (390×2001 → 390×1958; the diff map is from an earlier run)",
         "- differs: broken (unknown size → unknown size; no diff map shows where)",
         "- differs: nomap (390×900 → 390×900; no diff map shows where)",
@@ -367,6 +399,8 @@ Deno.test({
         !html.includes("<li>rec/clip one.webm</li>"),
         "a recording is not a left-out file",
       );
+
+      assert(!html.includes("red is what changes"), "no map, no map sentence");
 
       // A folder with recordings and no capture still gets a page.
       const only = await workspace.dir("only.proofs");
