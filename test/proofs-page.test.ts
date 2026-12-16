@@ -38,6 +38,20 @@ const NODE = recentNode();
 // Keeps the type-only import used, so that `deno task check` covers the script.
 export type { Proofs };
 
+/** The WCAG contrast ratio of two `rrggbb` colours. */
+function contrast(a: string, b: string): number {
+  const [light, dark] = [a, b].map((hex) => {
+    const [red, green, blue] = [0, 2, 4].map((at) => {
+      const value = parseInt(hex.slice(at, at + 2), 16) / 255;
+      return value <= 0.03928
+        ? value / 12.92
+        : ((value + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+  }).sort((x, y) => y - x);
+  return (light + 0.05) / (dark + 0.05);
+}
+
 const images = (text: string) =>
   [...text.matchAll(/<img [^>]*src="data:image\/png;base64,([^"]+)"/g)]
     .map((match) => match[1]);
@@ -181,7 +195,9 @@ Deno.test({
         ),
         `no other address: ${addresses.join(" ")}`,
       );
-      assertEquals(html.match(/<script/g)?.length, 1, "one inline script");
+      const scripts = [...html.matchAll(/<script>(.*?)<\/script>/gs)];
+      assertEquals(scripts.length, 1, "one inline script");
+      new Function(scripts[0][1]); // throws when it does not parse
 
       // A control to see each image at its real size, whose image is not
       // written twice.
@@ -200,14 +216,17 @@ Deno.test({
 
       // Inside `crit preview` the iframe has a white backdrop: the page sets
       // its own background and text colours in both colour schemes.
-      assertMatch(html, /:root \{[^}]*--paper: #\w+; --ink: #\w+;/);
+      const schemes = [
+        ...html.matchAll(/--paper: #(\w{6}); --ink: #(\w{6});/g),
+      ];
+      assertEquals(schemes.length, 2, "light and dark");
+      for (const [, paper, ink] of schemes) {
+        assert(contrast(paper, ink) >= 7, `${ink} on ${paper}`);
+      }
+      assertStringIncludes(html, "@media (prefers-color-scheme: dark)");
       assertMatch(
         html,
-        /prefers-color-scheme: dark\) \{\s*:root \{ --paper: #\w+; --ink: #\w+;/,
-      );
-      assertMatch(
-        html,
-        /html, body \{ background: var\(--paper\); color: var\(--ink\); \}/,
+        /html, body \{[^}]*background: var\(--paper\);[^}]*color: var\(--ink\)/,
       );
 
       assertStringIncludes(html, "red is what changes");

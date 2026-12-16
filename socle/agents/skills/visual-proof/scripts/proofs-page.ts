@@ -121,18 +121,21 @@ function counts(screens: Screen[]): string {
   return `${screens.length} ${noun}${parts.length ? `: ${parts.map((p) => `${p.n} ${p.label}`).join(", ")}` : ""}.`;
 }
 
-// Shows one image at its real size, over the page. It listens on the window,
-// in the capture phase, because `crit preview` opens in comment mode, where its
-// own script takes every click and every Enter on a button: these two controls
-// answer first, and a click anywhere else still leaves a comment.
+// Shows one image at its real size, over the page; any click closes it. It
+// listens on the window, in the capture phase, because `crit preview` opens in
+// comment mode, where its own script takes every click and every Enter or Space:
+// the page's controls, a closed fold and a recording's link answer first, and a
+// click anywhere else on the page still leaves a comment.
 const VIEWER = `<dialog id="viewer" aria-label="Image at its real size"><button type="button">Back to the page</button></dialog>
 <script>
 const viewer = document.getElementById("viewer");
+const own = (event) => viewer.open || event.target.closest("button.real-size, details:not([open]) > summary, a[href]");
 addEventListener("click", (event) => {
-  const control = event.target.closest("button.real-size");
-  if (!control && !viewer.open) return;
+  if (!own(event)) return;
   event.stopPropagation();
   if (viewer.open) return viewer.close();
+  const control = event.target.closest("button.real-size");
+  if (!control) return;
   const { src, alt } = control.closest("figure").querySelector("img");
   viewer.append(Object.assign(new Image(), { src, alt }));
   control.focus(); // crit cancels the mouse press that would focus it; closing returns here
@@ -140,7 +143,7 @@ addEventListener("click", (event) => {
   viewer.scrollTo(0, 0);
 }, true);
 addEventListener("keydown", (event) => {
-  if (viewer.open || event.target.closest("button.real-size")) event.stopPropagation();
+  if (viewer.open || (["Enter", " "].includes(event.key) && own(event))) event.stopPropagation();
 }, true);
 viewer.addEventListener("close", () => viewer.querySelector("img").remove());
 </script>`;
