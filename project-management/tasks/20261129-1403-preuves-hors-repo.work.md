@@ -266,6 +266,11 @@ differing without a map, four new).
   the other passes' rows and the final check are not mine). Gates: `deno task
   check` green; `proofs-page` 5, `captures` 4 (1 ignored: no Playwright),
   `init` 6, `integrity` 5 passed.
+- 2026-12-16, Typist: the proofs page's title now uses the folder's real name
+  when given as `.` (test red, then green, mirrored). The skill, step 7 and
+  the step 8 "Proofs" bullet of `workflow.md` and §J's comment (template and
+  this repo) rewritten; mirrors identical. Gates: `deno task check` green;
+  `proofs-page` 6, `captures`, `init`, `integrity` green.
 
 ## Implementation Checkboxes
 
@@ -274,7 +279,7 @@ differing without a map, four new).
 - [x] Test 3: the truth table and stale maps
 - [x] Tests 4 and 5: escaping, nested folders, videos
 - [x] Test 6: the `.gitignore` gesture in `captures.ts` and its mirror
-- [ ] `visual-proof` skill, `workflow.md` steps 7 and 8, §J comments
+- [x] `visual-proof` skill, `workflow.md` steps 7 and 8, §J comments
 - [ ] The intention
 - [ ] `TESTS.md`; mirrors byte-identical; `deno task check`; touched tests
 - [ ] The dogfood pages and their layout report

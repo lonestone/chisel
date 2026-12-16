@@ -20,7 +20,8 @@ and the human sees the images.
 - **Screenshot command**: captures pages and compares them before → after.
   It is usually the command this skill ships,
   `node .agents/skills/visual-proof/scripts/captures.ts`.
-- **Proofs folder**: where the proof files go, committed with the work.
+- **Proofs folder**: where the proof files go. They are never committed:
+  the commands keep the folder ignored by git.
 
 Use only the commands §J names. A line left at _(none …)_ means the task has
 no proof of that kind, and the review says so. The app runs as the Browser
@@ -40,7 +41,7 @@ check line of §F · Gate commands says.
 3. **List the proofs**: the line's plus the floor's, so a screen touched
    gets captures even when the line left them out. Capture only the screens
    the diff touches, each with its path and only the widths it needs
-   (`--largeurs`): every committed image weighs in the repo's history.
+   (`--largeurs`): every extra image is one more for the human to look at.
    Done when every screen touched has its widths and every proof asked has
    a line.
 4. **Empty list: stop.** No floor and no proof asked means no capture and
@@ -60,7 +61,12 @@ check line of §F · Gate commands says.
   `e2e` or `recording`.
 - **At the close.** Capture the after, compared with the before:
   `<screenshot command> <base url> <path,path…> --out <proofs folder>/after --avant <proofs folder>/before`.
-  Done when every listed screen has its after capture and its verdict.
+  Then build the proofs page:
+  `node .agents/skills/visual-proof/scripts/proofs-page.ts <proofs folder>`.
+  Keep the exact commands really run (base url, paths, widths, clicks, base
+  and head commits) for the close report: the pull request quotes them.
+  Done when every listed screen has its after capture and its verdict, and
+  the page is built.
 
 ## Mechanical first
 
@@ -98,8 +104,32 @@ The command runs from the project's root and needs:
   a remote Playwright server named by `CHISEL_PLAYWRIGHT_WS`.
 
 The script is TypeScript for Node, outside the project's own build. A
-project whose linter or type checker reaches `.agents/` excludes the
-script, `.agents/skills/visual-proof/scripts/captures.ts`.
+project whose linter or type checker reaches `.agents/` excludes the two
+scripts, `.agents/skills/visual-proof/scripts/captures.ts` and
+`.agents/skills/visual-proof/scripts/proofs-page.ts`.
+
+## The proofs page
+
+`node .agents/skills/visual-proof/scripts/proofs-page.ts <proofs folder>`
+reads the files of the proofs folder (`before/`, `after/`,
+`after/*.diff.png`, recordings in `.webm` or `.mp4`) and writes
+`proofs.html` in it. The images are inside the page; recordings stay beside
+it as files. It prints the page's path and one line per screen. It writes
+nothing when it finds no capture and no recording. It needs Node 24.2 or
+later.
+
+Each screen has one of six statuses:
+
+| Status | The files say |
+|---|---|
+| changed | The bytes differ and an up-to-date diff map shows where. |
+| size changed | The two captures have different sizes. |
+| differs | The bytes differ and no up-to-date diff map shows where: no map, or one from an earlier run. Quote the capture command's verdict beside it: that command says `identique` when every pixel is under its threshold. |
+| new | An after capture, no before. |
+| no after | A before capture, no after: the screen was removed or not captured again. |
+| identical | The bytes are equal, and only then. |
+
+Files it shows nowhere are listed as left out.
 
 ## Looking: a fresh sub-agent
 
@@ -115,16 +145,24 @@ When the text does not settle it, a fresh sub-agent on the mid tier of
 
 Never open a capture with your own Read tool, not even one: the paths go
 to a fresh sub-agent, since one capture read stays in your context for
-every later call. Launch a new sub-agent for each round, since one that saw
+every later call. Never open the proofs page either, in a browser or with
+Read: it holds every image. Launch a new sub-agent for each round, since one that saw
 the old version sees what it expects.
 
 ## The proofs at the review
 
-The proof files stay in the proofs folder. The pull request's description
-links each one: for a changed screen, the before and the after side by
-side, with the `.diff.png`. You write the paths unseen; the human looks. A
-proof the depth asks for that the project has no command for is named
-there as missing.
+The human looks at one page: the proofs page. The proof files are never
+committed, and no image goes in the pull request. Your close report gives
+the Architect:
+
+- the page's path;
+- the verdict of each screen, in text;
+- the commands that remake the proofs: the capture command on the base
+  commit, then on the head commit with `--avant`, then the page command.
+
+Step 8 of `.agents/workflow.md` says how the page is opened and what the
+pull request says. A proof the depth asks for that the project has no
+command for is named there as missing.
 
 ## The depth record
 

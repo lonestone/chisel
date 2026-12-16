@@ -11,7 +11,7 @@
 
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { argv, exit } from "node:process";
-import { basename, join, relative } from "node:path";
+import { basename, join, relative, resolve } from "node:path";
 
 export type Size = { width: number; height: number };
 export type Status = "changed" | "size-changed" | "differs" | "new" | "no-after" | "identical";
@@ -149,7 +149,7 @@ export function renderPage(folder: string, proofs: Proofs): string {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${escapeHtml(basename(folder))}</title>
+<title>${escapeHtml(basename(resolve(folder)))}</title>
 <style>
 :root { color-scheme: light dark; }
 body { margin: 0; padding: 1rem; font: 16px/1.5 system-ui, sans-serif; overflow-wrap: anywhere; }
@@ -164,7 +164,7 @@ img { max-width: 100%; height: auto; }
 </style>
 </head>
 <body>
-<h1>${escapeHtml(basename(folder))}</h1>
+<h1>${escapeHtml(basename(resolve(folder)))}</h1>
 <p>${counts(proofs.screens)}</p>
 ${sections}
 ${recordings}

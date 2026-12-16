@@ -12,7 +12,7 @@ import {
   assertStringIncludes,
 } from "@std/assert";
 import { encodeBase64 } from "@std/encoding/base64";
-import { dirname, join } from "@std/path";
+import { basename, dirname, join } from "@std/path";
 import {
   gitIn,
   node,
@@ -87,6 +87,22 @@ Deno.test({
       const missing = await run(join(folder, "nowhere"));
       assertEquals(missing.code, 1, missing.stderr);
       assertMatch(missing.stderr, /^proofs-page: no such folder/);
+    }),
+});
+
+Deno.test({
+  name: "proofs-page: a folder given as . is titled by its own name",
+  ignore: !NODE,
+  fn: () =>
+    withRepo(async (workspace) => {
+      const folder = await workspace.dir("named.proofs");
+      await put(folder, "after/home.png", png(390, 900, "home"));
+      const result = await node([SCRIPT, "."], folder);
+      assertEquals(result.code, 0, result.stderr);
+      const html = await Deno.readTextFile(join(folder, "proofs.html"));
+      const name = basename(folder);
+      assertStringIncludes(html, `<title>${name}</title>`);
+      assertStringIncludes(html, `<h1>${name}</h1>`);
     }),
 });
 
