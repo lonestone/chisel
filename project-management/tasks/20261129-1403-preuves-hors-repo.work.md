@@ -279,6 +279,12 @@ differing without a map, four new).
   grep for the old phrases, across line breaks too, finds nothing in `socle/`
   or `.agents/`. Gates: `deno task check` green; the seven test files green
   (42 passed, 1 ignored).
+- 2026-12-16, Mason: dogfood pages built; `captures.ts` on them says no page
+  overflow, no console error, no outside request, light and dark. The widths
+  hidden sideways showed that on a phone the « No before capture » card, as
+  wide as an image, pushed a new screen's image out of view: one CSS line
+  narrows it. Typed here, with two sentences of the prose: a retouch of a
+  few lines.
 
 ## Implementation Checkboxes
 
@@ -290,7 +296,7 @@ differing without a map, four new).
 - [x] `visual-proof` skill, `workflow.md` steps 7 and 8, §J comments
 - [x] The intention
 - [x] `TESTS.md`; mirrors byte-identical; `deno task check`; touched tests
-- [ ] The dogfood pages and their layout report
+- [x] The dogfood pages and their layout report
 
 ## Notes & Snippets
 

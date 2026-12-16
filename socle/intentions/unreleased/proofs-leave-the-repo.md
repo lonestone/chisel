@@ -21,8 +21,8 @@ did not know what to look at: one image per click, no diff map, no word on
 what changed. Now the proofs folder is never committed. The `visual-proof`
 skill ships a page command that builds one page from it, and step 8 of
 `.agents/workflow.md` opens that page with `crit preview`. A repo that
-keeps the old wording keeps telling its agents to commit proofs, and its
-tracked images stay in its history for good.
+keeps the old wording keeps telling its agents to commit proofs, and each
+task adds images to its history for good.
 
 ## Applies When
 

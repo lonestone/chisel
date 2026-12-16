@@ -160,6 +160,7 @@ img { max-width: 100%; height: auto; }
 @media (max-width: 700px) {
   .row { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; }
   figure { flex: 0 0 85%; scroll-snap-align: start; }
+  figure:not(:has(img, video)) { flex-basis: 25%; }
 }
 </style>
 </head>

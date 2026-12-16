@@ -146,8 +146,8 @@ When the text does not settle it, a fresh sub-agent on the mid tier of
 Never open a capture with your own Read tool, not even one: the paths go
 to a fresh sub-agent, since one capture read stays in your context for
 every later call. Never open the proofs page either, in a browser or with
-Read: it holds every image. Launch a new sub-agent for each round, since one that saw
-the old version sees what it expects.
+Read: it holds every image. Launch a new sub-agent for each round, since
+one that saw the old version sees what it expects.
 
 ## The proofs at the review
 
