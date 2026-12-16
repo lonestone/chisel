@@ -1,6 +1,6 @@
 # The visual proofs leave the repo, and the human gets one page to look at
 
-**Status:** draft — Pierrick's decisions recorded (29/11); waits for his approval of the spec
+**Status:** in-progress — spec approved by Pierrick on 12/12/2026
 **Review depth:** full
 
 ---
@@ -32,6 +32,10 @@
 >   29 MB (counted on the local checkout, which may be behind its `main`);
 >   crucible has proof folders on disk but none tracked; music-downloader
 >   is not on this machine, not checked.
+
+> ✅ **Spec approved (12/12).** Pierrick, in promethee's pane: « 5 (preuves
+> hors repo) : spec approuvée. Le critère suite-green suit la règle des
+> tests une fois corrigée. » That rule is in the open pull request #13.
 
 ---
 
@@ -135,7 +139,11 @@ Olympe or herdr.
 - [ ] **dogfood-page** — the review of this task shows a page built by the
       new command from one of olympe's committed proof folders (copied
       into a scratch folder, nothing written in olympe).
-- [ ] **suite-green** — `deno task check` and `deno task test` pass.
+- [ ] ~~**suite-green** — `deno task check` and `deno task test` pass.~~
+- [ ] **suite-green** (2026-12-16) — `deno task check` and the test files
+      the change touches pass locally (`deno test -A <file>`); the full
+      suite passes once, in the pull request's CI. It runs locally only to
+      debug a CI failure.
 
 ## Seams
 
@@ -225,8 +233,9 @@ page command.
   embedding, and the `.gitignore` written.
 - Capture command: the `.gitignore` in its `--out` folder, checked without
   a browser if the existing tests allow it; otherwise by the dogfood run.
-- `deno task check` and `deno task test` for the package, including the
-  list of shipped files (`src/socle-files.ts`).
+- `deno task check`, then `deno test -A <file>` on each test file the
+  change touches, `test/integrity.test.ts` among them (it checks the list
+  of shipped files, `src/socle-files.ts`). The full suite is CI's.
 
 ## Slices & Dependencies
 
