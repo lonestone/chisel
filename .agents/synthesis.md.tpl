@@ -16,11 +16,15 @@ it answers. -->
 ## Merge risk
 
 <!-- Two verdicts, each with its reason in one sentence. The reasons point
-the reviewer to where to look first. A judgement, not a score. -->
+the reviewer to where to look first. A judgement, not a score. Then one
+line of fact, not a verdict: what the change creates and the rules it
+touches. -->
 
 - **Impact if wrong:** <low | medium | high> — <what breaks, and for whom,
   if the change is wrong>.
 - **Cost to revert:** <low | medium | high> — <what going back takes>.
+- **New structure:** <the entities, modules and services created, and the
+  business rules touched; or "none">.
 
 ## Critical decisions
 
