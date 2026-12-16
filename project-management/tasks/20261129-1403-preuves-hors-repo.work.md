@@ -73,7 +73,9 @@ Captures are the `.png` files found at any depth under `before/` and
   quote the capture command's verdict beside it. Decoding the pixels here
   would duplicate the comparison.
 - **This is the common case, not a corner.** In olympe's committed folders,
-  83 pairs whose bytes differ have 2 diff maps beside the after.
+  85 pairs have bytes that differ; 2 have a diff map beside the after. 31
+  others have theirs in a `diff/` folder, from another command: the spec's
+  layout does not include it, so those maps are listed as left out.
 - **Stale maps.** `captures.ts` does not remove a `.diff.png` from an
   earlier run. It writes every map after all its captures, so an honest map
   is never older than its pair. A map more than one second older than the
@@ -133,7 +135,7 @@ section before the identical screens.
 ### `captures.ts`: one gesture
 
 After its `mkdirSync`, in `capturer`: write `.gitignore` holding `*` in the
-`--out` folder when there is none. Two lines, plus nothing else. An existing
+`--out` folder when there is none. Two lines, nothing else. An existing
 `.gitignore` is kept: `--out` may be a folder of the project.
 
 ### The words that change
