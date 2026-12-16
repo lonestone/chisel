@@ -260,6 +260,12 @@ differing without a map, four new).
 - 2026-12-16, Typist: test 4 (escaping, nested folders) was green at once, the
   first slice already escaped and paired by path; test 5 red (videos), then
   the recordings section and the report's "Recordings:" block: green.
+- 2026-12-16, Typist: test 6 red (no `.gitignore` after a failed launch), then
+  the two-line gesture in `captures.ts` and its mirror: green. `TESTS.md`: the
+  `captures` row amended, a `proofs-page` row added (its checkbox stays open:
+  the other passes' rows and the final check are not mine). Gates: `deno task
+  check` green; `proofs-page` 5, `captures` 4 (1 ignored: no Playwright),
+  `init` 6, `integrity` 5 passed.
 
 ## Implementation Checkboxes
 
@@ -267,7 +273,7 @@ differing without a map, four new).
       script, its mirror, `socle-files.ts`, the golden tree: green
 - [x] Test 3: the truth table and stale maps
 - [x] Tests 4 and 5: escaping, nested folders, videos
-- [ ] Test 6: the `.gitignore` gesture in `captures.ts` and its mirror
+- [x] Test 6: the `.gitignore` gesture in `captures.ts` and its mirror
 - [ ] `visual-proof` skill, `workflow.md` steps 7 and 8, §J comments
 - [ ] The intention
 - [ ] `TESTS.md`; mirrors byte-identical; `deno task check`; touched tests

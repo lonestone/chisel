@@ -71,6 +71,55 @@ console.log(JSON.stringify([
   },
 });
 
+Deno.test({
+  name:
+    "captures: the --out folder hides itself from git, and keeps a .gitignore already there",
+  ignore: !NODE,
+  async fn() {
+    const work = await Deno.makeTempDir({ prefix: "chisel-captures-" });
+    try {
+      // A Playwright whose launch always fails: capturer has made the folder
+      // by then, and a failed launch retries with a cached Chromium too.
+      const probe = `import { capturer } from ${
+        JSON.stringify(toFileUrl(SCRIPT).href)
+      };
+const pw = { chromium: { launch: async () => { throw new Error("no browser here"); } } };
+const base = { base: "http://127.0.0.1:9", chemins: ["/"], largeurs: [390], json: false, plein: false, sombre: false, clics: [] };
+for (const out of process.argv.slice(1)) {
+  await capturer({ ...base, out }, pw).catch(() => {});
+}`;
+      const fresh = join(work, "fresh", "nested");
+      const kept = join(work, "kept");
+      await Deno.mkdir(kept);
+      await Deno.writeTextFile(join(kept, ".gitignore"), "mine\n");
+      const env = { ...Deno.env.toObject() };
+      delete env.CHISEL_PLAYWRIGHT_WS;
+      const out = await new Deno.Command("node", {
+        args: ["--input-type=module", "-e", probe, fresh, kept],
+        env,
+        clearEnv: true,
+        stdout: "piped",
+        stderr: "piped",
+      }).output();
+      assertEquals(
+        out.code,
+        0,
+        new TextDecoder().decode(out.stderr),
+      );
+      assertEquals(
+        await Deno.readTextFile(join(fresh, ".gitignore")),
+        "*\n",
+      );
+      assertEquals(
+        await Deno.readTextFile(join(kept, ".gitignore")),
+        "mine\n",
+      );
+    } finally {
+      await Deno.remove(work, { recursive: true });
+    }
+  },
+});
+
 function page(title: string, colour: string): string {
   return `<!doctype html><html><head><title>${title}</title></head>` +
     `<body style="margin:0;background:${colour}"><h1>${title}</h1></body></html>`;
