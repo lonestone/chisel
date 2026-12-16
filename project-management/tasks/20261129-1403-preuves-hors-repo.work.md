@@ -3,7 +3,11 @@
 Created by the Mason at the plan step, 2026-12-16. Spec:
 `project-management/tasks/20261129-1403-preuves-hors-repo.spec.md`.
 
-**Plan:** waiting for the Architect's reading.
+**Plan:** approved by the Architect, 2026-12-16; Mason resumed by the id
+`afab367a8858f6ff1`. Rulings on the three questions: 1, yes, the intention
+removes images, maps and videos and names every other file to the human; 2,
+yes, the layout is checked by `captures.ts` and its text report, nobody opens
+the images; 3, leave the stale map, noted for `chisel-visual-proof-any`.
 
 **Depth:** written at the close.
 
