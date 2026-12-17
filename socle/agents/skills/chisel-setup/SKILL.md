@@ -82,7 +82,9 @@ For each section, in letter order:
    questionnaire defaults (root `/project-management/`; the task files as
    the tracker; boilerplate reading list into `apps/documentation`; living
    docs = `apps/documentation` for boilerplate else `doc/**`; repo's model =
-   `boilerplate` for boilerplate else none declared; gate commands
+   `boilerplate` for boilerplate, else
+   `standards:` with the guides and example code the scan found, else none
+   declared; gate commands
    from `package.json`; glossary/ADRs into `apps/documentation` for
    boilerplate else root `CONTEXT.md` + `docs/adr/`; model tiers unset;
    merge and publish left to the human; review depth `full`; proof commands

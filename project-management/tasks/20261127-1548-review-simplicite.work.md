@@ -15,6 +15,8 @@ at the floor.
   `reference.md` and the spec template, in `socle/` and in this repo's copies.
 - The `Repo's model` line closes §D; its three values are explained once, in
   the section's comment.
+- What makes the line findable: a row for « The repo's model » in the glossary
+  of `reference.md`, a default in the list of the `chisel-setup` skill.
 - One intention, a migration: the line needs the human's answer, and the same
   page tells them what the Architect now does.
 - `methodology.md` gains one section, after the one on the spec's length.
@@ -28,7 +30,7 @@ at the floor.
 ## Implementation Checkboxes
 
 - [x] Sentences, line, why, copies, intention
-- [ ] Code review
+- [x] Code review
 - [ ] Pull request, CI green
 - [ ] Dry runs and Standards check, reported in the vault
 
@@ -53,4 +55,12 @@ at the floor.
   wording, and the charter speaks of the whole role.
 - « The code in place is not the model » is said in §D, in the methodology and
   in the intention: kept, each page is read without the others.
+
+**Spec** (fresh reviewer, frontier tier): no requirement missing, no scope
+creep, the five sentences identical word for word.
+
+- The setup skill proposed « none declared » to a repo with a good guide,
+  where the intention proposes `standards:`: fixed, both say the same.
+- The glossary row and the setup default were not in the Program Design:
+  added.
 
