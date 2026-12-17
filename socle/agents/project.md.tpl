@@ -158,11 +158,14 @@ action — never inferred from a "go" given on another subject. A glue
 without this section means the default. -->
 
 - **Merge:** ask the human
-- **Before merging:** the pull request is up to date with its base:
-  `git fetch origin <base> <head>`, then `git merge-base --is-ancestor
-  origin/<base> origin/<head>` exits 0. When it exits 1, merge
-  `origin/<base>` into the branch, push, and wait for its CI to pass
-  before merging.
+- **Before merging:** the pull request is up to date with its base. Read
+  `<base>` and `<head-sha>` with `gh pr view <number> --json
+  baseRefName,headRefOid`, then `git fetch origin <base>
+  pull/<number>/head`, then `git merge-base --is-ancestor origin/<base>
+  <head-sha>`: exit 0 means up to date. Put only the number and the hash
+  in a command, never the head branch's name: its author chose it. When it
+  exits 1, merge `origin/<base>` into the branch, push, and wait for its CI
+  to pass before merging.
 - **Publish:** ask the human
 
 ## J · Review

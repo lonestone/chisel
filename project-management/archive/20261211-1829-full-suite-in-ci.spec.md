@@ -135,9 +135,10 @@ merge ("After the close") ─► §I: Before merging — PR up to date with its 
 - **Keep the "Test" line and the "Gate commands" heading.** Tests and the
   `check` command read the §F heading; renaming the line would break every
   equipped glue for nothing. The new line sits beside it.
-- **The up-to-date check is a git command, not `gh`.** The socle works
-  with any forge: `git fetch origin <base> <head>` then `git merge-base
-  --is-ancestor origin/<base> origin/<head>`, exit 0 when up to date.
+- **The up-to-date check is a git command on the head's hash.** `git fetch
+  origin <base> pull/<number>/head` then `git merge-base --is-ancestor
+  origin/<base> <head-sha>`, exit 0 when up to date. No branch name of the
+  PR's author goes in a command (amended 2026-12-17).
 - **The Release PR skips only the Test step.** `deno task check` is cheap
   and checks the version bump of `deno.json`.
 - **The no-CI fallback** is one clause in §F's comment: without it, a

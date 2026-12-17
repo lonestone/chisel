@@ -56,11 +56,14 @@ once, locally, just before. -->
 
 ```markdown
 - **Merge:** ask the human
-- **Before merging:** the pull request is up to date with its base:
-  `git fetch origin <base> <head>`, then `git merge-base --is-ancestor
-  origin/<base> origin/<head>` exits 0. When it exits 1, merge
-  `origin/<base>` into the branch, push, and wait for its CI to pass
-  before merging.
+- **Before merging:** the pull request is up to date with its base. Read
+  `<base>` and `<head-sha>` with `gh pr view <number> --json
+  baseRefName,headRefOid`, then `git fetch origin <base>
+  pull/<number>/head`, then `git merge-base --is-ancestor origin/<base>
+  <head-sha>`: exit 0 means up to date. Put only the number and the hash
+  in a command, never the head branch's name: its author chose it. When it
+  exits 1, merge `origin/<base>` into the branch, push, and wait for its CI
+  to pass before merging.
 - **Publish:** ask the human
 ```
 
@@ -284,8 +287,8 @@ Plan: §F of the glue (template and this repo) gets a **Test one file**
 line after **Test**, and its comment says the gate commands run the test
 files of the change, the Test line being CI's, once on the pull request,
 or run once locally by whoever opens it in a project with no CI. §I gets a
-**Before merging** line (`git fetch` + `git merge-base --is-ancestor`,
-exit 0 = up to date; else merge the base in, push, wait for CI). Rule 4
+**Before merging** line (`gh pr view` for the base and the head hash, `git fetch`,
+`git merge-base --is-ancestor`, exit 0 = up to date; else merge the base in, push, wait for CI). Rule 4
 of the discipline says it in one sentence; `suite-green` becomes
 `gates-green` in the spec template and `slice-task`; `ci.yml` drops
 `push: main` and skips Test on `autorelease: pending`; four maintainer docs

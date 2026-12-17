@@ -38,10 +38,13 @@ branches that edit that page.
   Architect, after the close, so the suite stays out of the Mason's session.
   The alternative was to leave such a project's suite never run. The
   Architect accepted this wording at the plan reading.
-- **Up to date before merging** is checked with git, not `gh`, so any forge
-  works: `git fetch origin <base> <head>`, then `git merge-base
-  --is-ancestor origin/<base> origin/<head>`, where exit 0 means up to
-  date. Otherwise the base is merged into the branch, the branch is pushed,
+- **Up to date before merging** is checked with git: `gh pr view` gives
+  the base and the head's hash, `git fetch origin <base>
+  pull/<number>/head` brings them, then `git merge-base --is-ancestor
+  origin/<base> <head-sha>` exits 0 when up to date. A command holds only
+  the number and the hash, never the head branch's name: its author chose
+  it, and git accepts `;` and `$()` in a name (the Cursor security review,
+  fixed on 2026-12-17). Otherwise the base is merged into the branch, the branch is pushed,
   and its CI is awaited. Merging the base in avoids a rebase, which would
   need a forced push.
 - **The Release PR is tested in full, in CI**: the last check before a
