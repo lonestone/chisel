@@ -16,6 +16,7 @@ for every session are `.agents/discipline.md`.
 | **Slice** | A child task produced by cutting a large task: a tracer-bullet vertical cut through every layer, demoable on its own, sized for one fresh context window. Lives as `tasks/<time-id>-<feature>/<NN>-<slug>.spec.md`. A small task IS its own single slice. |
 | **Seam** | The public boundary where a feature is tested — named in the spec BEFORE implementation. Tests live at seams, never against internals. Fewer is better (ideal: one). |
 | **Reading gradient** | The ordering of the spec document by review criticality: 🧑 REVIEW CAREFULLY (short, decision-rich) → 🧑 REVIEW IF RELEVANT. Detail is never cut, it is ordered. |
+| **The repo's model** | The code and documents that new code follows, declared on the `Repo's model` line of §D · Documentation reference of `.agents/project.md`. The code in place is not it by default. |
 | **Blocking edge** | A dependency between slices: "slice 3 is blocked by slice 1". A slice with no blockers can start immediately. |
 | **Status** | The task's single state, one of the seven values of "Statuses" in `.agents/workflow.md`. |
 | **Frontier** | The set of slices whose blockers are all done — what can be worked on right now; a task on it has the status `ready`. |

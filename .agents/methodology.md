@@ -70,9 +70,9 @@ Architect is the one who can judge it before code exists. On one task, a brief's
 « keep the ports » reached the spec as if the human had decided it: every
 review was green, and the human refused the design.
 
-Two things it judges against. **The repo's model**, which §D of
-`.agents/project.md` declares, and not the code in place: that code may be
-what should change. And **the code after the change**, not the size of the
+Two things it judges against. **The repo's model**, which §D · Documentation
+reference of `.agents/project.md` declares, and not the code in place: that
+code may be what should change. And **the code after the change**, not the size of the
 diff: a small diff that leaves two ways of doing one thing is not simple,
 which is why a transitional path says what ends it.
 

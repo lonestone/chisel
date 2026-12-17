@@ -161,7 +161,9 @@ Architect and the reviewers judge the code after.
 
 **Included, in the pull request:**
 - The five sentences, in `workflow.md`, `reference.md` and the spec template.
-- The line that declares the repo's model, in §D of the glue.
+- The line that declares the repo's model, in §D of the glue, with what makes
+  it findable: its row in the glossary of `reference.md` and its default in
+  the `chisel-setup` skill.
 - `methodology.md`: why the Architect judges the design.
 - The intention that ships them.
 
@@ -365,7 +367,8 @@ judgement is a change of role and the removal of the wording that turned a
 brief into law, not a procedure.
 
 **Files to modify:** `socle/agents/{workflow,reference,methodology}.md`,
-`socle/agents/project.md.tpl`, `socle/templates/000-template.spec.md`, their
+`socle/agents/project.md.tpl`,
+`socle/agents/skills/chisel-setup/SKILL.md`, `socle/templates/000-template.spec.md`, their
 copies, `.agents/project.md`, the intention, `src/socle-files.ts`.
 **Files to avoid:** the `code-review` skill, the `chisel-lead-ux` files.
 

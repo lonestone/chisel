@@ -81,7 +81,8 @@ For each section, in letter order:
 2. Give your **recommended** value — prefilled from the scan plus the
    questionnaire defaults (root `/project-management/`; the task files as
    the tracker; boilerplate reading list into `apps/documentation`; living
-   docs = `apps/documentation` for boilerplate else `doc/**`; gate commands
+   docs = `apps/documentation` for boilerplate else `doc/**`; repo's model =
+   `boilerplate` for boilerplate else none declared; gate commands
    from `package.json`; glossary/ADRs into `apps/documentation` for
    boilerplate else root `CONTEXT.md` + `docs/adr/`; model tiers unset;
    merge and publish left to the human; review depth `full`; proof commands

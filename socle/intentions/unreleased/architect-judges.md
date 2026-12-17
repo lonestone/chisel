@@ -7,7 +7,7 @@ classification: migration
 
 ## Goal
 
-Section D of the glue, `.agents/project.md`, has a `Repo's model` line that
+§D · Documentation reference of the glue, `.agents/project.md`, has a `Repo's model` line that
 says what new code follows. The human knows that the Architect now judges
 the design before it writes a spec.
 
@@ -23,7 +23,7 @@ the project can say what that is.
 
 ## Applies When
 
-- Section D of `.agents/project.md` has no `Repo's model` line.
+- §D · Documentation reference of `.agents/project.md` has no `Repo's model` line.
 
 ## Do Not Apply When
 
@@ -60,6 +60,7 @@ the project can say what that is.
 ## Reference Paths
 
 - `.agents/project.md` — **adapt**: §D, with the project's model.
+- `.agents/skills/chisel-setup/SKILL.md` — **copy**, by the update.
 - `.agents/workflow.md` — **copy**, by the update.
 - `.agents/reference.md` — **copy**, by the update.
 - `.agents/methodology.md` — **copy**, by the update.

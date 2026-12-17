@@ -4,7 +4,7 @@ Created at the plan step, 17 December 2026. Spec:
 `project-management/tasks/20261127-1548-review-simplicite.spec.md`.
 
 **Plan:** approved by the Architect, 17 December 2026; typed by the Architect
-(spec, decision 3).
+(the spec's decision « The Architect types this one itself »).
 
 **Depth:** chosen full, the default of §J; floor none, from no screen touched;
 at the floor.
@@ -28,9 +28,29 @@ at the floor.
 ## Implementation Checkboxes
 
 - [x] Sentences, line, why, copies, intention
-- [x] Code review
+- [ ] Code review
 - [ ] Pull request, CI green
 - [ ] Dry runs and Standards check, reported in the vault
 
 ## Diff-Review Findings
+
+**Standards** (fresh reviewer, frontier tier):
+
+- §D cited without its title in `methodology.md` and the intention; a decision
+  cited by its number here: fixed. The spec's points and steps keep their
+  numbers where the sentence says what they are.
+- The sentences say « the repo's model » without saying where it is declared:
+  fixed beside them, by a row in the glossary of `reference.md`; their wording
+  is approved and stays.
+- The setup skill did not know the new line: fixed, its default in the list of
+  defaults.
+- « Read first the code the task builds on » stands in the clear-task branch
+  only; kept, approved wording. The roles table applies it to every task.
+- In one shot, a refactor is « a decision for the human » while the lane
+  removes that stop: kept, approved wording, put to the human in the pull
+  request.
+- « Technical lead » here, « project lead » in `CHARTER.md`: kept, approved
+  wording, and the charter speaks of the whole role.
+- « The code in place is not the model » is said in §D, in the methodology and
+  in the intention: kept, each page is read without the others.
 
