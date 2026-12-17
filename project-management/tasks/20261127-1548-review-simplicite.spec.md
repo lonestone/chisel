@@ -243,7 +243,7 @@ Architecture.
 Replaces draft PR lonestone/chisel#12, whose one line is sentence 1.
 
 In sentence 2, the text that follows read « with no interview: from the spec
-template … ». It becomes a sentence of its own, « Write it from the spec
+template … ». It becomes a sentence of its own, « Write the spec from the
 template … », and says the same thing.
 
 ## The line that declares the repo's model

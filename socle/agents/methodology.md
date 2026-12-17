@@ -61,6 +61,24 @@ answer per question — facts are looked up, decisions are put to the human.
 The human approves a spec when it carries decisions the task did not state;
 asking for approval of what the human already wrote is load for nothing.
 
+## Why the Architect judges the design
+
+Every role below the spec is built for fidelity: the Mason stops outside the
+approved plan, the Typist decides nothing, the review checks conformity to
+the rules and to the spec. So the design is as good as the spec, and the
+Architect is the one who can judge it before code exists. On one task, a brief's
+« keep the ports » reached the spec as if the human had decided it: every
+review was green, and the human refused the design.
+
+Two things it judges against. **The repo's model**, which §D of
+`.agents/project.md` declares, and not the code in place: that code may be
+what should change. And **the code after the change**, not the size of the
+diff: a small diff that leaves two ways of doing one thing is not simple,
+which is why a transitional path says what ends it.
+
+The judgement has a limit. The Architect judges what the task builds on, not
+the whole repo, and it proposes: the human decides on the refactor.
+
 ## Why slicing is conditional (the sizing check)
 
 The sizing check runs for EVERY task; slice documents are only created when

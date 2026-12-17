@@ -37,7 +37,9 @@ decision tickets and resolves them one at a time).
 A 🧑 zone belongs to whoever **approved** it. The human approves a spec that
 carries decisions the task did not state; the Architect approves one written
 from a clear task, and then the zones carry the task's own decisions, which
-are the human's. In one shot the Architect approves the spec even when it
+are the human's: the human's words, not the wording of a brief that relays
+them. A design constraint the human did not state is the Architect's to
+judge. In one shot the Architect approves the spec even when it
 carries decisions of its own, and those decisions are then its own. The
 work document has no zone: it belongs to the Mason that wrote it. A 🧑 zone
 is never overridden silently — a conflict with one is surfaced, never
