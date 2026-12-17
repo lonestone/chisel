@@ -60,6 +60,6 @@ their completion criteria, one source of truth per meaning, no no-ops.
 
 ## Gates
 
-`deno task check` and `deno task test` pass before any pull request is
-opened. `deno fmt` covers `src/`, `test/` and `scripts/` only; never run it
-on markdown.
+The gate commands, and which tests run locally or in CI, are
+`.agents/project.md` §F. `deno fmt` covers `src/`, `test/` and
+`scripts/` only; never run it on markdown.

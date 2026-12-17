@@ -69,11 +69,12 @@ consent to ship.
    ```sh
    deno task release-check promoted origin/main
    deno task check
-   deno task test
+   deno test -A test/integrity.test.ts
    ```
 
    Done when all three exit 0. A failure stops the release: report the
-   command and its output.
+   command and its output. The full suite runs in the Release PR's CI;
+   `integrity` is the test file of what the promotion moves.
 
 4. **Push and stop.** Commit the promotion as
    `chore(release): promote the intentions of <version>` and push the
