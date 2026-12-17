@@ -1,6 +1,6 @@
 # Judge the design, not only its conformity: the Architect as technical lead, and dry runs of a Simplicity reviewer
 
-**Status:** in-progress
+**Status:** done
 **One shot:** the human settled the three questions on 12 December and asked for the five sentences alone; final review kept
 
 ---
@@ -317,34 +317,41 @@ reviewer's on the same diff.
 
 In the pull request:
 
-- [ ] **five-sentences** — the five sentences stand in `workflow.md`,
+- [x] **five-sentences** — the five sentences stand in `workflow.md`,
   `reference.md` and the spec template, word for word as Pierrick read them.
-- [ ] **model-line** — §D of `.agents/project.md` and of
+- [x] **model-line** — §D of `.agents/project.md` and of
   `socle/agents/project.md.tpl` has the `Repo's model` line, with its three
   values in the section's comment.
-- [ ] **why-written** — `methodology.md` says why the Architect judges the
+- [x] **why-written** — `methodology.md` says why the Architect judges the
   design, and why the code in place is not the model.
-- [ ] **pr-12-named** — the pull request says it replaces
+- [x] **pr-12-named** — the pull request says it replaces
   lonestone/chisel#12, which stays open for the human to close.
-- [ ] **nothing-of-the-reviewer** — the diff touches no file of the
+- [x] **nothing-of-the-reviewer** — the diff touches no file of the
   `code-review` skill, and step 6 of `workflow.md` is unchanged.
-- [ ] **copies-identical** — `diff -r .agents socle/agents` lists only the
+- [x] **copies-identical** — `diff -r .agents socle/agents` lists only the
   files that already differ on `main`, and the two spec templates are equal.
-- [ ] **intention** — `socle/intentions/unreleased/architect-judges.md`
+- [x] **intention** — `socle/intentions/unreleased/architect-judges.md`
   exists and is listed in `src/socle-files.ts`.
-- [ ] **suite-green** — `deno task check` and the test files the change
+- [x] **suite-green** — `deno task check` and the test files the change
   touches pass locally; the full suite passes once, in the pull request's CI.
+
+Proof: the Spec reviewer compared the five sentences word for word; the diff
+of the pull request lists no file of `code-review` and no hunk in step 6;
+integrity, intentions and init tests, 22 passed; every check of
+lonestone/chisel#15 is green.
 
 After it, in the vault's report:
 
-- [ ] **dry-runs** — the three runs are reported raw, then counted (found,
+- [x] **dry-runs** — the three runs are reported raw, then counted (found,
   missed, false positive), with the measured cost of each against a
   Standards reviewer's.
-- [ ] **standards-check** — on a pull request where Pierrick had to repeat a
+- [x] **standards-check** — on a pull request where Pierrick had to repeat a
   rule, the report says whether Standards, reading the original boilerplate,
   finds it, with the raw finding.
-- [ ] **recommendation** — the report opens on a recommendation on the third
+- [x] **recommendation** — the report opens on a recommendation on the third
   reviewer, and what founds it.
+
+Proof: the report, whose annex holds the eight raw reports.
 
 ## Seams
 
@@ -407,8 +414,9 @@ copies, `.agents/project.md`, the intention, `src/socle-files.ts`.
 - **The five sentences.** The Architect reads the code the task builds on and
   the model's example: an estimate of 20,000 to 40,000 tokens once per task,
   not measured.
-- **A third reviewer.** Not measured yet: the dry runs measure it, and the
-  report gives the numbers.
+- **A third reviewer.** Measured on three diffs: 419,917 tokens and 395 s,
+  against 408,124 tokens and 173 s for Standards. Weighted by the usual price
+  ratios of cache and output, about one and a half times a Standards reviewer.
 
 ## Testing Strategy
 
@@ -421,8 +429,8 @@ copies, `.agents/project.md`, the intention, `src/socle-files.ts`.
 
 ## Deliverables
 
-- [ ] The pull request of the five sentences.
-- [ ] The report of the dry runs, in the vault: « 2026-12-17 - Relecteur
+- [x] The pull request of the five sentences: lonestone/chisel#15.
+- [x] The report of the dry runs, in the vault: « 2026-12-17 - Relecteur
   Simplicity, essais à blanc ».
 
 ## References
@@ -445,7 +453,33 @@ copies, `.agents/project.md`, the intention, `src/socle-files.ts`.
 - To watch, not changed here: in one shot the Architect approves its own
   spec, so a refactor it finds needed, which is a decision for the human,
   takes the task out of the one shot or waits for a task of its own.
+- Architect, 17/12, the dry runs. The Simplicity reviewer answered « no »
+  three times out of three, the healthy diff included, with seven findings
+  each time. It found two of the four drifts of `ecran-base` and the raw SQL
+  of #186; it saw the double store and set it aside because the spec chose it.
+  Standards had 8 of its 21 findings. Recommendation: no third reviewer.
+- Architect, 17/12, the Standards check, on Olympe #186. The raw SQL comes out
+  as the first hard violation when Standards reads the boilerplate of that day
+  (1.6.0), as a judgement call on one write with the version Olympe started
+  from (1.3.0), and not at all with Olympe's own rules. The rule was written in
+  the boilerplate on 9 November. Interfaces instead of Zod contracts come out
+  in none of the three: no document forbids them. The 1.6.0 run was added to
+  the plan.
+- **Open, for the human:** the `boilerplate` value of the `Repo's model` line
+  reads the version the project records. The check says the current version
+  would serve better. Not changed: the human read the other wording.
 
 ## Retrospective
 
-Added at the close.
+17/12. Proposals, none applied; each waits for the human.
+
+1. **Standards reads the declared model** (`code-review` skill). Without the
+   boilerplate it missed a rule the human had written three weeks earlier.
+2. **A new reviewer is tried on a healthy diff before it ships**
+   (`methodology.md`). The two refused diffs alone made the Simplicity
+   reviewer look useful; the healthy one showed that its verdict never
+   changes.
+3. **Interfaces instead of Zod contracts** (the boilerplate's backend guide,
+   not this repo): written nowhere, so no reviewer can hold a diff to it.
+
+Depth: full by the default of §J, floor none; the change has no screen.

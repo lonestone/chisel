@@ -5,6 +5,24 @@ ships.
 
 ---
 
+## 57. 2026-12-17 — The Architect judges the design
+
+Five sentences of the workflow make the Architect the technical lead. It reads
+the code a task builds on, judges it against the repo's model, and proposes a
+refactor to the human when the request would build on code that should change.
+A design constraint the human did not state is the Architect's to judge, not a
+decision of the human's. §D of `.agents/project.md` gains the line that
+declares the repo's model, and `chisel-setup` asks for it. The intention
+`unreleased/architect-judges` tells updated repos. It replaces #12.
+
+A third reviewer, Simplicity, was tried on three Olympe diffs and is not
+shipped. It answered « no » three times out of three, a healthy pull request
+included, and excused the double store of #186 because the spec had chosen it.
+On the same #186, the Standards reviewer found the raw SQL as a hard violation
+once it read the current boilerplate, and missed it with Olympe's rules alone.
+
+---
+
 ## 56. 2026-11-22 — A touched screen has a proof
 
 Slice 04 of the human-review task gives the review its second reading.

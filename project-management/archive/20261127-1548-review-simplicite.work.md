@@ -1,7 +1,7 @@
 # Judge the design, not only its conformity — work
 
 Created at the plan step, 17 December 2026. Spec:
-`project-management/tasks/20261127-1548-review-simplicite.spec.md`.
+`project-management/archive/20261127-1548-review-simplicite.spec.md`.
 
 **Plan:** approved by the Architect, 17 December 2026; typed by the Architect
 (the spec's decision « The Architect types this one itself »).
@@ -26,13 +26,17 @@ at the floor.
 - 17/12: spec cut to the answers of 12/12; sentences, line, why, intention
   written; `deno task check` green; integrity, intentions and init tests: 22
   passed.
+- 17/12: three Simplicity runs, three Standards runs on the same diffs, two
+  Standards runs with the boilerplate (1.3.0, then 1.6.0), one after the
+  other, all on Opus; findings checked in the code at each diff's head;
+  report written in the vault.
 
 ## Implementation Checkboxes
 
 - [x] Sentences, line, why, copies, intention
 - [x] Code review
-- [ ] Pull request, CI green
-- [ ] Dry runs and Standards check, reported in the vault
+- [x] Pull request, CI green
+- [x] Dry runs and Standards check, reported in the vault
 
 ## Diff-Review Findings
 
