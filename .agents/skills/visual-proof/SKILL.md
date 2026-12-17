@@ -65,8 +65,9 @@ check line of §F · Gate commands says.
   `<screenshot command> <base url> <path,path…> --out <proofs folder>/after --avant <proofs folder>/before`.
   Then build the proofs page:
   `node .agents/skills/visual-proof/scripts/proofs-page.ts <proofs folder>`.
-  Keep the exact commands really run (base url, paths, widths, clicks, base
-  and head commits) for the close report: the pull request quotes them.
+  Keep the values really used (base url, paths, widths, clicks, base and
+  head commits) for the close report: the pull request keeps them, not the
+  command lines.
   Done when every listed screen has its after capture and its verdict, and
   the page is built.
 
@@ -164,8 +165,11 @@ the Architect:
 - the page's path;
 - the verdict of each screen, in text;
 - the e2e results, in text: they are not on the page;
-- the commands that remake the proofs: the capture command on the base
-  commit, then on the head commit with `--avant`, then the page command.
+- the values that remake the proofs: the screens or addresses, the options,
+  the base commit and the head commit. The Architect remakes them by
+  running §J's capture command (the base, then the head with `--avant`) and
+  the page command with those values, never a command line copied from the
+  pull request.
 
 Human review (step 8) of `.agents/workflow.md` says how the page is opened
 and what the pull request says. With neither a capture nor a recording,

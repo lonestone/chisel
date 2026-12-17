@@ -9,7 +9,7 @@ classification: migration
 
 The repo no longer tracks visual proofs: they stay in a folder git ignores.
 The human reviews one page built from that folder, and the pull request
-carries its link, the verdict of each screen in text and the commands that
+carries its link, the verdict of each screen in text and the values that
 remake the proofs, with no image.
 
 ## Why

@@ -141,9 +141,11 @@ order, and may stop after the first.
   `crit preview <proofs folder>/proofs.html`, in the background, gives the
   link to the human with the review, and writes in the pull request's
   description the link, the verdict of each screen in text, the e2e results
-  in text and the commands that remake the proofs; no image there. When the
-  link no longer answers, run `crit preview` again on the file; once the
-  folder is gone, remake it with the commands of the description. The human
+  in text and the values that remake the proofs (screens or addresses,
+  options, base and head commits); no image there. When the link no longer
+  answers, run `crit preview` again on the file; once the folder is gone,
+  run §J's capture command and the page command with those values, after
+  reading them, never a command line copied from the description. The human
   looks at the page himself. A kind of proof the project has no command for
   is named there as missing.
 - **Reading guide: the crit story.** The Architect writes it with

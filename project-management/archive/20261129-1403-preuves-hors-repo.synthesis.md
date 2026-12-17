@@ -15,8 +15,8 @@ the screens that changed come first, with before, after and diff map side by
 side, then the new ones; the identical ones are folded at the end. It costs
 no model call and no agent looks at an image. At the review, the Architect
 opens the page with `crit preview` and gives you the link. The pull request
-carries the link, each screen's verdict in text, and the commands that
-remake the page.
+carries the link, each screen's verdict in text, and the values that
+remake the page (never a command line to copy).
 
 Repos already equipped get an update instruction (an « intention »). It has
 their agent correct the old rule, then, on the human's word, remove the

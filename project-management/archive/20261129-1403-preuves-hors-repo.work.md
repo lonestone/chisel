@@ -461,3 +461,15 @@ outside the repo.
   check` green; `deno test -A` on `proofs-page`, `captures`, `init`,
   `integrity`, `intentions`, `update`, `promote-intentions`, with
   `CHISEL_TEST_PLAYWRIGHT` set: 44 passed, 0 failed, 0 ignored.
+
+## Note of 2026-12-17 — no command copied from the pull request
+
+Cursor's security review (16/12, `workflow.md:146`): the description of a pull
+request can be edited without a commit, outside the diff the human reads, so
+whoever edits it would choose what the Architect runs to remake the proofs.
+Changed: the description keeps values (screens or addresses, options, base and
+head commits), and the Architect runs §J's capture command and the page command
+with them, after reading them, never a command line copied from the description.
+Said in `workflow.md` step 8, `visual-proof/SKILL.md` (steps and « The proofs at
+the review »), the intention's Goal, and the synthesis. The approved spec keeps
+its original words (« remake commands »): it is the record of what was approved.
