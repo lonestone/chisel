@@ -165,10 +165,10 @@ without this section means the default. -->
   `<base>` and `<head-sha>` with `gh pr view <number> --json
   baseRefName,headRefOid`, then `git fetch origin <base>
   pull/<number>/head`, then `git merge-base --is-ancestor origin/<base>
-  <head-sha>`: exit 0 means up to date. Put only the number and the hash
-  in a command, never the head branch's name: its author chose it. When it
-  exits 1, merge `origin/<base>` into the branch, push, and wait for its CI
-  to pass before merging.
+  <head-sha>`: exit 0 means up to date. A command holds the number, the
+  hash and `<base>`, a branch of this repo, never the head branch's name:
+  its author chose it. When it exits 1, merge `origin/<base>` into the
+  branch, push, and wait for its CI to pass before merging.
 - **Publish:** the human merges the Release PR; CI tags it and publishes
   to JSR. Nobody runs `deno publish` by hand.
 - **Before publishing:** the `chisel-release` skill on the open Release PR

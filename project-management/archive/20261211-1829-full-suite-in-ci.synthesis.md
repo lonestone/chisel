@@ -41,10 +41,12 @@ branches that edit that page.
 - **Up to date before merging** is checked with git: `gh pr view` gives
   the base and the head's hash, `git fetch origin <base>
   pull/<number>/head` brings them, then `git merge-base --is-ancestor
-  origin/<base> <head-sha>` exits 0 when up to date. A command holds only
-  the number and the hash, never the head branch's name: its author chose
+  origin/<base> <head-sha>` exits 0 when up to date. A command holds
+  the number, the hash and the base, never the head branch's name: its
+  author chose
   it, and git accepts `;` and `$()` in a name (the Cursor security review,
-  fixed on 2026-12-17). Otherwise the base is merged into the branch, the branch is pushed,
+  fixed on 2026-12-17). Otherwise the base is merged into the branch, the
+  branch is pushed,
   and its CI is awaited. Merging the base in avoids a rebase, which would
   need a forced push.
 - **The Release PR is tested in full, in CI**: the last check before a
