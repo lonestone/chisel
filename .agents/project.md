@@ -163,8 +163,9 @@ without this section means the default. -->
 `**Review depth:**` line wins over this default. The commands prove a
 screen, and each is optional: a command left at none means no proof of
 that kind, and the review says so. They run against the app started as
-§F's Browser check says. The proofs go in the folder named here, committed
-with the work. The visual-proof skill reads this section. -->
+§F's Browser check says. The proofs go in the folder named here, never
+committed: the commands keep it ignored by git, and the page command builds
+the page the human reads. The visual-proof skill reads this section. -->
 
 - **Default depth:** full
 - **E2E command:** _(none — example: `npm run test:e2e`)_

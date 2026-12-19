@@ -149,6 +149,8 @@ async function comparer(page: any, avant: string, apres: string, sortie: string)
 
 export async function capturer(o: ReturnType<typeof parseArgs>, pw = chargerPlaywright()) {
   mkdirSync(o.out!, { recursive: true });
+  // Les captures n'entrent pas dans git : un .gitignore « * » dans le dossier, sauf s'il en a déjà un (--out peut être un dossier du projet).
+  if (!existsSync(join(o.out!, '.gitignore'))) writeFileSync(join(o.out!, '.gitignore'), '*\n');
   const browser = await lancer(pw);
   const shots: Shot[] = [];
   const externes = new Set<string>();

@@ -394,3 +394,39 @@ export async function intentionsRepo(
   await commitAll(root, "copy");
   return root;
 }
+
+/** True when a Node that runs TypeScript directly (24.2 or later) is on the PATH. */
+export function recentNode(): boolean {
+  try {
+    const out = new Deno.Command("node", {
+      args: ["--version"],
+      stdout: "piped",
+      stderr: "null",
+    }).outputSync();
+    if (!out.success) return false;
+    const [major, minor] = new TextDecoder().decode(out.stdout).trim()
+      .replace(/^v/, "").split(".").map(Number);
+    return major > 24 || (major === 24 && minor >= 2);
+  } catch {
+    return false;
+  }
+}
+
+/** Runs `node` as a real process; exit code, stdout and stderr come back. */
+export async function node(
+  args: string[],
+  cwd?: string,
+): Promise<{ code: number; stdout: string; stderr: string }> {
+  const out = await new Deno.Command("node", {
+    args,
+    cwd,
+    stdout: "piped",
+    stderr: "piped",
+  }).output();
+  const decode = (bytes: Uint8Array) => new TextDecoder().decode(bytes);
+  return {
+    code: out.code,
+    stdout: decode(out.stdout),
+    stderr: decode(out.stderr),
+  };
+}

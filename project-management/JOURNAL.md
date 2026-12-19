@@ -5,6 +5,32 @@ ships.
 
 ---
 
+## 59. 2026-12-16 — The proofs leave the repo, on one page
+
+Pierrick, on olympe's pull requests: « tu pourris quand même pas mal le
+repo et en plus je sais absolument pas quoi lire ». The agent had done what
+Chisel said: commit the captures and link each one. Now:
+
+- the proofs folder ignores itself: each shipped command writes a
+  `.gitignore` holding `*` in the folder it writes;
+- `proofs-page.ts`, beside `captures.ts`, builds one page from that folder:
+  changed screens first with before, after and diff map, the new ones
+  marked, the identical ones folded, images inside, recordings beside;
+- the human review opens it with `crit preview`; the pull request carries
+  the link, the verdicts in text and the commands that remake it;
+- the intention `unreleased/proofs-leave-the-repo` (migration) has equipped
+  repos remove their tracked proofs, on the human's word.
+
+Two things learnt on real folders. Most of olympe's pairs have no diff map
+beside them, so the page needed a word for « they differ, look at both ».
+And `captures.ts` keeps the maps of earlier runs: the page tells them by
+their date, and deleting them is left to `chisel-visual-proof-any`. The
+fresh reviewers caught an intention whose own validation failed on a
+correct repo. Numbers 57 and 58 are for pull requests #11 and #13, open at
+the time of writing.
+
+---
+
 ## 56. 2026-11-22 — A touched screen has a proof
 
 Slice 04 of the human-review task gives the review its second reading.

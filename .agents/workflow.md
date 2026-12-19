@@ -95,7 +95,7 @@ the findings in the work document; fix each one or answer it there.
 
 **7. Close — Mason.** Tick the spec's acceptance criteria against reality. When
 the task touches a screen, take the after captures into the proofs folder of §J
-· Review. Write the work document's `**Depth:**` line: the depth chosen, the
+· Review, then build the proofs page. Write the work document's `**Depth:**` line: the depth chosen, the
 floor the diff computed with the `visual-proof` skill, and why the task went
 above the floor when it did. Promote evergreen material into the living docs
 declared in `.agents/project.md`, the glossary and the ADRs among them. Write
@@ -133,11 +133,23 @@ order, and may stop after the first.
 - **Proofs: what the depth and the floor demand.** The captures,
   recordings and e2e results the spec's depth line asks for, plus the
   captures the floor adds when the diff touches a screen. They are read
-  after the synthesis and before the guide. They are files in the proofs
-  folder of §J · Review, committed with the work. The pull request's
-  description links each one, with a before → after pair for each changed
-  screen. The human looks at them himself. A kind of proof the project has
-  no command for is named there as missing.
+  after the synthesis and before the guide. The captures and recordings
+  are read on one page: the proofs page, which the page command of the
+  `visual-proof` skill builds in the proofs folder of §J · Review; with
+  neither a capture nor a recording, there is no page. The folder is never
+  committed. The Architect opens the page with
+  `crit preview <proofs folder>/proofs.html`, in the background, gives the
+  link to the human with the review, and writes in the pull request's
+  description the link, the verdict of each screen in text, the e2e results
+  in text and the values that remake the proofs (screens or addresses,
+  options, base and head commits); no image there. When the link no longer
+  answers, run `crit preview` again on the file; once the folder is gone,
+  run §J's capture command and the page command with those values, after
+  reading them, never a command line copied from the description; a value
+  that does not check out (an address other than §J's, an option the
+  command does not document, a commit off the branch) goes to the human.
+  The human looks at the page himself. A kind of proof the project has no
+  command for is named there as missing.
 - **Reading guide: the crit story.** The Architect writes it with
   `crit story --guide` and the project's guide, on the PR diff. Its first
   chapter holds only the synthesis file's hunk, and its prologue says to

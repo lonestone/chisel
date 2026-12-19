@@ -10,7 +10,7 @@ import {
   assertStringIncludes,
 } from "@std/assert";
 import { join, toFileUrl } from "@std/path";
-import { REPO_ROOT } from "./helpers.ts";
+import { node, recentNode, REPO_ROOT } from "./helpers.ts";
 
 const SCRIPT = join(
   REPO_ROOT,
@@ -22,43 +22,12 @@ const SCRIPT = join(
   "captures.ts",
 );
 
-function recentNode(): boolean {
-  try {
-    const out = new Deno.Command("node", {
-      args: ["--version"],
-      stdout: "piped",
-      stderr: "null",
-    }).outputSync();
-    if (!out.success) return false;
-    const [major, minor] = new TextDecoder().decode(out.stdout).trim()
-      .replace(/^v/, "").split(".").map(Number);
-    return major > 24 || (major === 24 && minor >= 2);
-  } catch {
-    return false;
-  }
-}
-
 const NODE = recentNode();
 const PLAYWRIGHT = Deno.env.get("CHISEL_TEST_PLAYWRIGHT");
 
-async function node(
-  args: string[],
-  cwd?: string,
-): Promise<{ code: number; stdout: string; stderr: string }> {
-  const out = await new Deno.Command("node", {
-    args,
-    cwd,
-    stdout: "piped",
-    stderr: "piped",
-  }).output();
-  const decode = (bytes: Uint8Array) => new TextDecoder().decode(bytes);
-  return {
-    code: out.code,
-    stdout: decode(out.stdout),
-    stderr: decode(out.stderr),
-  };
-}
-
+// Why: the script is a copy of another project's, and every resync risks
+// bringing back that machine's paths and names. Catches a shipped script that
+// searches ~/projects, reads a Harness variable or names a private topic.
 Deno.test("captures: the copy carries nothing of the machines it came from", async () => {
   const text = await Deno.readTextFile(SCRIPT);
   assert(!/['"]projects['"]/.test(text), "no search under ~/projects");
@@ -75,6 +44,9 @@ Deno.test("captures: the copy carries nothing of the machines it came from", asy
   );
 });
 
+// Why: an agent runs the command unseen and reads only its output. Catches a
+// command that, called wrong, exits 0 with nothing captured, or fails with no
+// line saying which command and what it expects.
 Deno.test({
   name: "captures: a missing argument is a usage error under its own name",
   ignore: !NODE,
@@ -85,6 +57,10 @@ Deno.test({
   },
 });
 
+// Why: a machine with no local Chromium captures through a remote browser,
+// named by this variable only. Catches the variable renamed back to its
+// Harness name, or ignored: the command would fall back to a local browser
+// that is not there.
 Deno.test({
   name: "captures: CHISEL_PLAYWRIGHT_WS names the remote browser",
   ignore: !NODE,
@@ -105,11 +81,66 @@ console.log(JSON.stringify([
   },
 });
 
+// Why: proofs never enter git, and --out may be a folder of the project.
+// Catches captures left for git to commit, and a project's own .gitignore
+// overwritten.
+Deno.test({
+  name:
+    "captures: the --out folder hides itself from git, and keeps a .gitignore already there",
+  ignore: !NODE,
+  async fn() {
+    const work = await Deno.makeTempDir({ prefix: "chisel-captures-" });
+    try {
+      // A Playwright whose launch always fails: capturer has made the folder
+      // by then, and a failed launch retries with a cached Chromium too.
+      const probe = `import { capturer } from ${
+        JSON.stringify(toFileUrl(SCRIPT).href)
+      };
+const pw = { chromium: { launch: async () => { throw new Error("no browser here"); } } };
+const base = { base: "http://127.0.0.1:9", chemins: ["/"], largeurs: [390], json: false, plein: false, sombre: false, clics: [] };
+for (const out of process.argv.slice(1)) {
+  await capturer({ ...base, out }, pw).catch(() => {});
+}`;
+      const fresh = join(work, "fresh", "nested");
+      const kept = join(work, "kept");
+      await Deno.mkdir(kept);
+      await Deno.writeTextFile(join(kept, ".gitignore"), "mine\n");
+      const env = { ...Deno.env.toObject() };
+      delete env.CHISEL_PLAYWRIGHT_WS;
+      const out = await new Deno.Command("node", {
+        args: ["--input-type=module", "-e", probe, fresh, kept],
+        env,
+        clearEnv: true,
+        stdout: "piped",
+        stderr: "piped",
+      }).output();
+      assertEquals(
+        out.code,
+        0,
+        new TextDecoder().decode(out.stderr),
+      );
+      assertEquals(
+        await Deno.readTextFile(join(fresh, ".gitignore")),
+        "*\n",
+      );
+      assertEquals(
+        await Deno.readTextFile(join(kept, ".gitignore")),
+        "mine\n",
+      );
+    } finally {
+      await Deno.remove(work, { recursive: true });
+    }
+  },
+});
+
 function page(title: string, colour: string): string {
   return `<!doctype html><html><head><title>${title}</title></head>` +
     `<body style="margin:0;background:${colour}"><h1>${title}</h1></body></html>`;
 }
 
+// Why: the only check of the command's real work, in a real browser. Catches
+// a command that stops capturing, stops comparing (no `change`, no diff map)
+// or no longer says `identique` for a page that did not change.
 Deno.test({
   name:
     "captures: a page captured twice gives the captures, a diff map and a report",
