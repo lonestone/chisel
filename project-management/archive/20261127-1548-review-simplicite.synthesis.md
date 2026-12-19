@@ -4,10 +4,10 @@
 
 Five times in a week, the workflow ran to the letter, the code review was
 green, and the human found the design wrong. Nobody in the chain was asked to
-judge it. The Architect read the code, since the spec template has it name
-the files to modify, but to find where to build, never to judge what it
-builds on: its role and step 2 asked only that it write the spec from the
-task. And a design constraint written in a brief reached the spec as if the
+judge it. The spec template has the Architect name the files to modify, so
+it reads code, but to find where to build: the roles table and step 2,
+« Write or sharpen the spec », of `.agents/workflow.md` never asked it to
+judge the code the task builds on. And a design constraint written in a brief reached the spec as if the
 human had decided it.
 
 Five sentences give the Architect that judgement. It is the technical lead: it
@@ -23,23 +23,23 @@ documents and example code named, or nothing.
 
 - **The Architect judges, the human decides.** A refactor goes into the spec
   as a question, with its size, its risk and what the task costs without it.
-  It judges before the code, where a refactor is still a question; the two
-  reviewers read the diff after it, Standards against the written rules,
-  Spec against the spec, and a file that should have changed has no line in
-  a diff. Left aside: more rules, which make the models follow rather than
-  think.
+  It judges before any code is written; the two reviewers read the diff
+  after, Standards against the written rules, Spec against the spec, and a
+  file that should have changed has no line in a diff. Left aside: more
+  rules, which make the models follow rather than think.
 - **The code in place is never the model by default.** At Olympe's
   `ecran-base` it was the wrong one.
 - **No third reviewer, for now.** A third reviewer, « Simplicity », would ask
   of each diff whether it is the simplest code that follows the repo's model.
-  It was tried before anything was shipped, on three Olympe pull requests:
-  two whose design the human refused, one the human approved without a
-  comment. It found two of the four drifts on the first, the raw SQL but not
-  the double store on the second, and it called all three « not the
-  simplest », the approved one included. It costs about one and a half times
-  the Standards reviewer, on every pull request. So the `code-review` skill
-  does not change. The reviewer's text and the results stay in this task's
-  spec, for whoever reopens the question.
+  It was not shipped: it was tried, read only, on three Olympe pull requests,
+  two whose design the human refused and one the human approved without a
+  comment. On the refused ones it found part of what the human had reproached,
+  and missed or set aside the rest; on the approved one it still answered
+  « no », as on the other two. It costs about one and a half times the
+  Standards reviewer, on every pull request. So the `code-review` skill does
+  not change. The reviewer's text stays in this task's spec; the findings and
+  the costs are in the vault report « 2026-12-17 - Relecteur Simplicity,
+  essais à blanc ».
 - **Open: which version of the boilerplate is the model.** The line says the
   version the project records. A test on Olympe #186 says the current version
   would serve better: the rule on raw SQL is only there. The wording waits for
