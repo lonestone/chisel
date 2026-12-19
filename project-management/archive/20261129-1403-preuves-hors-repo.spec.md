@@ -124,6 +124,8 @@ Olympe or herdr.
       one first with its before, after and diff map side by side, marks the
       new one, and folds the unchanged one; a test checks it on fixture
       PNGs.
+      _2026-12-19: Pierrick removed that test (« inutile », crit 4136);
+      the type check of `proofs-page.ts` stays, in `deno task check`._
 - [x] **page-without-agent-eyes** — the skill says the agent never opens
       the page or its images; the page command prints its path and a text
       summary only.

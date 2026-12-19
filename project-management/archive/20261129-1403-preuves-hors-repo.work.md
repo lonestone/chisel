@@ -436,6 +436,8 @@ outside the repo.
   test « changed, new and identical screens, in order, and nothing for git
   to see »: ok. On the fresh repo: « 3 screens: 1 changed, 1 new,
   1 identical. »
+  2026-12-19: Pierrick removed that test (« inutile », crit 4136); the
+  type check of `proofs-page.ts` stays, in `deno task check`.
 - **page-without-agent-eyes**: `SKILL.md`, « Never look at the proofs page
   either, in a browser or with Read »; the command's whole output is the
   path, the counts, and lines of text.
@@ -489,10 +491,10 @@ b00f59e75018):
   1 changed, 1 new, 1 identical. », which proves the counts, not the order
   or the fold. The page's other behaviours (a stale map left off, the
   left-out files listed, a hostile name escaped, a recording linked) are
-  no longer tested. And `deno task check` no
-  longer type-checks `proofs-page.ts`: the type import was in that test.
-  The script is now checked only by being run. This is the human's call,
-  made in his comment.
+  no longer tested. This is the human's call, made in his comment. The
+  type import of that test made `deno task check` type-check
+  `proofs-page.ts`; the check task now names the script itself, so the
+  type check stays.
 - `test/captures.test.ts`: « les tests doivent etre justifiés ». Each test
   now carries a comment saying what it protects and which defect it
   catches. All five had one; none is removed.
