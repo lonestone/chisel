@@ -20,13 +20,12 @@ template now has a "Merge risk" section. It opens on a level, the higher
 of two verdicts: the impact if the change is wrong and the cost of
 reverting it, each `low`, `medium` or `high` on the scale in prose the
 template's comment gives, with a one-sentence reason. It is a judgement,
-not a score. Then "New
-structure" states facts rather than a verdict, in three sub-lines: what is
-created, what changes shape, and the rules touched, each "none" when
-empty. Step 7 also said to tick the criteria without saying how, so a box
-could be ticked with no proof and an unmet criterion could go unsaid.
-Without knowing it, a reviewer skips the lines meant to guide the
-reading.
+not a score. Then "New structure" states facts rather than a verdict, in
+three sub-lines: what is created, what changes shape, and the rules
+touched, each "none" when empty. Step 7 also said to tick the criteria
+without saying how, so a box could be ticked with no proof and an unmet
+criterion could go unsaid. Without knowing it, a reviewer skips the lines
+meant to guide the reading.
 
 ## Applies When
 
