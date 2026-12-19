@@ -16,9 +16,10 @@ it answers. -->
 ## Merge risk
 
 <!-- A level, two verdicts, then the new structure. The level is the
-higher of the two verdicts: a rule to read, not a score. Each verdict is
-`low`, `medium` or `high`, with its reason in one sentence that says where
-to look first, naming the file when it helps.
+higher of the two verdicts; nothing is computed. Each verdict is `low`,
+`medium` or `high`, with its reason in one sentence that says where to look
+first, naming the file when it helps. A verdict that sits between two
+levels takes the higher.
 
 Impact if wrong:
 - `low`: contained, few readers or callers, away from the sensitive
