@@ -102,9 +102,9 @@ The two commands run from the project's root and need:
 
 - Node 24.2 or later. On an older Node they do nothing and print nothing:
   no report or no page path means the Node is too old.
-- for the capture command, Playwright in the project's `node_modules` (`playwright`,
-  `playwright-core` or `@playwright/test`) and a Chromium it installed, or
-  a remote Playwright server named by `CHISEL_PLAYWRIGHT_WS`.
+- For the capture command, Playwright in the project's `node_modules`
+  (`playwright`, `playwright-core` or `@playwright/test`) and a Chromium it
+  installed, or a remote Playwright server named by `CHISEL_PLAYWRIGHT_WS`.
 
 The script is TypeScript for Node, outside the project's own build. A
 project whose linter or type checker reaches `.agents/` excludes the two
@@ -125,10 +125,11 @@ page's path and one line per screen, with its status:
 | differs | The bytes differ; no up-to-date map shows where. Quote the capture command's verdict beside it: its `identique` means every pixel is under the threshold. |
 | new | An after capture, no before. |
 | no after | A before capture, no after: the screen was removed or not captured again. |
-| identical | The bytes are equal. |
+| identical | The bytes are equal, and only then. |
 
-The page tells an up-to-date map by its file time: copy a proofs folder
-with `cp -a`.
+A map older than its captures is left off the page, and the screen's line
+says so: the page tells its age by the file times, so copy a proofs folder
+with `cp -a`. Any other file the page does not show is listed as left out.
 
 ## Looking: a fresh sub-agent
 
@@ -144,8 +145,8 @@ When the text does not settle it, a fresh sub-agent on the mid tier of
 
 Never open a capture with your own Read tool, not even one: the paths go
 to a fresh sub-agent, since one capture read stays in your context for
-every later call. The proofs page holds every image, so the same rule
-holds for it, in a browser too: its path goes to the human. Launch a new
+every later call. The proofs page holds every image: open it neither with
+Read nor in a browser. Its path goes to the human. Launch a new
 sub-agent for each round, since one that saw the old version sees what it
 expects.
 
@@ -162,10 +163,9 @@ Architect:
   the base commit and the head commit.
 
 Human review (step 8) of `.agents/workflow.md` says how the page is opened
-and how the pull request carries those values: as plain values, the
-commands rebuilt from §J. With neither a capture nor a recording,
-there is no page. A proof the depth asks for that the project has no
-command for is named there as missing.
+and how the pull request carries those values. With neither a capture nor
+a recording, there is no page. A proof the depth asks for that the project
+has no command for is named there as missing.
 
 ## The depth record
 

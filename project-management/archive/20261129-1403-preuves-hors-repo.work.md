@@ -483,11 +483,16 @@ Pierrick's comments on the crit review of pull request #14 (session
 b00f59e75018):
 
 - `test/proofs-page.test.ts`: « inutile ». The file is removed. Two things
-  go with it. **page-says-what-to-look-at** no longer has that test as
-  proof: it rests on the command's report on the fresh repo, « 3 screens:
-  1 changed, 1 new, 1 identical. », and on the dogfood pages. And
-  `deno task check` no longer type-checks `proofs-page.ts`: the type import
-  was in that test. The script is now checked only by being run.
+  go with it. **page-says-what-to-look-at** is no longer met as written:
+  it asks for « a test » on fixture PNGs, and that test was the removed
+  one. What remains is the command's report on the fresh repo, « 3 screens:
+  1 changed, 1 new, 1 identical. », which proves the counts, not the order
+  or the fold. The page's other behaviours (a stale map left off, the
+  left-out files listed, a hostile name escaped, a recording linked) are
+  no longer tested. And `deno task check` no
+  longer type-checks `proofs-page.ts`: the type import was in that test.
+  The script is now checked only by being run. This is the human's call,
+  made in his comment.
 - `test/captures.test.ts`: « les tests doivent etre justifiés ». Each test
   now carries a comment saying what it protects and which defect it
   catches. All five had one; none is removed.
@@ -497,8 +502,9 @@ b00f59e75018):
   behaviour (the proofs stay out of git, the page's path goes to the
   human); the close step ends when the page command has printed the page's
   path. **page-without-agent-eyes** now quotes « The proofs page holds every
-  image, so the same rule holds for it, in a browser too: its path goes to
-  the human. »
+  image: open it neither with Read nor in a browser. » The Node
+  requirement, already on main for the capture command, now covers both
+  commands, so it is said once.
 - `proofs-page.ts`: kept as is for now. Its replacement by a cleaner
   rendering once Olympe v2 has moved goes to the backlog, carried by
   Prométhée (`chisel-preuves-olympe-v2`).
