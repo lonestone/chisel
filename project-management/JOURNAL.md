@@ -5,6 +5,30 @@ ships.
 
 ---
 
+## 57. 2026-12-04 — The synthesis says where the change could hurt
+
+Recommendation 2 of the week-48 tooling watch, which takes two of the
+five axes of Warp's `merge-risk` skill, accepted by Pierrick on 3
+December. The synthesis template gains a "Merge risk" section after "What
+changed and why". It holds two verdicts, the impact if the change is wrong
+and the cost of reverting it. Each is `low`, `medium` or `high` with a
+one-sentence reason that tells the reviewer where to look first. Step 8
+names it among what the synthesis holds. Step 7 now checks the spec's
+acceptance criteria one by one: each ticked box names its proof, and an
+unmet one stays open with why. The informational intention
+`unreleased/merge-risk` tells updated repos.
+
+The task ran in one shot with the final review kept. The Mason typed it
+itself, a retouch of a few lines. `workflow.md` changed as few lines as it
+could, since `chisel-lead-ux` and `chisel-workflow` also edit step 7 and
+"After the close". The fresh reviewers caught a "the merge risk opens the
+synthesis" that contradicted its place, and asked where the "why" of an
+unmet criterion goes; both were fixed. The task's synthesis carries its
+own merge risk (low / low) and one filled on slice 04, visual proof
+(medium / high).
+
+---
+
 ## 56. 2026-11-22 — A touched screen has a proof
 
 Slice 04 of the human-review task gives the review its second reading.
