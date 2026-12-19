@@ -24,8 +24,9 @@ feature; the only difference is the paperwork.
 
 4. **Verify before "done".** Run the project's gate commands declared in
    `.agents/project.md` §F (lint, tests, build; a browser check when UI
-   behaviour changed). Evidence first — red output is reported as red, never
-   narrated as green.
+   behaviour changed); §F says which tests run locally and which in CI.
+   Evidence first — red output is reported as red, never narrated as
+   green.
 
 5. **The bridge rule.** No task artifact for casual conversation or a
    quick fix. But when a conversation turns into real, scoped, multi-step

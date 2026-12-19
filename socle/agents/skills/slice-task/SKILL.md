@@ -113,7 +113,7 @@ user's perspective — not a layer-by-layer implementation list.
 ## Acceptance criteria
 
 - [ ] **descriptive-name** (machine-verifiable)
-- [ ] **suite-green** — all tests pass
+- [ ] **gates-green** — the gate commands of `.agents/project.md` §F pass
 
 ---
 
