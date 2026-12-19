@@ -25,6 +25,9 @@ const SCRIPT = join(
 const NODE = recentNode();
 const PLAYWRIGHT = Deno.env.get("CHISEL_TEST_PLAYWRIGHT");
 
+// Why: the script is a copy of another project's, and every resync risks
+// bringing back that machine's paths and names. Catches a shipped script that
+// searches ~/projects, reads a Harness variable or names a private topic.
 Deno.test("captures: the copy carries nothing of the machines it came from", async () => {
   const text = await Deno.readTextFile(SCRIPT);
   assert(!/['"]projects['"]/.test(text), "no search under ~/projects");
@@ -41,6 +44,9 @@ Deno.test("captures: the copy carries nothing of the machines it came from", asy
   );
 });
 
+// Why: an agent runs the command unseen and reads only its output. Catches a
+// command that, called wrong, exits 0 with nothing captured, or fails with no
+// line saying which command and what it expects.
 Deno.test({
   name: "captures: a missing argument is a usage error under its own name",
   ignore: !NODE,
@@ -51,6 +57,10 @@ Deno.test({
   },
 });
 
+// Why: a machine with no local Chromium captures through a remote browser,
+// named by this variable only. Catches the variable renamed back to its
+// Harness name, or ignored: the command would fall back to a local browser
+// that is not there.
 Deno.test({
   name: "captures: CHISEL_PLAYWRIGHT_WS names the remote browser",
   ignore: !NODE,
@@ -71,6 +81,9 @@ console.log(JSON.stringify([
   },
 });
 
+// Why: proofs never enter git, and --out may be a folder of the project.
+// Catches captures left for git to commit, and a project's own .gitignore
+// overwritten.
 Deno.test({
   name:
     "captures: the --out folder hides itself from git, and keeps a .gitignore already there",
@@ -125,6 +138,9 @@ function page(title: string, colour: string): string {
     `<body style="margin:0;background:${colour}"><h1>${title}</h1></body></html>`;
 }
 
+// Why: the only check of the command's real work, in a real browser. Catches
+// a command that stops capturing, stops comparing (no `change`, no diff map)
+// or no longer says `identique` for a page that did not change.
 Deno.test({
   name:
     "captures: a page captured twice gives the captures, a diff map and a report",

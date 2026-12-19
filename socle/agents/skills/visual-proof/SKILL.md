@@ -20,10 +20,10 @@ and the human sees the images.
 - **Screenshot command**: captures pages and compares them before → after.
   It is usually the command this skill ships,
   `node .agents/skills/visual-proof/scripts/captures.ts`.
-- **Proofs folder**: where the proof files go. They are never committed.
-  The shipped capture command ignores the folder it writes into, and the
-  page command ignores the whole proofs folder: run it as soon as a
-  recording or another command's capture lands there.
+- **Proofs folder**: where the proof files go. They stay out of git: the
+  shipped capture command writes a `.gitignore` into the folder it fills,
+  the page command one into the whole proofs folder. Run the page command
+  as soon as a recording or another command's capture lands there.
 
 Use only the commands §J names. A line left at _(none …)_ means the task has
 no proof of that kind, and the review says so. The app runs as the Browser
@@ -65,11 +65,10 @@ check line of §F · Gate commands says.
   `<screenshot command> <base url> <path,path…> --out <proofs folder>/after --avant <proofs folder>/before`.
   Then build the proofs page:
   `node .agents/skills/visual-proof/scripts/proofs-page.ts <proofs folder>`.
-  Keep the values really used (screens or addresses, options, base and
-  head commits) for the close report: the pull request lists them, never
-  command lines.
+  Note the values used (screens or addresses, options, base and head
+  commits): the close report gives them.
   Done when every listed screen has its after capture and its verdict, and
-  the page is built.
+  the page command has printed the page's path.
 
 ## Mechanical first
 
@@ -99,10 +98,11 @@ a scrolling container (`SOUS LE PLI`: run again with `--plein`).
 Often the text settles it. `identique` where nothing should change is
 verified. An overflow at 390 px is a bug: fix it before anyone looks.
 
-The command runs from the project's root and needs:
+The two commands run from the project's root and need:
 
-- Node 24.2 or later. On an older Node it silently does nothing.
-- Playwright in the project's `node_modules` (`playwright`,
+- Node 24.2 or later. On an older Node they do nothing and print nothing:
+  no report or no page path means the Node is too old.
+- for the capture command, Playwright in the project's `node_modules` (`playwright`,
   `playwright-core` or `@playwright/test`) and a Chromium it installed, or
   a remote Playwright server named by `CHISEL_PLAYWRIGHT_WS`.
 
@@ -113,29 +113,22 @@ scripts, `.agents/skills/visual-proof/scripts/captures.ts` and
 
 ## The proofs page
 
-`node .agents/skills/visual-proof/scripts/proofs-page.ts <proofs folder>`
-reads the files of the proofs folder (`before/`, `after/`,
-`after/*.diff.png`, recordings in `.webm` or `.mp4`) and writes
-`proofs.html` in it. The images are inside the page; recordings stay beside
-it as files. It prints the page's path and one line per screen. It writes
-nothing when it finds no capture and no recording. It needs Node 24.2 or
-later. On an older Node it can silently do nothing: check that it printed
-the page's path.
-
-Each screen has one of six statuses:
+The page command reads the proofs folder (`before/`, `after/`, the
+`.diff.png` maps, `.webm` or `.mp4` recordings) and writes `proofs.html`
+there: the images inside it, the recordings linked beside it. It prints the
+page's path and one line per screen, with its status:
 
 | Status | The files say |
 |---|---|
-| changed | The bytes differ and an up-to-date diff map shows where. |
+| changed | The bytes differ; an up-to-date diff map shows where. |
 | size changed | The two captures have different sizes. |
-| differs | The bytes differ and no up-to-date diff map shows where: no map, or one from an earlier run. Quote the capture command's verdict beside it: that command says `identique` when every pixel is under its threshold. |
+| differs | The bytes differ; no up-to-date map shows where. Quote the capture command's verdict beside it: its `identique` means every pixel is under the threshold. |
 | new | An after capture, no before. |
 | no after | A before capture, no after: the screen was removed or not captured again. |
-| identical | The bytes are equal, and only then. |
+| identical | The bytes are equal. |
 
-A diff map from an earlier run is not shown, and the screen's line says so.
-Every other file it shows nowhere is listed as left out. The file times
-tell an old map, so copy a proofs folder with `cp -a`.
+The page tells an up-to-date map by its file time: copy a proofs folder
+with `cp -a`.
 
 ## Looking: a fresh sub-agent
 
@@ -151,26 +144,26 @@ When the text does not settle it, a fresh sub-agent on the mid tier of
 
 Never open a capture with your own Read tool, not even one: the paths go
 to a fresh sub-agent, since one capture read stays in your context for
-every later call. Never look at the proofs page either, in a browser or with
-Read: it holds every image. It is served for the human. Launch a new
+every later call. The proofs page holds every image, so the same rule
+holds for it, in a browser too: its path goes to the human. Launch a new
 sub-agent for each round, since one that saw the old version sees what it
 expects.
 
 ## The proofs at the review
 
-The human looks at one page: the proofs page. The proof files are never
-committed, and no image goes in the pull request. Your close report gives
-the Architect:
+The human looks at one page: the proofs page. The proof files stay out of
+git, and the pull request carries text only. Your close report gives the
+Architect:
 
 - the page's path;
 - the verdict of each screen, in text;
-- the e2e results, in text: they are not on the page;
+- the e2e results, in text: the page leaves them out;
 - the values that remake the proofs: the screens or addresses, the options,
-  the base commit and the head commit. The pull request lists them, never
-  command lines.
+  the base commit and the head commit.
 
 Human review (step 8) of `.agents/workflow.md` says how the page is opened
-and what the pull request says. With neither a capture nor a recording,
+and how the pull request carries those values: as plain values, the
+commands rebuilt from §J. With neither a capture nor a recording,
 there is no page. A proof the depth asks for that the project has no
 command for is named there as missing.
 

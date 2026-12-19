@@ -476,3 +476,29 @@ command does not document, a commit off the branch) goes to the human; the
 review of this note asked for it. Said in `workflow.md` step 8, `visual-proof/SKILL.md` (steps and « The proofs at
 the review »), the intention's Goal, and the synthesis. The approved spec keeps
 its original words (« remake commands »): it is the record of what was approved.
+
+## Note of 2026-12-19 — the human review's comments
+
+Pierrick's comments on the crit review of pull request #14 (session
+b00f59e75018):
+
+- `test/proofs-page.test.ts`: « inutile ». The file is removed. Two things
+  go with it. **page-says-what-to-look-at** no longer has that test as
+  proof: it rests on the command's report on the fresh repo, « 3 screens:
+  1 changed, 1 new, 1 identical. », and on the dogfood pages. And
+  `deno task check` no longer type-checks `proofs-page.ts`: the type import
+  was in that test. The script is now checked only by being run.
+- `test/captures.test.ts`: « les tests doivent etre justifiés ». Each test
+  now carries a comment saying what it protects and which defect it
+  catches. All five had one; none is removed.
+- `SKILL.md`, « The proofs page »: the passages this pull request writes in
+  the skill are rewritten with the `writing-for-agents` skill. The command
+  and the Node requirement are said once; the bans become the target
+  behaviour (the proofs stay out of git, the page's path goes to the
+  human); the close step ends when the page command has printed the page's
+  path. **page-without-agent-eyes** now quotes « The proofs page holds every
+  image, so the same rule holds for it, in a browser too: its path goes to
+  the human. »
+- `proofs-page.ts`: kept as is for now. Its replacement by a cleaner
+  rendering once Olympe v2 has moved goes to the backlog, carried by
+  Prométhée (`chisel-preuves-olympe-v2`).
