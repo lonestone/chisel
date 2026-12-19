@@ -103,11 +103,22 @@ questionnaire directly. -->
 
 ## F · Gate commands
 
-<!-- Questionnaire asks: lint / test / build / browser-check commands,
-prefilled from repo exploration + package.json where possible. -->
+<!-- Questionnaire asks: lint / test / test-one-file / build /
+browser-check commands, prefilled from repo exploration + package.json
+where possible.
+
+This comment is the one place that says which tests run where; the
+other files point here. A task runs Lint, Build, the Browser check when
+UI behaviour changed, and Test one file on each test file the change
+touches. The Test line is the full suite: it runs once per pull request,
+in CI. A session runs it locally to debug a CI failure, one task at a
+time on a machine. A project with no CI says so on its Test line, and
+whoever opens the pull request runs the suite once, locally, just
+before. -->
 
 - **Lint:** `deno task check` (format, lint, type check)
-- **Test:** `deno task test`
+- **Test:** `deno task test` — the full suite, in CI (see above)
+- **Test one file:** `deno test -A <file>`
 - **Build:** _(none configured — example: `npm run build`)_
 - **Browser check:** _(none configured — example: `npm run dev` + manual check)_
 
@@ -150,6 +161,14 @@ action — never inferred from a "go" given on another subject. A glue
 without this section means the default. -->
 
 - **Merge:** ask the human
+- **Before merging:** the pull request is up to date with its base. Read
+  `<base>` and `<head-sha>` with `gh pr view <number> --json
+  baseRefName,headRefOid`, then `git fetch origin <base>
+  pull/<number>/head`, then `git merge-base --is-ancestor origin/<base>
+  <head-sha>`: exit 0 means up to date. A command holds the number, the
+  hash and `<base>`, a branch of this repo, never the head branch's name:
+  its author chose it. When it exits 1, merge `origin/<base>` into the
+  branch, push, and wait for its CI to pass before merging.
 - **Publish:** the human merges the Release PR; CI tags it and publishes
   to JSR. Nobody runs `deno publish` by hand.
 - **Before publishing:** the `chisel-release` skill on the open Release PR
