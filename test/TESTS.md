@@ -14,7 +14,8 @@ that fails **keeps its throwaway repo** and prints the path — the evidence is
 still on disk when you go looking.
 
 `deno task check` type-checks `src/`, `test/` and `scripts/`, lints, and checks the
-formatting. Both tasks are green before a commit.
+formatting. Which of them run before a commit, and which in CI:
+`.agents/project.md` §F.
 
 ## The groups
 
