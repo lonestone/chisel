@@ -14,7 +14,8 @@ that fails **keeps its throwaway repo** and prints the path — the evidence is
 still on disk when you go looking.
 
 `deno task check` type-checks `src/`, `test/` and `scripts/`, lints, and checks the
-formatting. Both tasks are green before a commit.
+formatting. Which of them run before a commit, and which in CI:
+`.agents/project.md` §F.
 
 ## The groups
 
@@ -35,7 +36,7 @@ formatting. Both tasks are green before a commit.
 | `release-check` | Chisel's own release checks: a pull request that changes `socle/` outside `socle/intentions/` fails the gate unless it adds an `unreleased/` intention, naming the paths and the `no-intention` label; the Release PR fails `promoted` while an intention is left unreleased or missing from the version's folder under its rewritten id, naming the promote command; `publish` refuses a tag that is not `deno.json`'s version or an intention left unreleased; `notes` lists the release's intentions, or says it ships none. | A socle change could ship without telling repos what to do, or a release could be tagged and published with its intentions unpromoted. |
 | `commit-lint` | Every commit is conventional: a header with a known type and scope, in lower case, without a full stop, short enough, a blank line before the body; git's own merge and fixup messages pass; a pull request's range is linted except the history before the rule, and an exempt commit the clone does not know exempts nothing; a pull request's title and description (which become the squash commit) refuse a WIP word, an image, a task list, `BREAKING-CHANGE:` and an empty description outside a draft; the hook installer writes an executable hook and never replaces one it did not write. | release-please would read a commit it cannot classify, pick the wrong version or write a changelog line nobody meant. |
 | `usage` | `--help` names the commands, `record` among them, the exit codes, 3 among them, and the prerequisite; `--version` prints what the package declares; an unknown command and an argument too many exit 2 naming the offender. | The command line lies about itself, or a typo passes for a command. |
-| `captures` | The capture command the `visual-proof` skill ships is the copy agreed with its author, made generic: no search under `~/projects`, no Harness variable or name, no vault path. Under Node 24.2 or later, a missing argument is a usage error under its own name, and `CHISEL_PLAYWRIGHT_WS` selects the remote browser. When `CHISEL_TEST_PLAYWRIGHT` names a `playwright-core` directory, a page served twice gives its capture, a `change` verdict with a `.diff.png`, then an `identique` verdict in the text report. Without Node or Playwright, those tests are skipped. | The copy took back a machine-specific path or name, or the command stopped capturing, comparing or reporting. |
+| `captures` | The capture command the `visual-proof` skill ships is the copy agreed with its author, made generic: no search under `~/projects`, no Harness variable or name, no vault path. Under Node 24.2 or later, a missing argument is a usage error under its own name, and `CHISEL_PLAYWRIGHT_WS` selects the remote browser. When `CHISEL_TEST_PLAYWRIGHT` names a `playwright-core` directory, a page served twice gives its capture, a `change` verdict with a `.diff.png`, then an `identique` verdict in the text report. Under Node, the capture command also writes a `.gitignore` holding `*` in its `--out` folder, even when the browser then fails to launch, and keeps one already there. Without Node or Playwright, those tests are skipped. | The copy took back a machine-specific path or name, or the command stopped capturing, comparing or reporting, or left its folder open to git. |
 
 ## Two standing rules
 

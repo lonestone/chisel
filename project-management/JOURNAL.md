@@ -5,7 +5,7 @@ ships.
 
 ---
 
-## 57. 2026-12-17 — The Architect judges the design
+## 60. 2026-12-17 — The Architect judges the design
 
 Five sentences of the workflow make the Architect the technical lead. It reads
 the code a task builds on, judges it against the repo's model, and proposes a
@@ -20,6 +20,90 @@ shipped. It answered « no » three times out of three, a healthy pull request
 included, and excused the double store of #186 because the spec had chosen it.
 On the same #186, the Standards reviewer found the raw SQL as a hard violation
 once it read the current boilerplate, and missed it with Olympe's rules alone.
+
+---
+
+## 59. 2026-12-16 — The proofs leave the repo, on one page
+
+Pierrick, on olympe's pull requests: « tu pourris quand même pas mal le
+repo et en plus je sais absolument pas quoi lire ». The agent had done what
+Chisel said: commit the captures and link each one. Now:
+
+- the proofs folder ignores itself: each shipped command writes a
+  `.gitignore` holding `*` in the folder it writes;
+- `proofs-page.ts`, beside `captures.ts`, builds one page from that folder:
+  changed screens first with before, after and diff map, the new ones
+  marked, the identical ones folded, images inside, recordings beside;
+- the human review opens it with `crit preview`; the pull request carries
+  the link, the verdicts in text and the commands that remake it;
+- the intention `unreleased/proofs-leave-the-repo` (migration) has equipped
+  repos remove their tracked proofs, on the human's word.
+
+Two things learnt on real folders. Most of olympe's pairs have no diff map
+beside them, so the page needed a word for « they differ, look at both ».
+And `captures.ts` keeps the maps of earlier runs: the page tells them by
+their date, and deleting them is left to `chisel-visual-proof-any`. The
+fresh reviewers caught an intention whose own validation failed on a
+correct repo. Numbers 57 and 58 are for pull requests #11 and #13, open at
+the time of writing.
+
+---
+
+## 58. 2026-12-04 — The synthesis says where the change could hurt
+
+Recommendation 2 of the week-48 tooling watch, which takes two of the
+five axes of Warp's `merge-risk` skill, accepted by Pierrick on 3
+December. The synthesis template gains a "Merge risk" section after "What
+changed and why". It holds two verdicts, the impact if the change is wrong
+and the cost of reverting it. Each is `low`, `medium` or `high` with a
+one-sentence reason that tells the reviewer where to look first. Step 8
+names it among what the synthesis holds. Step 7 now checks the spec's
+acceptance criteria one by one: each ticked box names its proof, and an
+unmet one stays open with why. The informational intention
+`unreleased/merge-risk` tells updated repos.
+
+The task ran in one shot with the final review kept. The Mason typed it
+itself, a retouch of a few lines. `workflow.md` changed as few lines as it
+could, since `chisel-lead-ux` and `chisel-workflow` also edit step 7 and
+"After the close". The fresh reviewers caught a "the merge risk opens the
+synthesis" that contradicted its place, and asked where the "why" of an
+unmet criterion goes; both were fixed. The task's synthesis carries its
+own merge risk (low / low) and one filled on slice 04, visual proof
+(medium / high).
+
+---
+
+## 57. 2026-12-11 — The full suite runs only in CI
+
+The Owner ruled that full suites run in CI, on the pull request, once,
+after a night where another project's agents stacked full suites on one
+machine. §F's comment in the glue is now the one place that says which
+tests run where: the gate commands, with a new **Test one file** line on
+the test files of the change; the **Test** line, the full suite, once per
+pull request in CI, and locally only to debug a CI failure, one task at a
+time. A project with no CI runs it once, locally, before the pull request.
+Discipline rule 4, `CONTRIBUTING.md` and `test/TESTS.md` point to §F, and
+`suite-green` becomes `gates-green` in the spec template and
+`slice-task`. §I gains a **Before merging** line: the pull request is
+up to date with its base, checked with `git merge-base --is-ancestor`. This
+repo's `ci.yml` runs on pull requests only, the Release PR included. The
+`chisel-release` skill runs `test/integrity.test.ts` locally instead of
+the suite. The intention `unreleased/full-suite-in-ci`
+(migration) carries the change to equipped repos.
+
+The task ran in one shot. The Mason planned it, the Architect ruled on two
+questions, and a Sonnet Typist typed it in three commits. The fresh code
+reviewer caught the intention's draft telling an agent to edit a
+project's CI, which both the spec and `chisel-update` forbid; the Mason
+fixed it. The task never ran `deno task test`: the pull request's CI runs
+it.
+
+The Owner's review (2026-12-12) sent it back for one round: the first
+draft said a session *never* runs the full suite, which left an agent no
+way to debug a CI failure; it skipped the suite on the Release PR, the
+last check before a release; and it said the rule in five files. The round
+lifted the ban, restored the suite on the Release PR, and wrote the rule
+once, in §F's comment.
 
 ---
 

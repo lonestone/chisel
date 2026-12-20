@@ -53,6 +53,7 @@
 .agents/skills/visual-proof/SKILL.md
 .agents/skills/visual-proof/scripts
 .agents/skills/visual-proof/scripts/captures.ts
+.agents/skills/visual-proof/scripts/proofs-page.ts
 .agents/skills/wayfinder
 .agents/skills/wayfinder/SKILL.md
 .agents/skills/writing-great-skills

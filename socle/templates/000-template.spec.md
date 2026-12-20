@@ -101,7 +101,7 @@ machine-verifiable. An amended criterion is struck and its dated replacement
 is added below it.
 
 - [ ] **descriptive-name** (testable/verifiable)
-- [ ] **suite-green** — all tests pass
+- [ ] **gates-green** — the gate commands of `.agents/project.md` §F pass
 
 ## Seams
 
