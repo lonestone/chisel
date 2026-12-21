@@ -91,11 +91,13 @@ it judges added lines against written rules, and it misses:
       follows `TEMPLATE.md`, and `src/socle-files.ts` lists any new shipped
       file.
 - [ ] **proof-on-real-diffs** — on Olympe `ecran-base` (`8ae4ac5c..832e061b`)
-      and #186 (`1cc8b2bb..5b29e5d8`), a fresh Standards reviewer with main's
-      brief and one with the new brief, same model, same diff: the new one
-      reports at least one departure from the model the old one missed, and the
-      table gives tokens and duration of each run. The raw findings go in the
-      work document.
+      and #186 (`1cc8b2bb..5b29e5d8`), one fresh Standards reviewer with the new
+      brief, on Opus, per diff: it reports at least one departure from the model
+      that the old brief missed. The old brief's runs are not redone: those of
+      17 December, « Olympe's rules alone », are the baseline (see "Cost" for
+      why they still hold). The table gives tokens and duration of each run,
+      measured the same way (context size at the end of the run, as Claude Code
+      shows it). The raw findings go in the work document.
 - [ ] **gates-green** — `deno task check` and the tests of the touched files
       pass locally; the full suite passes in the pull request's CI.
 
@@ -148,8 +150,10 @@ same thing, and it judges both against the model:
 **The boilerplate's version.** The one `.boilerstone/boilerplate.json` records
 at the reviewed `HEAD` (#15). It is read by its tag, `v<currentVersion>`, not by
 the `commit` field: Olympe moved to 1.6.0 on 19 December and its `commit` still
-points at 1.3.0's. The files are read from the remote the same file names,
-outside the repo, and removed at the end.
+points at 1.3.0's. The skill fetches the boilerplate at that tag from the
+`remote` the same file names, into a temporary folder outside the repo; the
+reviewer reads its documentation and example module there; the skill deletes the
+folder once the review is done.
 
 **What the task keeps.** The two axes, their parallel launch, the frontier tier,
 the smell baseline and « the repo overrides » for smells, the aggregation
@@ -187,7 +191,12 @@ human, as step 2 already says.
   to 80,000 tokens, more on a diff that touches large files, since they are read
   whole twice. Dropping the cap adds output, the dearest tokens. The Spec
   reviewer does not change. Not measured yet: the proof measures it.
-- **The proof itself:** four reviewer runs, about 600,000 to 800,000 tokens.
+- **The proof itself:** two reviewer runs, the new brief on each diff, about
+  300,000 to 400,000 tokens. The old brief is not run again: its runs of 17
+  December on the same two diffs stand, because the Standards brief has not
+  changed since (its last commit is of 10 September, and Olympe's copy is the
+  same text), and they ran on Opus, fresh, as the new runs will. The limit: one
+  run per brief and per diff, so a difference can be partly chance.
 
 ## Testing Strategy
 
