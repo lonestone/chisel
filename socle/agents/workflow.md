@@ -18,7 +18,7 @@ or a script.
 
 | Role | Who plays it | What it does |
 |---|---|---|
-| **Architect** | The agent a human, or an orchestrator, talks to. This is its default role. | Reads the task, writes or sharpens the spec, launches a Mason and talks with it, reads and corrects the plan, rules on what the Mason reports, brings the key questions to the human. |
+| **Architect** | The agent a human, or an orchestrator, talks to. This is its default role. | The technical lead. Reads the task and the code it builds on, judges both against the repo's model, and proposes a refactor when the request would build on code that should change. Writes or sharpens the spec, launches a Mason and talks with it, reads and corrects the plan, rules on what the Mason reports, brings the key questions to the human. |
 | **Mason** | A sub-agent launched by the Architect. | Writes the plan in the work document and stops for the Architect's reading. Then launches a Typist to code it, runs `code-review`, and closes the task. Woken again after the close, it fixes the human review's comments. |
 | **Typist** | A sub-agent launched by the Mason once the plan is approved. | Types code from the approved plan and decides nothing, at a cheaper tier than the Mason's (`.agents/reference.md`, "Model tiers"). |
 | **Reviewers** | Sub-agents launched by the `code-review` skill. | Read the diff with no context from the session that wrote it. |
@@ -41,8 +41,12 @@ simply the message in the prompt.
 
 **2. Write or sharpen the spec — Architect.** When the task arrives clear — a
 well-written issue, a clear request — write the spec document from it, with no
-interview: from the spec template declared in `.agents/project.md`, named with
-the task id script, short, linking the issue rather than copying it. When the
+interview but not without judgement: read first the code the task builds on and
+the repo's model. A refactor you find needed goes into the spec as a decision
+for the human, with its size, its risk and what the task costs without it. A
+transitional path (two implementations, a kept port) says what ends it. Write the
+spec from the template declared in `.agents/project.md`, named with the task id
+script, short, linking the issue rather than copying it. When the
 intent is unclear, interview the human first with the `grilling` skill, one
 question at a time, a recommended answer with each, with `domain-modeling`
 underneath: new domain terms land in the glossary and hard-to-reverse decisions
@@ -296,7 +300,7 @@ brief, so every brief below also carries these:
   the repo's folder, never chained or behind a `cd`;
 - stop what it started itself (test runners, servers, containers) before
   handing back, and never what another session started;
-- reuse existing code rather than copy it;
+- copy no code: reuse what follows the repo's model;
 - a request or spec that sets a threshold, an option or a check says what it
   means and which way it acts.
 

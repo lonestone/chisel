@@ -109,9 +109,10 @@ is added below it.
 
 ## Architecture
 
-**System design:** <how pieces relate>. The indicative files-to-modify /
-files-to-avoid map belongs to this design and is written once per slice in
-"Slices & Dependencies".
+**System design:** <how pieces relate>. What the task keeps of the code in
+place, and why; where it departs from the repo's model, and why. The
+indicative files-to-modify / files-to-avoid map belongs to this design and is
+written once per slice in "Slices & Dependencies".
 
 ---
 

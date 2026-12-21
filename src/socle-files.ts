@@ -67,6 +67,7 @@ export const SOCLE_FILES: readonly string[] = [
   "intentions/0.5.0/08-visual-proof.md",
   "intentions/TEMPLATE.md",
   "intentions/baseline.md",
+  "intentions/unreleased/architect-judges.md",
   "intentions/unreleased/full-suite-in-ci.md",
   "intentions/unreleased/merge-risk.md",
   "intentions/unreleased/proofs-leave-the-repo.md",

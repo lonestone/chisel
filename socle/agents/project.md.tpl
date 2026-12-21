@@ -80,7 +80,19 @@ repos get scanned and the list built with assistance. -->
 ## D · Documentation reference
 
 <!-- Questionnaire asks: where do the living, evergreen docs (as-built
-architecture, domain pages) live, outside the task workspace? -->
+architecture, domain pages) live, outside the task workspace? And what is
+the repo's model, the code and documents that new code follows? Its line
+takes one of three values:
+
+- `boilerplate`: only for a repo started from the boilerplate. The model is
+  that boilerplate, at the version `.boilerstone/boilerplate.json` records:
+  its code, its example module and its documentation.
+- `standards: <paths>`: the documents and the example code named.
+- _(none declared)_: the repo's own documented standards. Whoever judges
+  against them says that no model is declared.
+
+The code in place is never the model by default: it may be what should
+change. -->
 
 - **Living docs root:** `doc/**` (outside the task workspace declared in
   Section A)
@@ -88,6 +100,7 @@ architecture, domain pages) live, outside the task workspace? -->
   close step of `.agents/workflow.md` starts a promotion from
 - Boilerplate variant: `apps/documentation` (THE doc reference — business +
   architecture, no split)
+- **Repo's model:** _(none declared)_
 
 ## E · Adapters
 
