@@ -87,9 +87,9 @@ architecture, domain pages) live, outside the task workspace? And what is
 the repo's model, the code and documents that new code follows? Its line
 takes one of three values:
 
-- `boilerplate`: the boilerplate the repo started from, at the version
-  `.boilerstone/boilerplate.json` records: its code, its example module and
-  its documentation. The value of a boilerplate project.
+- `boilerplate`: only for a repo started from the boilerplate. The model is
+  that boilerplate, at the version `.boilerstone/boilerplate.json` records:
+  its code, its example module and its documentation.
 - `standards: <paths>`: the documents and the example code named.
 - _(none declared)_: the repo's own documented standards. Whoever judges
   against them says that no model is declared.
