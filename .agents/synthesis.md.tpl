@@ -13,7 +13,8 @@ other readings. -->
 <!-- Two or three paragraphs of prose: what the PR delivers, and the problem
 it answers. -->
 
-<!-- Under the Size reviewer's floor: "not run", with the count. -->
+<!-- Under the Size reviewer's floor: "not run", with the count. When the
+Architect kept the work against a RETHINK, move this line to the top. -->
 
 **Size:** <PASS AS IS | CUT | RETHINK> — <lines added> against <lines of the
 shortest way>; cut: <what, or "nothing">; kept: <what, and why>.

@@ -99,11 +99,10 @@ the findings in the work document; fix each one or answer it there.
 
 **A CUT or a RETHINK from the Size reviewer is ruled on first — Architect.**
 The Mason hands over the report word for word and fixes no finding before the
-ruling. On a CUT, the Architect picks the cuts worth making. On a RETHINK, the
-work stops: the Architect takes the simpler way back to the spec (step 2), or
-keeps the work and says why. The Mason writes the ruling in the work document.
-When the Architect keeps the work against a RETHINK, the `**Size:**` line opens
-the synthesis and the pull request's description, above even `**One shot:**`.
+ruling, which it writes in the work document. On a CUT, the Architect picks the
+cuts worth making. On a RETHINK, the work stops: the Architect takes the simpler
+way back to the spec, or keeps the work and says why; the `**Size:**` line then
+opens the synthesis and the pull request's description.
 
 **7. Close — Mason.** Check the spec's acceptance criteria against reality, one
 by one: tick each criterion met and name its proof beside it; leave a criterion
@@ -127,7 +126,8 @@ what landed, which criteria are met, what is left. Status: `done`.
 
 **After the close — Architect.** Read the close report and rule on anything
 left. Open the pull request; in one shot, its description opens with the
-spec's `**One shot:**` line, copied as is. Run the human review (step 8) on
+spec's `**One shot:**` line, copied as is, below the `**Size:**` line when
+step 6 puts that one first. Run the human review (step 8) on
 it, unless that line skips the final review. Once the review is done or
 skipped, merge and publish as the merge and publish section of
 `.agents/project.md` says; by default, ask the human, whose explicit word

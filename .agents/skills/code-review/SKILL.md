@@ -14,6 +14,7 @@ Two-axis review of the diff between `HEAD` and a fixed point the user supplies:
 - **Spec** — does the code implement the whole spec document, system design included?
 
 Both axes run as **parallel sub-agents** so they don't pollute each other's context, then this skill aggregates their findings.
+A large change also gets **the Size reviewer**, launched with them: read its section, below, before step 4.
 
 In this repo, work is tracked as task files under the task workspace declared in `.agents/project.md` (default `/project-management/tasks/`; completed tasks in the archive, default `/project-management/archive/`) — see §A · Task workspace of `.agents/project.md`.
 
@@ -104,9 +105,10 @@ A change that adds 300 production lines or more, counted as step 3 of the brief
 says, gets a third sub-agent, launched in the same turn as the two others, at
 the same tier. Under 300, the final report says "not run" and the count.
 
-Its prompt is this brief, word for word, the `<…>` filled and nothing added.
-§J's line is `Refused as too big`, in `.agents/project.md`; when it holds no
-refusal, write `nothing noted yet: say so in the report`. `<fixed point>` is
+Its prompt is this brief, word for word, the `<…>` filled and nothing added;
+only the `<path>` in step 2 stays as it is, for the reviewer. The refusals are
+the `Refused as too big` line of §J · Review of `.agents/project.md`; when it
+holds none, write `nothing noted yet: say so in the report`. `<fixed point>` is
 the merge-base of step 1.
 
 > Judge whether this change is over-built for its need. Read only: modify

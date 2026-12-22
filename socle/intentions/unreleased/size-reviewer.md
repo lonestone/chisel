@@ -35,8 +35,8 @@ two answers to one question.
 1. **The line.** Signal: no `Refused as too big` line in §J. Copy the line and
    the section's comment from the reference. Then look for refusals the human
    already voiced and the repo records: the journal, the archived tasks, the
-   pull requests closed without a merge. Propose them to the human, each with
-   the human's words, what was refused, and both sizes when known.
+   pull requests closed without a merge. Propose them to the human, in the form
+   that comment gives.
    Done when: the line holds the refusals the human confirmed, or
    _(none yet)_.
 2. **The project's own rule.** Signal: a rule or a reviewer that weighs the
@@ -46,10 +46,10 @@ two answers to one question.
    quotes to the line, and remove it.
    Done when: no such rule is left, or the human said to keep it.
 3. **What the human knows.** Signal: none in the repo. Say it to the human in
-   a few sentences: a large change now gets a third reviewer, which costs one
-   more sub-agent on the strongest model; it answers PASS AS IS, CUT or
-   RETHINK, and it asks for a cut often, on a healthy change too; the
-   Architect rules on the verdict; the synthesis gives it in one line, which
+   a few sentences: a change of 300 added production lines or more now gets a
+   third reviewer, one more sub-agent on the strongest model; it answers PASS
+   AS IS, CUT or RETHINK, and it asks for a cut often, on a healthy change too;
+   the Architect rules on the verdict; the synthesis gives it in one line, which
    opens the page when the Architect kept the work against a RETHINK; and when
    the human refuses work as too big, the refusal is added to the line.
    Done when: the human has read it.
