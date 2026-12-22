@@ -5,6 +5,28 @@ ships.
 
 ---
 
+## 61. 2026-12-22 — A third reviewer asks whether a change is over-built
+
+Pierrick refused a change of about 1,500 lines, « des centaines de lignes pour
+installer un bête package npm », whose spec was met and whose reviews were
+green. The `code-review` skill gains the Size reviewer, from 300 production
+lines up: it starts from the need, writes the shortest way before it opens the
+diff, and answers PASS AS IS, CUT or RETHINK. The Architect rules on the verdict
+before any finding is fixed. §J of `.agents/project.md` keeps what the human
+refused as too big, the synthesis gives the verdict in one line, and the
+intention `unreleased/size-reviewer` has a repo with its own rule on size
+replace it. This replaces the decision of 12 December against a third reviewer,
+taken on the Simplicity brief (entry 60).
+
+Tried once on each of three real changes: RETHINK on the refused one, CUT on one
+approved without a comment, PASS AS IS on one that no trial had seen. The first
+two had served to tune the brief. Two things learnt: a neutral brief judged
+against the spec excuses the spec, and the reviewer's first short version forgot a
+part of the need in all three runs. The fresh reviewers caught a placeholder that would
+have shown the spec too early, and a launch announced after the moment to do it.
+
+---
+
 ## 60. 2026-12-17 — The Architect judges the design
 
 Five sentences of the workflow make the Architect the technical lead. It reads
