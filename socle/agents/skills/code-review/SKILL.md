@@ -105,11 +105,10 @@ A change that adds 300 production lines or more, counted as step 3 of the brief
 says, gets a third sub-agent, launched in the same turn as the two others, at
 the same tier. Under 300, the final report says "not run" and the count.
 
-Its prompt is this brief, word for word, the `<…>` filled and nothing added;
-only the `<path>` in step 2 stays as it is, for the reviewer. The refusals are
-the `Refused as too big` line of §J · Review of `.agents/project.md`; when it
-holds none, write `nothing noted yet: say so in the report`. `<fixed point>` is
-the merge-base of step 1.
+Its prompt is this brief, word for word, the `<…>` filled and nothing added.
+The refusals are the `Refused as too big` line of §J · Review of
+`.agents/project.md`; when it holds none, write `nothing noted yet: say so in
+the report`. `<fixed point>` is the merge-base of step 1.
 
 > Judge whether this change is over-built for its need. Read only: modify
 > nothing, run no test, install nothing. Report in 25 lines at most, with
@@ -130,7 +129,7 @@ the merge-base of step 1.
 >    you started today: first an existing tool, a package manager, a platform
 >    feature or code already in the repo; then only the code that is left.
 >    Look at the repo as it was, with `git ls-tree -r <fixed point>` and `git
->    show <fixed point>:<path>`: the working tree already holds the change.
+>    show <fixed point>:FILE`: the working tree already holds the change.
 >    Give the size in production lines.
 > 3. **The diff.** `<diff command>`. Count the production lines and the test
 >    lines added, without docs, task documents, images, lock files and
