@@ -114,7 +114,7 @@ In practice, a task goes like this.
    questions that touch your decisions come back to you.
 4. **A Typist codes the plan**, test first, on a cheaper model; the
    Mason then runs the `code-review` skill on the whole diff, with two
-   fresh reviewers.
+   fresh reviewers, and a third on a large change.
 5. **The Mason fixes what they found and closes the task**: criteria
    ticked, docs updated, an entry in the project journal, a commit, the
    tracker updated.

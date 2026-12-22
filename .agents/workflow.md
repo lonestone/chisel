@@ -97,6 +97,13 @@ the task. Its reviewers are fresh sub-agents that never saw the session
 that wrote the code — never skip this step, even for a small retouch. Write
 the findings in the work document; fix each one or answer it there.
 
+**A CUT or a RETHINK from the Size reviewer is ruled on first — Architect.**
+The Mason hands over the report word for word and fixes no finding before the
+ruling, which it writes in the work document. On a CUT, the Architect picks the
+cuts worth making. On a RETHINK, the work stops: the Architect takes the simpler
+way back to the spec, or keeps the work and says why; the `**Size:**` line then
+opens the synthesis and the pull request's description.
+
 **7. Close — Mason.** Check the spec's acceptance criteria against reality, one
 by one: tick each criterion met and name its proof beside it; leave a criterion
 not met open and say why beside it. When
@@ -119,7 +126,8 @@ what landed, which criteria are met, what is left. Status: `done`.
 
 **After the close — Architect.** Read the close report and rule on anything
 left. Open the pull request; in one shot, its description opens with the
-spec's `**One shot:**` line, copied as is. Run the human review (step 8) on
+spec's `**One shot:**` line, copied as is, below the `**Size:**` line when
+step 6 puts that one first. Run the human review (step 8) on
 it, unless that line skips the final review. Once the review is done or
 skipped, merge and publish as the merge and publish section of
 `.agents/project.md` says; by default, ask the human, whose explicit word
@@ -197,6 +205,9 @@ critical decision moved. It commits on the pull request's branch and
 reports to the Architect, who answers the comment in crit and waits again.
 The status stays `done`: the review is of a pull request, not a status.
 
+When the human refuses work as too big, the Architect adds the refusal to §J's
+`Refused as too big` line; if the pull request is closed, in the next one.
+
 The review ends when the human approves, or when every comment is answered
 and addressed. Merging then follows "After the close", above.
 
@@ -232,7 +243,7 @@ the critical decisions.
 
 | Who stops | For whom | When | In one shot |
 |---|---|---|---|
-| Mason | Architect | After the plan; after the close, with its report; after fixing the human review's comments; on a blocker it cannot rule on | Kept; no comments to fix when the final review is skipped |
+| Mason | Architect | After the plan; on a CUT or a RETHINK from the Size reviewer; after the close, with its report; after fixing the human review's comments; on a blocker it cannot rule on | Kept; no comments to fix when the final review is skipped |
 | Typist | Mason | After its part of the plan; on anything the plan does not answer | Kept |
 | Architect | Human | On an unclear intent | Kept: the intent is settled before the lane is chosen |
 | Architect | Human | On a spec that carries decisions the task did not state | Removed: the Architect approves the spec |

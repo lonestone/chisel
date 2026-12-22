@@ -150,6 +150,15 @@ evidence) as separate axes so one cannot mask the other. Each axis is a
 fresh sub-agent: a reviewer that wrote the code, or watched it written,
 reads its own intent into it.
 
+## Why a third reviewer judges the size
+
+A change can pass both axes and be far too big, when the spec asked for too
+much: one of about 1,500 lines, its reviews green, was refused and came back
+with 61, because existing tools did the job. So this reviewer starts from the
+need. It finds where to cut, but its verdict alone does not sort good changes
+from bad: in its trials, a refused change and an approved one both got CUT, in
+nearly every run. It is advice for the Architect to weigh, not the code's author.
+
 ## Why seven statuses
 
 A task carries one status from one short list. Seven values are what a task

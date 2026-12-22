@@ -1,11 +1,11 @@
 ---
 name: code-review
-description: Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes — Standards (does the code follow this repo's documented coding standards?) and Spec (does the code match what the task's spec document asked for?). Runs both reviews in parallel sub-agents and reports them side by side. Use when the user wants to review a branch, a PR, work-in-progress changes, or asks to "review since X".
+description: Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes — Standards (does the code follow this repo's documented coding standards?) and Spec (does the code match what the task's spec document asked for?). Runs both reviews in parallel sub-agents and reports them side by side; a large change also gets a Size reviewer (is it over-built for its need?). Use when the user wants to review a branch, a PR, work-in-progress changes, or asks to "review since X".
 x-upstream:
   repo: mattpocock/skills
   path: skills/engineering/code-review
   sha: 2ab958093e83e0ec752e6c1c5932da465bf23e0c
-  changes: "adapted: spec source is the task's spec document, not the originating issue/PRD; project paths resolve via .agents/project.md; a task is now two documents — the whole spec document, system design included, is the requirement of the Spec axis, and its matching work document is evidence only, never a requirement to judge against"
+  changes: "adapted: spec source is the task's spec document, not the originating issue/PRD; project paths resolve via .agents/project.md; a task is now two documents — the whole spec document, system design included, is the requirement of the Spec axis, and its matching work document is evidence only, never a requirement to judge against; a Size reviewer, with its own floor and brief, runs beside the two axes on a large change"
 ---
 
 Two-axis review of the diff between `HEAD` and a fixed point the user supplies:
@@ -14,6 +14,7 @@ Two-axis review of the diff between `HEAD` and a fixed point the user supplies:
 - **Spec** — does the code implement the whole spec document, system design included?
 
 Both axes run as **parallel sub-agents** so they don't pollute each other's context, then this skill aggregates their findings.
+A large change also gets **the Size reviewer**, launched with them: read its section, below, before step 4.
 
 In this repo, work is tracked as task files under the task workspace declared in `.agents/project.md` (default `/project-management/tasks/`; completed tasks in the archive, default `/project-management/archive/`) — see §A · Task workspace of `.agents/project.md`.
 
@@ -97,6 +98,52 @@ If no spec document is found, skip the Spec sub-agent and note this in the final
 Present the two reports under `## Standards` and `## Spec` headings, verbatim or lightly cleaned. Do **not** merge or rerank findings — the two axes are deliberately separate (see _Why two axes_).
 
 End with a one-line summary: total findings per axis, and the worst issue _within each axis_ (if any). Don't pick a single winner across axes — that's the reranking the separation exists to prevent.
+
+## The Size reviewer
+
+A change that adds 300 production lines or more, counted as step 3 of the brief
+says, gets a third sub-agent, launched in the same turn as the two others, at
+the same tier. Under 300, the final report says "not run" and the count.
+
+Its prompt is this brief, word for word, the `<…>` filled and nothing added.
+The refusals are the `Refused as too big` line of §J · Review of
+`.agents/project.md`; when it holds none, write `nothing noted yet: say so in
+the report`. `<fixed point>` is the merge-base of step 1.
+
+> Judge whether this change is over-built for its need. Read only: modify
+> nothing, run no test, install nothing. Report in 25 lines at most, with
+> concrete numbers and no praise.
+>
+> What this human has already refused as too big: `<§J's line, word for word,
+> or "nothing noted yet": the report then says so>`. Size alone is not the
+> fault: a large change can be the right one.
+>
+> Work in this order, and do not skip ahead:
+>
+> 1. **The need.** `<the spec's Context section, pasted; without a spec, the
+>    task's own words>`. State the need in two sentences. The human's quoted
+>    words are the need. The rest was written by an agent: it is a proposal,
+>    not a constraint, and it may ask for too much. "The spec requires it" is
+>    never a reason to keep code.
+> 2. **The shortest way**, written before you open the diff or the spec, as if
+>    you started today: first an existing tool, a package manager, a platform
+>    feature or code already in the repo; then only the code that is left.
+>    Look at the repo as it was, with `git ls-tree -r <fixed point>` and `git
+>    show <fixed point>:FILE`: the working tree already holds the change.
+>    Give the size in production lines.
+> 3. **The diff.** `<diff command>`. Count the production lines and the test
+>    lines added, without docs, task documents, images, lock files and
+>    generated files. Compare with your version, and correct yours if it
+>    forgot a part of the need.
+> 4. **What your version does not have**: files, lines, and for each what the
+>    human would really lose without it. Say which requirement of the spec
+>    (`<path>`) you drop, if any, and why.
+> 5. **The verdict**, exactly one of: PASS AS IS / CUT (list the cuts) /
+>    RETHINK (name the simpler approach). PASS AS IS is a normal answer, when
+>    the gap is not worth another round of work and review. Say how sure you
+>    are.
+
+Put its report under `## Size`, after the two axes, word for word.
 
 ## Why two axes
 
