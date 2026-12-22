@@ -13,6 +13,11 @@ other readings. -->
 <!-- Two or three paragraphs of prose: what the PR delivers, and the problem
 it answers. -->
 
+<!-- Under the Size reviewer's floor: "not run", with the count. -->
+
+**Size:** <PASS AS IS | CUT | RETHINK> — <lines added> against <lines of the
+shortest way>; cut: <what, or "nothing">; kept: <what, and why>.
+
 ## Merge risk
 
 <!-- A level, two verdicts, then the new structure. The level is the

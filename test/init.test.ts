@@ -308,6 +308,7 @@ Deno.test("init: the review section and the synthesis template are installed", a
         "Recording command",
         "Screenshot command",
         "Proofs folder",
+        "Refused as too big",
       ]
     ) {
       assert(

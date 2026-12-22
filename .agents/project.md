@@ -197,10 +197,13 @@ screen, and each is optional: a command left at none means no proof of
 that kind, and the review says so. They run against the app started as
 §F's Browser check says. The proofs go in the folder named here, never
 committed: the commands keep it ignored by git, and the page command builds
-the page the human reads. The visual-proof skill reads this section. -->
+the page the human reads. The visual-proof skill reads this section. The
+last line is for the Size reviewer of `code-review`: for each refusal, the
+human's words, what was refused, and both sizes when known. -->
 
 - **Default depth:** full
 - **E2E command:** _(none — example: `npm run test:e2e`)_
 - **Recording command:** _(none — example: `npx playwright test --video on`)_
 - **Screenshot command:** _(none — example: `node .agents/skills/visual-proof/scripts/captures.ts`)_
 - **Proofs folder:** beside the spec, named by replacing `.spec.md` with `.proofs/`
+- **Refused as too big:** _(none yet)_
