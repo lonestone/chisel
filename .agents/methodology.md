@@ -155,8 +155,9 @@ reads its own intent into it.
 A change can pass both axes and be far too big, when the spec asked for too
 much: one of about 1,500 lines, its reviews green, was refused and came back
 with 61, because existing tools did the job. So this reviewer starts from the
-need. In its trials it asked for a cut on a healthy change too, and only RETHINK
-told the refused one apart: a cut is judged, and not by the code's author.
+need. It finds where to cut, but its verdict alone does not sort good changes
+from bad: in its trials, a refused change and an approved one both got CUT, in
+nearly every run. It is advice for the Architect to weigh, not the code's author.
 
 ## Why seven statuses
 

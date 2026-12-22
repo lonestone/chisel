@@ -18,9 +18,11 @@ intention `unreleased/size-reviewer` has a repo with its own rule on size
 replace it. This replaces the decision of 12 December against a third reviewer,
 taken on the Simplicity brief (entry 60).
 
-Tried once on each of three real changes: RETHINK on the refused one, CUT on one
-approved without a comment, PASS AS IS on one that no trial had seen. The first
-two had served to tune the brief. Two things learnt: a neutral brief judged
+The final brief ran five times on the refused change (RETHINK once, CUT four
+times), five times on one approved without a comment (CUT every time), and once
+on each of two others (PASS AS IS). It finds where to cut, but its verdict alone
+does not sort good changes from bad: it is advice, which the Architect weighs.
+The first two had served to tune the brief. Two things learnt: a neutral brief judged
 against the spec excuses the spec, and the reviewer's first short version forgot a
 part of the need in all three runs. The fresh reviewers caught a placeholder that would
 have shown the spec too early, and a launch announced after the moment to do it.
