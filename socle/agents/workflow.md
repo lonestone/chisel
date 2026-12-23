@@ -18,12 +18,13 @@ or a script.
 
 | Role | Who plays it | What it does |
 |---|---|---|
-| **Architect** | The agent a human, or an orchestrator, talks to. This is its default role. | The technical lead. Reads the task and the code it builds on, judges both against the repo's model, and proposes a refactor when the request would build on code that should change. Writes or sharpens the spec, writes the plan in the work document, launches a Typist to code it, rules on what the Typist reports, runs `code-review`, closes the task, fixes the human review's comments, brings the key questions to the human. |
-| **Typist** | A sub-agent launched by the Architect once the plan is approved. | Types code from the approved plan and decides nothing, at a cheaper tier than the Architect's (`.agents/reference.md`, "Model tiers"). |
-| **Reviewers** | Sub-agents launched by the `code-review` skill. | Read the diff with no context from the session that wrote it. |
+| **Architect** | The agent a human, or an orchestrator, talks to. This is its default role. | The technical lead. Reads the task and the code it builds on, judges both against the repo's model, and proposes a refactor when the request would build on code that should change. Writes or sharpens the spec, writes the plan in the work document, codes it, reviews its own diff along the axes of `code-review`, closes the task, fixes the human review's comments, brings the key questions to the human. |
 
-There is no Mason here: where another file of the repo names one, read the
-Architect.
+There is no Mason, no Typist and no reviewer here: where another file of the
+repo names one, read the Architect. The Architect launches no sub-agent:
+where a skill or another file says to launch one, a background agent
+included, the Architect does that work itself, in this thread, with the
+same instructions and the same output.
 
 **The human** owns the intent and the decisions that shape the task. The
 Architect approves the plan. A plan that departs from a decision the human
@@ -80,10 +81,7 @@ on the work document's `**Plan:**` line, with who and when. A plan that
 departs from a decision the human made goes to the human first, except in
 one shot.
 
-**5. Code — a Typist the Architect launches.** Once the plan is approved, the
-Architect launches a Typist with the brief below. The Architect types itself
-only a retouch of a few lines, or while the plan is not settled, and writes
-which exception applies and why in the work document's worklog. The Typist
+**5. Code — Architect.** Once the plan is approved, the Architect types it. It
 executes the approved plan in vertical steps, test-first at the agreed seams
 (the `tdd` skill). When the task touches a screen, the before captures are taken
 before the first code change, and the screen is checked once it is typed, as the
@@ -93,8 +91,10 @@ declared in `.agents/project.md`. Reality that contradicts the plan is fixed in
 the plan, in writing; reality that contradicts the spec is reported.
 
 **6. Review — Architect.** Run the `code-review` skill on the full diff of
-the task. Its reviewers are fresh sub-agents that never saw the session
-that wrote the code — never skip this step, even for a small retouch.
+the task, without its sub-agents: reread the whole diff from the diff
+command, not from memory, once per axis, Standards then Spec, each with the
+brief the skill gives for it, and write each axis's report before starting
+the next — never skip this step, even for a small retouch.
 Write the findings in the work document; fix each one or answer it there.
 
 **7. Close — Architect.** Check the spec's acceptance criteria against reality, one
@@ -184,9 +184,8 @@ installed, say where to get it (https://crit.md, then `crit install
 **Who fixes the comments.** The Architect, who planned and closed the
 task. A comment that changes a decision of the spec: the Architect writes
 the new decision into the spec first. The Architect fixes as it fixes a
-review finding: through a Typist unless the fix is a retouch of a few
-lines, the gate commands, `code-review` on the fix's diff, each comment
-written in the work document with its fix or its answer, the synthesis
+review finding: the gate commands, `code-review` on the fix's diff, each
+comment written in the work document with its fix or its answer, the synthesis
 amended when a critical decision moved. It commits on the pull request's
 branch, answers the comment in crit and waits again. The status stays
 `done`: the review is of a pull request, not a status.
@@ -215,8 +214,8 @@ What the one shot skips: the human's reading of the spec, which the
 Architect approves itself even when it carries decisions the task did not
 state, and every stop that only serves a human reading after it; "Where the
 work stops" says which. What it keeps: the plan and the Architect's reading
-of it, the Typist, the code review and its fresh reviewers, the gate
-commands, the close and its synthesis, and the pull request. When the line
+of it, the code review along its two axes, the gate commands, the close and
+its synthesis, and the pull request. When the line
 keeps the final review, it runs as step 8 says, at the spec's depth. A plan
 that departs from the human's decisions is the Architect's to rule on: it
 writes the ruling on the `**Plan:**` line, and the synthesis names it among
@@ -226,7 +225,6 @@ the critical decisions.
 
 | Who stops | For whom | When | In one shot |
 |---|---|---|---|
-| Typist | Architect | After its part of the plan; on anything the plan does not answer | Kept |
 | Architect | Human | On an unclear intent | Kept: the intent is settled before the lane is chosen |
 | Architect | Human | On a spec that carries decisions the task did not state | Removed: the Architect approves the spec |
 | Architect | Human | On a plan that departs from the human's decisions | Removed: the Architect rules, and the synthesis says so |
@@ -253,7 +251,7 @@ A task has one status. The thread doing a step writes the status it leaves.
 |---|---|---|
 | `draft` | The spec is being written, or waits for the human's approval | step 2 |
 | `ready` | The spec is approved and nothing holds the task | step 2 |
-| `in-progress` | The Architect is planning, reviewing or closing it, or a Typist is coding it | step 3 |
+| `in-progress` | The Architect is planning, coding, reviewing or closing it | step 3 |
 | `done` | Criteria ticked, documents archived | step 7 |
 | `blocked` | Held by a named dependency, written after the value | whoever meets the block |
 | `deferred` | Postponed on purpose | the human |
@@ -264,21 +262,7 @@ In a task file the value is written alone on the `**Status:**` line, free
 text after it if it helps. A tracker maps the seven onto its own states, in
 the skill that reads it.
 
-## Sub-agents
-
-Launch one only for a context that must stay clean, for work that runs in
-parallel, or for a cheaper model. Each one costs tokens and a brief to
-write. Two earn it:
-
-- **The Typist** types the approved plan on a cheaper tier than the
-  Architect's.
-- **The reviewers** bring fresh eyes to the diff.
-
-A brief is artifacts and paths, never the conversation: whatever the
-sub-agent needs must already be in the repo. Reviewers are always fresh.
-
-A sub-agent does not inherit the repo's or the runtime's rules, only its
-brief, so every brief below also carries these:
+## While working
 
 - a command that may run over 2 minutes (tests, CI, a build) starts in the
   background (a tool such as `run_in_background` or a monitor, whatever
@@ -286,32 +270,18 @@ brief, so every brief below also carries these:
 - a git command that can erase work (`checkout`, `reset`, `restore`,
   `clean`, `rm`, `rebase`, a forced push) runs alone in its own call, from
   the repo's folder, never chained or behind a `cd`;
-- stop what it started itself (test runners, servers, containers) before
-  handing back, and never what another session started;
+- stop what this thread started itself (test runners, servers, containers)
+  before the close, and never what another session started;
 - copy no code: reuse what follows the repo's model;
 - a request or spec that sets a threshold, an option or a check says what it
-  means and which way it acts.
-
-## The Typist brief
-
-What the Architect writes when it launches a Typist:
-
-- the approved work document's path, and the part of the plan to type;
-- its tier: *cheap* when the plan is mechanical, *mid* otherwise
-  (`.agents/reference.md`, "Model tiers", which also resolves the model).
-  The launcher **names that model explicitly when it launches the
-  Typist**: a sub-agent launched without one inherits its launcher's, and
-  the tier is lost;
-- the branch, the gate commands, the commit rule;
-- type the plan and decide nothing: anything the plan does not answer is
-  reported, not guessed;
+  means and which way it acts;
 - tick a box only for what really ran, on the real target; a dry run, or
   a run on a copy or a test base, is written in the worklog and leaves
   its box open.
 
 ## Blockers and questions
 
-A role that cannot decide reports to whoever launched it. Blocked twice on
+What the Architect cannot decide goes to the human. Blocked twice on
 the same thing, or pushed outside the approved plan: stop and report. The
 block leaves a written trace in the task's own documents — the work
 document once it exists, the spec document's Notes before — signed with the
