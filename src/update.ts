@@ -5,6 +5,7 @@ import { join } from "@std/path";
 import {
   copyManagedFiles,
   managedSocleFiles,
+  mentionDenoLock,
   removeEmptyParents,
   sameNameSkills,
   v1LayoutFound,
@@ -219,6 +220,7 @@ async function stage(targetDir: string, staging: Staging): Promise<number> {
   reportLine(
     `next: ask your agent to follow ${REFERENCE_DIR}/${UPDATE_SKILL}`,
   );
+  await mentionDenoLock(targetDir);
   return AGENT_WORK_EXIT;
 }
 
@@ -286,6 +288,7 @@ async function fastPath(
       reportLine(`  read: ${intention.title}`);
     }
   }
+  await mentionDenoLock(targetDir);
   return 0;
 }
 

@@ -10,6 +10,7 @@ import {
   initWrites,
   linkClaudeSkills,
   managedSocleFiles,
+  mentionDenoLock,
   refuseLinkedPaths,
   refuseSameNameSkills,
   warnForeignSkills,
@@ -93,6 +94,7 @@ export async function init(
       `not placed: .claude/skills — it was already there, and is not chisel's link`,
     );
   }
+  await mentionDenoLock(targetDir);
   return 0;
 }
 
@@ -112,6 +114,7 @@ async function stageFirstInstall(
     `next: ask your agent to follow ${REFERENCE_DIR}/${SETUP_SKILL}, ` +
       `which places each one with you before anything is installed`,
   );
+  await mentionDenoLock(targetDir);
   return AGENT_WORK_EXIT;
 }
 

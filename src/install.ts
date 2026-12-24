@@ -13,7 +13,7 @@ import {
 } from "./paths.ts";
 import { SOCLE_FILES } from "./socle-files.ts";
 import { sha256Bytes, sha256File } from "./hash.ts";
-import { ChiselError, warn } from "./report.ts";
+import { ChiselError, reportLine, warn } from "./report.ts";
 import {
   hasManagedBlockMarkers,
   isDirectory,
@@ -428,4 +428,19 @@ export async function v1LayoutFound(targetDir: string): Promise<string[]> {
     found.push(".agents/workflows.md");
   }
   return found;
+}
+
+/**
+ * Says that a `deno.lock` in a repo with no Deno configuration may come from
+ * running chisel. Only the project knows, so chisel never touches the file.
+ */
+export async function mentionDenoLock(targetDir: string): Promise<void> {
+  if (!(await pathExists(join(targetDir, "deno.lock")))) return;
+  for (const config of ["deno.json", "deno.jsonc"]) {
+    if (await pathExists(join(targetDir, config))) return;
+  }
+  reportLine(
+    "deno.lock: Deno may have written it to run chisel — delete it if your " +
+      "project does not use Deno",
+  );
 }
