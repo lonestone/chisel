@@ -42,6 +42,11 @@ import {
   WORKSPACE_DIR,
 } from "./workspace.ts";
 
+/** How every reason that the update skill settles before the close ends. */
+const CLOSED_BY_SKILL =
+  `"Close the reasons first" in the update skill (${REFERENCE_DIR}/${UPDATE_SKILL}) ` +
+  `closes them with the human.`;
+
 /**
  * The managed files this update writes: everything the socle ships inside
  * `.agents/`, and outside it only what the last run installed and the project
@@ -172,10 +177,7 @@ async function reasonsToStage(
   if (linked.length > 0) {
     reasons.push(
       `Symbolic links on paths chisel writes, and writing them would change the files ` +
-        `they point at: ${
-          linked.join(", ")
-        }. "Close the reasons first" in the update skill ` +
-        `(${REFERENCE_DIR}/${UPDATE_SKILL}) closes them with the human.`,
+        `they point at: ${linked.join(", ")}. ${CLOSED_BY_SKILL}`,
     );
   }
   const sameName = await sameNameSkills(
@@ -187,8 +189,7 @@ async function reasonsToStage(
       `Skills chisel has no record of installing, under a name it ships, and writing ` +
         `chisel's would overwrite them: ${
           sameName.join(", ")
-        }. "Close the reasons first" in the update skill ` +
-        `(${REFERENCE_DIR}/${UPDATE_SKILL}) closes them with the human.`,
+        }. ${CLOSED_BY_SKILL}`,
     );
   }
   const judged = pending.filter((intention) =>
