@@ -11,16 +11,17 @@ Six defects the equipped repos reported, one commit each. Two ask something
 of them: the capture command's options are English, with no alias
 (`captures-in-english`, a migration), and §J has a `Captures floor` line
 that turns off the captures a touched screen brings (`captures-floor-switch`).
-The others reach them by the update: the `deno.lock` of a chisel run is taken
-away, a skill named like one of chisel's is staged instead of overwritten,
+The others reach them by the update: `init` and `update` name a `deno.lock`
+Deno may have written to run chisel, a skill named like one of chisel's is staged instead of overwritten,
 `code-review` compares to the fetched remote branch, the README places
 `--min-dep-age 0`, and a usage limit lowers the Mason's tier without merging
 the roles.
 
-One thing learnt while planning: taking the lock away after `init` and
-`update` was not enough. `deno x … check` writes it again, and an update
-session ends on `check`, so every command that works on a repo now removes
-it.
+One thing learnt when the pull request was read: chisel deletes nothing in
+other people's repos to tidy up. A first version removed the `deno.lock`, with
+eighty lines to decide which one was its own. That was the only part that
+could lose someone's work, for a file that breaks nothing. One line in the
+report does the job.
 
 ---
 
