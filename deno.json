@@ -10,7 +10,7 @@
   },
   "tasks": {
     "test": "deno test -A test/",
-    "check": "deno check src/ test/ scripts/ socle/agents/skills/visual-proof/scripts/proofs-page.ts && deno lint && deno fmt --check",
+    "check": "deno check src/ test/ scripts/ socle/agents/skills/visual-proof/scripts/ && deno lint && deno lint --no-config socle/agents/skills/visual-proof/scripts/captures.ts && deno fmt --check",
     "promote-intentions": "deno run --allow-read --allow-write --allow-run=git scripts/promote-intentions.ts",
     "release-check": "deno run --allow-read --allow-run=git scripts/release-check.ts",
     "commit-lint": "deno run --allow-read --allow-env=GITHUB_EVENT_PATH --allow-run=git scripts/commit-lint.ts",

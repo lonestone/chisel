@@ -53,7 +53,7 @@ Deno.test({
   async fn() {
     const result = await node([SCRIPT]);
     assertEquals(result.code, 1, result.stderr);
-    assertMatch(result.stderr, /^captures : usage : node captures\.ts /);
+    assertMatch(result.stderr, /^captures: usage: node captures\.ts /);
   },
 });
 
@@ -65,18 +65,18 @@ Deno.test({
   name: "captures: CHISEL_PLAYWRIGHT_WS names the remote browser",
   ignore: !NODE,
   async fn() {
-    const probe = `import { voieNavigateur } from ${
+    const probe = `import { browserRoute } from ${
       JSON.stringify(toFileUrl(SCRIPT).href)
     };
 console.log(JSON.stringify([
-  voieNavigateur({ CHISEL_PLAYWRIGHT_WS: "ws://pw:3000" }),
-  voieNavigateur({ HARNESS_PLAYWRIGHT_WS: "ws://pw:3000" }),
+  browserRoute({ CHISEL_PLAYWRIGHT_WS: "ws://pw:3000" }),
+  browserRoute({ HARNESS_PLAYWRIGHT_WS: "ws://pw:3000" }),
 ]));`;
     const result = await node(["--input-type=module", "-e", probe]);
     assertEquals(result.code, 0, result.stderr);
     assertEquals(JSON.parse(result.stdout), [
-      { voie: "distant", ws: "ws://pw:3000" },
-      { voie: "local" },
+      { route: "remote", ws: "ws://pw:3000" },
+      { route: "local" },
     ]);
   },
 });
@@ -91,15 +91,15 @@ Deno.test({
   async fn() {
     const work = await Deno.makeTempDir({ prefix: "chisel-captures-" });
     try {
-      // A Playwright whose launch always fails: capturer has made the folder
+      // A Playwright whose launch always fails: capture has made the folder
       // by then, and a failed launch retries with a cached Chromium too.
-      const probe = `import { capturer } from ${
+      const probe = `import { capture } from ${
         JSON.stringify(toFileUrl(SCRIPT).href)
       };
 const pw = { chromium: { launch: async () => { throw new Error("no browser here"); } } };
-const base = { base: "http://127.0.0.1:9", chemins: ["/"], largeurs: [390], json: false, plein: false, sombre: false, clics: [] };
+const base = { base: "http://127.0.0.1:9", paths: ["/"], widths: [390], json: false, full: false, dark: false, clicks: [] };
 for (const out of process.argv.slice(1)) {
-  await capturer({ ...base, out }, pw).catch(() => {});
+  await capture({ ...base, out }, pw).catch(() => {});
 }`;
       const fresh = join(work, "fresh", "nested");
       const kept = join(work, "kept");
@@ -133,14 +133,83 @@ for (const out of process.argv.slice(1)) {
   },
 });
 
+// Why: the options changed language with no alias. Catches a command that
+// silently ignores an option it no longer knows, or fails without the usage.
+Deno.test({
+  name:
+    "captures: an option of the French version is refused with the usage line",
+  ignore: !NODE,
+  async fn() {
+    const result = await node([
+      SCRIPT,
+      "http://127.0.0.1:9",
+      "/",
+      "--out",
+      "x",
+      "--largeurs",
+      "390",
+    ]);
+    assertEquals(result.code, 1, result.stderr);
+    assertStringIncludes(result.stderr, "unknown option: --largeurs");
+    assertStringIncludes(result.stderr, "usage: node captures.ts");
+  },
+});
+
+// Why: a map left by an earlier run describes a capture that is gone, and the
+// proofs page would show it. Catches a new capture that keeps the map of its
+// screen, or removes the map of another.
+Deno.test({
+  name:
+    "captures: a new capture removes the map of the same screen, and no other",
+  ignore: !NODE,
+  async fn() {
+    const work = await Deno.makeTempDir({ prefix: "chisel-captures-" });
+    try {
+      // A fake Playwright: the pages it shows never differ from the before.
+      const probe = `import { capture } from ${
+        JSON.stringify(toFileUrl(SCRIPT).href)
+      };
+import { writeFileSync, mkdirSync, existsSync } from "node:fs";
+const seen = { hidden: 0, sideways: [], overflow: 0, height: 900, title: "T", pixels: 0, total: 1, w: 1, h: 1 };
+const page = { on() {}, goto: async () => {}, evaluate: async () => seen, waitForTimeout: async () => {}, setViewportSize: async () => {}, screenshot: async ({ path }) => writeFileSync(path, "png") };
+const pw = { chromium: { launch: async () => ({ newContext: async () => ({ newPage: async () => page, close: async () => {} }), close: async () => {} }) } };
+const w = process.argv[1]; mkdirSync(w + "/before", { recursive: true }); writeFileSync(w + "/before/home-390.png", "png");
+const left = [];
+for (const before of [undefined, w + "/before"]) {
+  const out = w + (before ? "/b" : "/a"); mkdirSync(out, { recursive: true });
+  for (const f of ["home-390.diff.png", "other-390.diff.png"]) writeFileSync(out + "/" + f, "old");
+  await capture({ base: "http://127.0.0.1:9", paths: ["/"], widths: [390], json: false, full: false, dark: false, clicks: [], out, before }, pw);
+  left.push([existsSync(out + "/home-390.diff.png"), existsSync(out + "/other-390.diff.png")]);
+}
+console.log(JSON.stringify(left));`;
+      const env = { ...Deno.env.toObject() };
+      delete env.CHISEL_PLAYWRIGHT_WS;
+      const out = await new Deno.Command("node", {
+        args: ["--input-type=module", "-e", probe, work],
+        env,
+        clearEnv: true,
+        stdout: "piped",
+        stderr: "piped",
+      }).output();
+      assertEquals(out.code, 0, new TextDecoder().decode(out.stderr));
+      assertEquals(JSON.parse(new TextDecoder().decode(out.stdout)), [
+        [false, true],
+        [false, true],
+      ]);
+    } finally {
+      await Deno.remove(work, { recursive: true });
+    }
+  },
+});
+
 function page(title: string, colour: string): string {
   return `<!doctype html><html><head><title>${title}</title></head>` +
     `<body style="margin:0;background:${colour}"><h1>${title}</h1></body></html>`;
 }
 
 // Why: the only check of the command's real work, in a real browser. Catches
-// a command that stops capturing, stops comparing (no `change`, no diff map)
-// or no longer says `identique` for a page that did not change.
+// a command that stops capturing, stops comparing (no `changed`, no diff map)
+// or no longer says `identical` for a page that did not change.
 Deno.test({
   name:
     "captures: a page captured twice gives the captures, a diff map and a report",
@@ -171,7 +240,7 @@ Deno.test({
             "/",
             "--out",
             join(work, out),
-            "--largeurs",
+            "--widths",
             "390",
             ...more,
           ],
@@ -181,35 +250,35 @@ Deno.test({
         const before = await capture("before", "--json");
         assertEquals(before.code, 0, before.stderr);
         assert(
-          (await Deno.stat(join(work, "before", "accueil-390.png"))).isFile,
+          (await Deno.stat(join(work, "before", "home-390.png"))).isFile,
           "the first run writes the capture",
         );
 
         body = page("After", "#ffcc00");
         const after = await capture(
           "after",
-          "--avant",
+          "--before",
           join(work, "before"),
           "--json",
         );
         assertEquals(after.code, 0, after.stderr);
         const report = JSON.parse(after.stdout) as {
-          diffs: { fichier: string; statut: string }[];
+          diffs: { file: string; status: string }[];
         };
         assertEquals(
-          report.diffs.map((d) => [d.fichier, d.statut]),
-          [["accueil-390.png", "change"]],
+          report.diffs.map((d) => [d.file, d.status]),
+          [["home-390.png", "changed"]],
         );
         assert(
-          (await Deno.stat(join(work, "after", "accueil-390.diff.png")))
+          (await Deno.stat(join(work, "after", "home-390.diff.png")))
             .isFile,
           "a changed screen gets its diff map",
         );
 
-        const again = await capture("again", "--avant", join(work, "after"));
+        const again = await capture("again", "--before", join(work, "after"));
         assertEquals(again.code, 0, again.stderr);
-        assertStringIncludes(again.stdout, "accueil-390.png : identique");
-        assertStringIncludes(again.stdout, "sous-agent (skill visual-proof)");
+        assertStringIncludes(again.stdout, "home-390.png: identical");
+        assertStringIncludes(again.stdout, "sub-agent (visual-proof skill)");
       } finally {
         stop.abort();
         await server.finished;
