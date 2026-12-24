@@ -101,7 +101,12 @@ global install. `deno x` runs with every permission, as npx would; `deno run
 jsr:@lonestone/chisel` asks only for read and write in the target directory
 and network access to `jsr.io`. To pin a version, name it:
 `jsr:@lonestone/chisel@0.2.2`. In the day after a release Deno refuses a
-version that fresh; add `--min-dep-age 0` to the command, or wait.
+version that fresh. Wait, or put
+`--min-dep-age 0` before the package; after it, the option goes to chisel:
+
+```bash
+deno x --min-dep-age 0 jsr:@lonestone/chisel@<version> update
+```
 
 ## What happens when you give it a task
 
