@@ -1,6 +1,5 @@
 // `chisel check` — say what the repo has, what drifted, and what adapter is
-// missing. Zero writes: this command is the one a hook or a CI job can run. Only the
-// `deno.lock` that running it left is taken away (`lock.ts`).
+// missing. Zero writes: this command is the one a hook or a CI job can run.
 
 import { join } from "@std/path";
 import { agentsBlockHash, sha256File } from "./hash.ts";

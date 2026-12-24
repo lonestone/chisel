@@ -7,9 +7,8 @@
 
 import { check } from "./check.ts";
 import { init } from "./init.ts";
-import { removeOwnLock } from "./lock.ts";
 import { packageVersion } from "./paths.ts";
-import { parseRecordArgs, record } from "./record.ts";
+import { record } from "./record.ts";
 import { ChiselError, UsageError } from "./report.ts";
 import { update } from "./update.ts";
 
@@ -23,8 +22,7 @@ export function usage(): string {
     "  chisel init --arranged [target-dir]",
     "                              install once the setup skill has placed what init found",
     "  chisel update [target-dir]  refresh managed files + AGENTS.md block (default: .)",
-    "  chisel check [target-dir]   report version, divergences and pending intentions; writes nothing,",
-    "                              only takes away the deno.lock running it left",
+    "  chisel check [target-dir]   report version, divergences and pending intentions, zero writes",
     "  chisel record <id> --applied [target-dir]",
     '  chisel record <id> --skipped "<reason>" [target-dir]',
     "                              write one intention's result into the manifest",
@@ -54,41 +52,22 @@ function targetOf(rest: string[]): string {
   return rest[0] ?? ".";
 }
 
-/**
- * Runs a command on a repo, then takes away the `deno.lock` Deno wrote to run
- * it, whether the command succeeded, staged a session or refused.
- */
-async function inRepo(
-  targetDir: string,
-  command: () => Promise<number>,
-): Promise<number> {
-  try {
-    return await command();
-  } finally {
-    await removeOwnLock(targetDir);
-  }
-}
-
 export async function run(args: string[]): Promise<number> {
   const [command, ...rest] = args;
   switch (command) {
     case "init": {
       const arranged = rest.includes("--arranged");
-      const target = targetOf(rest.filter((arg) => arg !== "--arranged"));
-      return await inRepo(target, () => init(target, { arranged }));
+      return await init(
+        targetOf(rest.filter((arg) => arg !== "--arranged")),
+        { arranged },
+      );
     }
-    case "update": {
-      const target = targetOf(rest);
-      return await inRepo(target, () => update(target));
-    }
-    case "check": {
-      const target = targetOf(rest);
-      return await inRepo(target, () => check(target));
-    }
-    case "record": {
-      const request = parseRecordArgs(rest);
-      return await inRepo(request.targetDir, () => record(request));
-    }
+    case "update":
+      return await update(targetOf(rest));
+    case "check":
+      return await check(targetOf(rest));
+    case "record":
+      return await record(rest);
     case "--version":
     case "version":
       if (rest.length > 0) {
