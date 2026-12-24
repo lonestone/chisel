@@ -196,7 +196,7 @@ without this section means the default. -->
 `on` or `off`: at `on`, or with no such line, a task that touches a screen
 takes captures even when its spec asks for none. The commands prove a
 screen, and each is optional: a command left at none means no proof of
-that kind, and the review says so. They run against the app started as
+that kind, and the review says so when the task lists one. They run against the app started as
 §F's Browser check says. The proofs go in the folder named here, never
 committed: the commands keep it ignored by git, and the page command builds
 the page the human reads. The visual-proof skill reads this section. -->

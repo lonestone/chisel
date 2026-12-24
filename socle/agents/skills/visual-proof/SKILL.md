@@ -26,7 +26,7 @@ and the human sees the images.
   as soon as a recording or another command's capture lands there.
 
 Use only the commands §J names. A line left at _(none …)_ means the task has
-no proof of that kind, and the review says so. The app runs as the Browser
+no proof of that kind; the review says so when the list below holds one. The app runs as the Browser
 check line of §F · Gate commands says.
 
 ## Which proofs: the depth line and the floor
@@ -48,8 +48,9 @@ check line of §F · Gate commands says.
    (`--widths`): every extra image is one more for the human to look at.
    Done when every screen touched has its widths and every proof asked has
    a line.
-4. **Empty list: stop.** No floor and no proof asked means no capture and
-   no browser. Write it in the depth record.
+4. **Empty list: no proof.** Take no capture and report none missing. Open a
+   browser only to check a screen touched, once the work is typed. Write it
+   in the depth record.
 
 ## When: before, during, after
 

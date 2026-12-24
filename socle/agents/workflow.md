@@ -154,8 +154,8 @@ order, and may stop after the first.
   reading them, never a command line copied from the description; a value
   that does not check out (an address other than §J's, an option the
   command does not document, a commit off the branch) goes to the human.
-  The human looks at the page himself. A kind of proof the project has no
-  command for is named there as missing.
+  The human looks at the page himself. A proof the task lists and the
+  project has no command for is named there as missing.
 - **Reading guide: the crit story.** The Architect writes it with
   `crit story --guide` and the project's guide, on the PR diff. Its first
   chapter holds only the synthesis file's hunk, and its prologue says to
