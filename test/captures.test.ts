@@ -167,15 +167,15 @@ import { writeFileSync, mkdirSync, existsSync } from "node:fs";
 const seen = { hidden: 0, sideways: [], overflow: 0, height: 900, title: "T", pixels: 0, total: 1, w: 1, h: 1 };
 const page = { on() {}, goto: async () => {}, evaluate: async () => seen, waitForTimeout: async () => {}, setViewportSize: async () => {}, screenshot: async ({ path }) => writeFileSync(path, "png") };
 const pw = { chromium: { launch: async () => ({ newContext: async () => ({ newPage: async () => page, close: async () => {} }), close: async () => {} }) } };
-const w = process.argv[1]; mkdirSync(w + "/before", { recursive: true }); writeFileSync(w + "/before/home-390.png", "png");
+const w = process.argv[1]; mkdirSync(w + "/before", { recursive: true }); writeFileSync(w + "/before/index-390.png", "png");
 const left = [];
 for (const before of [undefined, w + "/before"]) {
   const out = w + (before ? "/b" : "/a"); mkdirSync(out, { recursive: true });
-  for (const f of ["home-390.diff.png", "other-390.diff.png"]) writeFileSync(out + "/" + f, "old");
-  await capture({ base: "http://127.0.0.1:9", paths: ["/"], widths: [390], json: false, full: false, dark: false, clicks: [], out, before }, pw);
-  left.push([existsSync(out + "/home-390.diff.png"), existsSync(out + "/other-390.diff.png")]);
+  for (const f of ["index-390.diff.png", "other-390.diff.png"]) writeFileSync(out + "/" + f, "old");
+  await capture({ base: "http://127.0.0.1:9", paths: before ? ["/"] : ["/", "/home"], widths: [390], json: false, full: false, dark: false, clicks: [], out, before }, pw);
+  left.push([existsSync(out + "/index-390.diff.png"), existsSync(out + "/other-390.diff.png")]);
 }
-console.log(JSON.stringify(left));`;
+console.log(JSON.stringify({ left, shots: ["index", "home"].map((n) => existsSync(w + "/a/" + n + "-390.png")) }));`;
       const env = { ...Deno.env.toObject() };
       delete env.CHISEL_PLAYWRIGHT_WS;
       const out = await node(
@@ -184,10 +184,12 @@ console.log(JSON.stringify(left));`;
         env,
       );
       assertEquals(out.code, 0, out.stderr);
-      assertEquals(JSON.parse(out.stdout), [
+      const { left, shots } = JSON.parse(out.stdout);
+      assertEquals(left, [
         [false, true],
         [false, true],
       ]);
+      assertEquals(shots, [true, true], "`/` and `/home` give two files");
     } finally {
       await Deno.remove(work, { recursive: true });
     }
@@ -242,7 +244,7 @@ Deno.test({
         const before = await capture("before", "--json");
         assertEquals(before.code, 0, before.stderr);
         assert(
-          (await Deno.stat(join(work, "before", "home-390.png"))).isFile,
+          (await Deno.stat(join(work, "before", "index-390.png"))).isFile,
           "the first run writes the capture",
         );
 
@@ -259,17 +261,17 @@ Deno.test({
         };
         assertEquals(
           report.diffs.map((d) => [d.file, d.status]),
-          [["home-390.png", "changed"]],
+          [["index-390.png", "changed"]],
         );
         assert(
-          (await Deno.stat(join(work, "after", "home-390.diff.png")))
+          (await Deno.stat(join(work, "after", "index-390.diff.png")))
             .isFile,
           "a changed screen gets its diff map",
         );
 
         const again = await capture("again", "--before", join(work, "after"));
         assertEquals(again.code, 0, again.stderr);
-        assertStringIncludes(again.stdout, "home-390.png: identical");
+        assertStringIncludes(again.stdout, "index-390.png: identical");
         assertStringIncludes(again.stdout, "sub-agent (visual-proof skill)");
       } finally {
         stop.abort();

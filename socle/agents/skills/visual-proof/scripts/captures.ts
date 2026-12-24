@@ -61,7 +61,7 @@ export type Shot = { path: string; width: number; file: string; height: number; 
 export type Diff = { file: string; status: 'identical' | 'changed' | 'new' | 'size-changed'; pixels?: number; share?: number; zone?: { x: number; y: number; width: number; height: number }; image?: string; before?: [number, number]; after?: [number, number] };
 
 export function fileName(path: string, width: number): string {
-  const base = path === '/' || path === '' ? 'home' : path.replace(/[^a-zA-Z0-9-]+/g, '_').replace(/^_+|_+$/g, '');
+  const base = path === '/' || path === '' ? 'index' : path.replace(/[^a-zA-Z0-9-]+/g, '_').replace(/^_+|_+$/g, '');
   return `${base || 'page'}-${width}.png`;
 }
 
