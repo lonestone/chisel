@@ -149,6 +149,38 @@ Deno.test({
   },
 });
 
+/**
+ * Runs `body` in Node with a fake Playwright, whose pages never differ from the
+ * before captures, and returns the JSON it prints. `body` has `shoot(options)`
+ * and `w`, a temporary folder.
+ */
+async function withFakeBrowser(body: string): Promise<unknown> {
+  const work = await Deno.makeTempDir({ prefix: "chisel-captures-" });
+  try {
+    const probe = `import { capture } from ${
+      JSON.stringify(toFileUrl(SCRIPT).href)
+    };
+import { writeFileSync, mkdirSync, existsSync } from "node:fs";
+const seen = { hidden: 0, sideways: [], overflow: 0, height: 900, title: "T", pixels: 0, total: 1, w: 1, h: 1 };
+const page = { on() {}, goto: async () => {}, evaluate: async () => seen, waitForTimeout: async () => {}, setViewportSize: async () => {}, screenshot: async ({ path }) => writeFileSync(path, "png") };
+const pw = { chromium: { launch: async () => ({ newContext: async () => ({ newPage: async () => page, close: async () => {} }), close: async () => {} }) } };
+const shoot = (options) => capture({ base: "http://127.0.0.1:9", paths: ["/"], widths: [390], json: false, full: false, dark: false, clicks: [], ...options }, pw);
+const w = process.argv[1];
+${body}`;
+    const env = { ...Deno.env.toObject() };
+    delete env.CHISEL_PLAYWRIGHT_WS;
+    const out = await node(
+      ["--input-type=module", "-e", probe, work],
+      undefined,
+      env,
+    );
+    assertEquals(out.code, 0, out.stderr);
+    return JSON.parse(out.stdout);
+  } finally {
+    await Deno.remove(work, { recursive: true });
+  }
+}
+
 // Why: a map left by an earlier run describes a capture that is gone, and the
 // proofs page would show it. Catches a new capture that keeps the map of its
 // screen, or removes the map of another.
@@ -157,42 +189,35 @@ Deno.test({
     "captures: a new capture removes the map of the same screen, and no other",
   ignore: !NODE,
   async fn() {
-    const work = await Deno.makeTempDir({ prefix: "chisel-captures-" });
-    try {
-      // A fake Playwright: the pages it shows never differ from the before.
-      const probe = `import { capture } from ${
-        JSON.stringify(toFileUrl(SCRIPT).href)
-      };
-import { writeFileSync, mkdirSync, existsSync } from "node:fs";
-const seen = { hidden: 0, sideways: [], overflow: 0, height: 900, title: "T", pixels: 0, total: 1, w: 1, h: 1 };
-const page = { on() {}, goto: async () => {}, evaluate: async () => seen, waitForTimeout: async () => {}, setViewportSize: async () => {}, screenshot: async ({ path }) => writeFileSync(path, "png") };
-const pw = { chromium: { launch: async () => ({ newContext: async () => ({ newPage: async () => page, close: async () => {} }), close: async () => {} }) } };
-const w = process.argv[1]; mkdirSync(w + "/before", { recursive: true }); writeFileSync(w + "/before/index-390.png", "png");
+    const left = await withFakeBrowser(
+      `mkdirSync(w + "/before"); writeFileSync(w + "/before/index-390.png", "png");
 const left = [];
 for (const before of [undefined, w + "/before"]) {
-  const out = w + (before ? "/b" : "/a"); mkdirSync(out, { recursive: true });
+  const out = w + (before ? "/b" : "/a"); mkdirSync(out);
   for (const f of ["index-390.diff.png", "other-390.diff.png"]) writeFileSync(out + "/" + f, "old");
-  await capture({ base: "http://127.0.0.1:9", paths: before ? ["/"] : ["/", "/home"], widths: [390], json: false, full: false, dark: false, clicks: [], out, before }, pw);
+  await shoot({ out, before });
   left.push([existsSync(out + "/index-390.diff.png"), existsSync(out + "/other-390.diff.png")]);
 }
-console.log(JSON.stringify({ left, shots: ["index", "home"].map((n) => existsSync(w + "/a/" + n + "-390.png")) }));`;
-      const env = { ...Deno.env.toObject() };
-      delete env.CHISEL_PLAYWRIGHT_WS;
-      const out = await node(
-        ["--input-type=module", "-e", probe, work],
-        undefined,
-        env,
-      );
-      assertEquals(out.code, 0, out.stderr);
-      const { left, shots } = JSON.parse(out.stdout);
-      assertEquals(left, [
-        [false, true],
-        [false, true],
-      ]);
-      assertEquals(shots, [true, true], "`/` and `/home` give two files");
-    } finally {
-      await Deno.remove(work, { recursive: true });
-    }
+console.log(JSON.stringify(left));`,
+    );
+    assertEquals(left, [
+      [false, true],
+      [false, true],
+    ]);
+  },
+});
+
+// Why: two screens with one file name lose a capture without a word. Catches a
+// home page named like a page the site may have.
+Deno.test({
+  name: "captures: the home page and /home give two files",
+  ignore: !NODE,
+  async fn() {
+    const shots = await withFakeBrowser(
+      `await shoot({ out: w, paths: ["/", "/home"] });
+console.log(JSON.stringify(["index", "home"].map((n) => existsSync(w + "/" + n + "-390.png"))));`,
+    );
+    assertEquals(shots, [true, true]);
   },
 });
 
