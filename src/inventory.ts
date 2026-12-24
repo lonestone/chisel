@@ -5,7 +5,7 @@
 // skill's job, with the human. Reads only.
 
 import { join } from "@std/path";
-import { initWrites, v1LayoutFound } from "./install.ts";
+import { initWrites, sameNameSkills, v1LayoutFound } from "./install.ts";
 import { BLOCK_BEGIN, BLOCK_END, CLAUDE_IMPORT_LINE } from "./markers.ts";
 import {
   isDirectory,
@@ -90,6 +90,9 @@ export async function takeInventory(targetDir: string): Promise<Found[]> {
   }
   for (const path of await v1LayoutFound(targetDir)) {
     found.push({ kind: "first chisel version", path });
+  }
+  for (const path of await sameNameSkills(targetDir, [])) {
+    found.push({ kind: "skill of the same name", path });
   }
   for (const path of linked) {
     found.push({ kind: "linked path", path });

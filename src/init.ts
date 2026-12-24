@@ -11,6 +11,7 @@ import {
   linkClaudeSkills,
   managedSocleFiles,
   refuseLinkedPaths,
+  refuseSameNameSkills,
   warnForeignSkills,
   writeAgentsMd,
   writeClaudeMd,
@@ -24,7 +25,12 @@ import {
 } from "./project-md.ts";
 import { type Found, takeInventory } from "./inventory.ts";
 import { AGENT_WORK_EXIT, ChiselError, reportLine } from "./report.ts";
-import { isDirectory, pathExists } from "./target.ts";
+import {
+  isDirectory,
+  pathExists,
+  SKILLS_LINK_VALUE,
+  skillsLinkValue,
+} from "./target.ts";
 import {
   REFERENCE_DIR,
   SESSION_FILE,
@@ -72,12 +78,21 @@ export async function init(
   }
 
   await refuseLinkedPaths(targetDir, initWrites());
+  await refuseSameNameSkills(targetDir, Object.keys(previous?.managed ?? {}));
   await poseSocle(targetDir, projectTitle, previous);
 
+  const linked = await skillsLinkValue(targetDir) === SKILLS_LINK_VALUE;
   console.log(
-    `chisel init: ${targetDir} ready (.agents/, AGENTS.md, CLAUDE.md, .claude/skills, ` +
-      `project-management/, scripts/task-id.sh)`,
+    `chisel init: ${targetDir} ready (.agents/, AGENTS.md, CLAUDE.md, ` +
+      `${
+        linked ? ".claude/skills, " : ""
+      }project-management/, scripts/task-id.sh)`,
   );
+  if (!linked) {
+    reportLine(
+      `not placed: .claude/skills — it was already there, and is not chisel's link`,
+    );
+  }
   return 0;
 }
 

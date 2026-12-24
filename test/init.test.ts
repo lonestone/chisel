@@ -322,3 +322,27 @@ Deno.test("init: the review section and the synthesis template are installed", a
     }
   });
 });
+
+// Why: the human reads that line to know what is in place. Catches `init`
+// calling ready a `.claude/skills` that stays the project's own directory.
+Deno.test("init: the last line does not call ready a .claude/skills it did not place", async () => {
+  await withRepo(async (workspace) => {
+    const readyLine = (stdout: string) =>
+      stdout.split("\n").find((line) => line.includes("ready")) ?? "";
+    const own = await workspace.dir("own-skills");
+    await Deno.mkdir(join(own, ".claude", "skills"), { recursive: true });
+
+    const kept = await runChisel(["init", "--arranged", own]);
+    assertEquals(kept.code, 0, kept.output);
+    assertStringIncludes(readyLine(kept.stdout), "AGENTS.md");
+    assert(!readyLine(kept.stdout).includes(".claude/skills"), kept.stdout);
+    assertStringIncludes(
+      kept.stdout.trimEnd().split("\n").at(-1) ?? "",
+      ".claude/skills",
+    );
+
+    const placed = await runChisel(["init", await workspace.dir("empty")]);
+    assertEquals(placed.code, 0, placed.output);
+    assertStringIncludes(readyLine(placed.stdout), ".claude/skills");
+  });
+});

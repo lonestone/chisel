@@ -6,6 +6,7 @@ import {
   copyManagedFiles,
   managedSocleFiles,
   removeEmptyParents,
+  sameNameSkills,
   v1LayoutFound,
   warnForeignSkills,
   writeAgentsMd,
@@ -173,6 +174,19 @@ async function reasonsToStage(
       `Symbolic links on paths chisel writes, and writing them would change the files ` +
         `they point at: ${
           linked.join(", ")
+        }. "Close the reasons first" in the update skill ` +
+        `(${REFERENCE_DIR}/${UPDATE_SKILL}) closes them with the human.`,
+    );
+  }
+  const sameName = await sameNameSkills(
+    targetDir,
+    Object.keys(previous?.managed ?? {}),
+  );
+  if (sameName.length > 0) {
+    reasons.push(
+      `Skills chisel has no record of installing, under a name it ships, and writing ` +
+        `chisel's would overwrite them: ${
+          sameName.join(", ")
         }. "Close the reasons first" in the update skill ` +
         `(${REFERENCE_DIR}/${UPDATE_SKILL}) closes them with the human.`,
     );

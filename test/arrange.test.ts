@@ -6,11 +6,14 @@ import { assert, assertEquals, assertStringIncludes } from "@std/assert";
 import { join } from "@std/path";
 import {
   absent,
+  copyTree,
   goldenTree,
   installedTree,
   outsideWorkspace,
+  repoWithOwnTdd,
   runChisel,
   snapshot,
+  SOCLE,
   withRepo,
   WORKSPACE,
   type Workspace,
@@ -169,6 +172,11 @@ const SIGNALS: ReadonlyArray<
     files: { ".agents/workflows.md": "# Workflows\n" },
     names: ".agents/workflows.md",
   },
+  {
+    kind: "skill of the same name",
+    files: { ".agents/skills/tdd/SKILL.md": "# Our own TDD\n" },
+    names: ".agents/skills/tdd/",
+  },
 ];
 
 Deno.test("arrange: init names each kind of method it finds", async () => {
@@ -254,5 +262,45 @@ Deno.test("arrange: init stages a linked path, and --arranged still refuses it",
     const refused = await runChisel(["init", "--arranged", target]);
     assertEquals(refused.code, 1, refused.output);
     assertEquals(await snapshot(target), before, "nothing written");
+  });
+});
+
+// Why: the copy would write chisel's page over a skill the project wrote, and
+// nothing keeps the old one. Catches `init` overwriting it, staged or not.
+Deno.test("arrange: --arranged and init on an equipped repo refuse a skill of the same name", async () => {
+  await withRepo(async (workspace) => {
+    const alone = await repoWith(workspace, "alone", {
+      ".agents/skills/tdd/SKILL.md": "# Our own TDD\n",
+    });
+    const equipped = await repoWithOwnTdd(workspace);
+
+    for (
+      const [target, args] of [
+        [alone, ["init", "--arranged", alone]],
+        [equipped, ["init", "--arranged", equipped]],
+        [equipped, ["init", equipped]],
+      ] as const
+    ) {
+      const before = await snapshot(target);
+      const refused = await runChisel([...args]);
+      assertEquals(refused.code, 1, `${args.join(" ")}\n${refused.output}`);
+      assertStringIncludes(refused.stderr, ".agents/skills/tdd/");
+      assertEquals(await snapshot(target), before, "nothing written");
+    }
+  });
+});
+
+// Why: an identical skill loses nothing by being installed. Catches a refusal
+// that looks at the name alone.
+Deno.test("arrange: a skill identical to chisel's installs", async () => {
+  await withRepo(async (workspace) => {
+    const target = await workspace.dir("identical");
+    await copyTree(
+      join(SOCLE, "agents", "skills", "tdd"),
+      join(target, ".agents", "skills", "tdd"),
+    );
+
+    const result = await runChisel(["init", target]);
+    assertEquals(result.code, 0, result.output);
   });
 });

@@ -8,6 +8,7 @@ disable-model-invocation: true
 
 `chisel update` refreshes a repo by itself only when nothing needs
 judgement: chisel installed it, no symbolic link sits on a path it writes,
+no skill of the project's has the name of one it ships,
 and every pending intention is `automatic` or `informational`. Otherwise it
 writes nothing in the project's files, stages a disposable workspace,
 `.chisel-workspace/`, and exits with code 3. This skill takes over from
@@ -71,6 +72,13 @@ staged the session; it is written `chisel` below.
      A skill chisel does not ship stays linked: chisel never writes it.
      Done when no path `reference/` has, and no directory above one, is a
      symbolic link.
+   - **A skill of the same name**, that chisel did not install: the close
+     would overwrite it. Show the human its diff with the same skill under
+     `reference/`; an older copy of chisel's own shows no edit of the
+     project's. The human chooses: keep both, and it moves with `git mv` to
+     a name chisel does not ship, its frontmatter `name` with it; or take
+     chisel's, and it goes with `git rm -r`.
+     Done when no skill the reason names is left at its path.
 
    Where an intention says to run `chisel update`, leave that run to the
    close below: `update` refuses while the workspace exists. A reason that

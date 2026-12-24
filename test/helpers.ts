@@ -305,6 +305,25 @@ export async function packageWith(
   return join(root, "src", "main.ts");
 }
 
+/**
+ * An installed repo with a skill of its own named `tdd`: its manifest lists
+ * no `tdd` file, and its `SKILL.md` is not chisel's.
+ */
+export async function repoWithOwnTdd(workspace: Workspace): Promise<string> {
+  const target = await workspace.install("brownfield");
+  const manifestFile = join(target, ".agents", ".chisel.json");
+  const manifest = JSON.parse(await Deno.readTextFile(manifestFile));
+  for (const path of Object.keys(manifest.managed)) {
+    if (path.startsWith(".agents/skills/tdd/")) delete manifest.managed[path];
+  }
+  await Deno.writeTextFile(manifestFile, JSON.stringify(manifest));
+  await Deno.writeTextFile(
+    join(target, ".agents", "skills", "tdd", "SKILL.md"),
+    "# Our own TDD\n",
+  );
+  return target;
+}
+
 /** Where a staged update leaves its workspace, inside the target. */
 export const WORKSPACE = ".chisel-workspace";
 
