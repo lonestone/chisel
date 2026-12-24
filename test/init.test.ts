@@ -302,6 +302,11 @@ Deno.test("init: the review section and the synthesis template are installed", a
       "full",
       "§J declares a default review depth",
     );
+    assertEquals(
+      glueItem(glueSection(glue, "J"), "Captures floor")?.value,
+      "on",
+      "§J declares the captures floor",
+    );
     for (
       const label of [
         "E2E command",

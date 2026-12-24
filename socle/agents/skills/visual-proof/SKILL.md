@@ -40,8 +40,10 @@ check line of §F · Gate commands says.
    sees: a page, a component, a stylesheet, a template, a displayed string,
    an image or a font. Judge it from the diff; path patterns miss cases. A
    screen touched makes the floor `captures`; otherwise the floor is none.
-3. **List the proofs**: the line's plus the floor's, so a screen touched
-   gets captures even when the line left them out. Capture only the screens
+   §J's *Captures floor* line at `off` makes the floor none whatever the
+   diff touches; no such line means `on`.
+3. **List the proofs**: the line's plus the floor's, so a `captures` floor
+   adds them even when the line left them out. Capture only the screens
    the diff touches, each with its path and only the widths it needs
    (`--widths`): every extra image is one more for the human to look at.
    Done when every screen touched has its widths and every proof asked has

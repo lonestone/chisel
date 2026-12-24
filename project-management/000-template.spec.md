@@ -178,8 +178,8 @@ review, and which proofs the Architect asks for. It starts with one of the
 two depths that step 8 of [workflow.md](/.agents/workflow.md) defines.
 Each proof wanted follows after a `+`: `captures`, `recording`, `e2e`, as
 in `strategic + captures`. The diff only adds a floor: a screen touched
-brings captures even when the line leaves them out (the `visual-proof`
-skill). Keep what the task needs. Or delete the line: the review section
+brings captures even when the line leaves them out, unless §J's *Captures
+floor* is `off` (the `visual-proof` skill). Keep what the task needs. Or delete the line: the review section
 of `.agents/project.md` then gives the default depth, and the only proofs
 are the floor's.
 

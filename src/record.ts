@@ -10,14 +10,14 @@ import { ChiselError, UsageError } from "./report.ts";
 import { isDirectory, linkedPaths } from "./target.ts";
 import { tickSession } from "./workspace.ts";
 
-interface RecordRequest {
+export interface RecordRequest {
   readonly id: string;
   readonly targetDir: string;
   readonly result: IntentionResult;
 }
 
 /** `<id> (--applied | --skipped "<reason>") [target-dir]`, in any order. */
-function parseRecordArgs(args: readonly string[]): RecordRequest {
+export function parseRecordArgs(args: readonly string[]): RecordRequest {
   const positional: string[] = [];
   let result: IntentionResult | null = null;
   for (let index = 0; index < args.length; index++) {
@@ -56,8 +56,9 @@ function parseRecordArgs(args: readonly string[]): RecordRequest {
   return { id: positional[0], targetDir: positional[1] ?? ".", result };
 }
 
-export async function record(args: readonly string[]): Promise<number> {
-  const { id, targetDir, result } = parseRecordArgs(args);
+export async function record(
+  { id, targetDir, result }: RecordRequest,
+): Promise<number> {
   if (!(await isDirectory(targetDir))) {
     throw new ChiselError(`target dir does not exist: ${targetDir}`);
   }

@@ -185,7 +185,9 @@ without this section means the default. -->
 
 <!-- How far down the human goes at the human review: `full` or
 `strategic`, as step 8 of `.agents/workflow.md` defines them. A spec's own
-`**Review depth:**` line wins over this default. The commands prove a
+`**Review depth:**` line wins over this default. The captures floor is
+`on` or `off`: at `on`, or with no such line, a task that touches a screen
+takes captures even when its spec asks for none. The commands prove a
 screen, and each is optional: a command left at none means no proof of
 that kind, and the review says so. They run against the app started as
 §F's Browser check says. The proofs go in the folder named here, never
@@ -193,6 +195,7 @@ committed: the commands keep it ignored by git, and the page command builds
 the page the human reads. The visual-proof skill reads this section. -->
 
 - **Default depth:** full
+- **Captures floor:** on
 - **E2E command:** _(none — example: `npm run test:e2e`)_
 - **Recording command:** _(none — example: `npx playwright test --video on`)_
 - **Screenshot command:** _(none — example: `node .agents/skills/visual-proof/scripts/captures.ts`)_
