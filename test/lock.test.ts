@@ -17,7 +17,11 @@ import {
  * `package.json`. `more` adds packages and top-level keys to it.
  */
 function lockText(
-  more: { jsr?: Record<string, unknown>; keys?: Record<string, unknown> } = {},
+  more: {
+    specifiers?: Record<string, string>;
+    jsr?: Record<string, unknown>;
+    keys?: Record<string, unknown>;
+  } = {},
 ): string {
   return JSON.stringify(
     {
@@ -26,10 +30,11 @@ function lockText(
         "jsr:@lonestone/chisel@*": "0.5.0",
         "jsr:@std/path@^1.1.6": "1.1.6",
         "jsr:@std/internal@^1.0.14": "1.0.14",
+        ...more.specifiers,
       },
       jsr: {
         "@lonestone/chisel@0.5.0": { dependencies: ["jsr:@std/path@^1.1.6"] },
-        "@std/path@1.1.6": { dependencies: ["jsr:@std/internal@^1.0.14"] },
+        "@std/path@1.1.6": { dependencies: ["jsr:@std/internal"] },
         "@std/internal@1.0.14": {},
         ...more.jsr,
       },
@@ -78,6 +83,28 @@ Deno.test("lock: init, update, check and record take away the deno.lock that run
   });
 });
 
+// Why: a repo equipped before chisel took its lock away still has the old one,
+// and each new version adds its entry. Catches a lock kept for holding two.
+Deno.test("lock: a deno.lock that two versions of chisel made goes too", async () => {
+  await withRepo(async (workspace) => {
+    const target = await workspace.install("brownfield");
+    const text = lockText({
+      specifiers: {
+        "jsr:@lonestone/chisel@0.2.2": "0.2.2",
+        "jsr:@std/path@^1.0.0": "1.0.9",
+      },
+      jsr: {
+        "@lonestone/chisel@0.2.2": { dependencies: ["jsr:@std/path@^1.0.0"] },
+        "@std/path@1.0.9": {},
+      },
+    });
+    await Deno.writeTextFile(join(target, LOCK), text);
+    const result = await runChisel(["check", target]);
+    assertEquals(result.code, 0, result.output);
+    assert(await absent(join(target, LOCK)), "the lock is still there");
+  });
+});
+
 // Why: a lock that holds more than chisel belongs to the project. Catches a
 // lock of the project's deleted.
 Deno.test("lock: a deno.lock that holds anything else stays byte-identical", async () => {
@@ -85,6 +112,11 @@ Deno.test("lock: a deno.lock that holds anything else stays byte-identical", asy
     const target = await workspace.install("brownfield");
     const others = [
       lockText({ jsr: { "@std/fs@1.0.0": {} } }),
+      // Another version of a package chisel depends on: the project's.
+      lockText({
+        specifiers: { "jsr:@std/path@0.200": "0.200.0" },
+        jsr: { "@std/path@0.200.0": {} },
+      }),
       lockText({ keys: { npm: { "left-pad@1.3.0": {} } } }),
       JSON.stringify({
         version: "5",

@@ -30,34 +30,35 @@ function packageName(reference: string): string {
 
 /**
  * True when every package the lock holds is chisel, or one chisel depends on,
- * found by following `dependencies` from chisel's own entry. A lock of any
- * other shape is not chisel's to judge: false.
+ * found by following `dependencies` from chisel's own entries. The version
+ * counts: another version of a package chisel uses is the project's. A lock of
+ * any other shape is not chisel's to judge: false.
  */
-export function holdsOnlyChisel(text: string): boolean {
+function holdsOnlyChisel(text: string): boolean {
   try {
     const lock = JSON.parse(text);
     if (Object.keys(lock).some((key) => !LOCK_KEYS.has(key))) return false;
-    const needs = new Map<string, string[]>();
-    for (
-      const [entry, { dependencies = [] }] of Object.entries<
-        { dependencies?: string[] }
-      >(lock.jsr)
-    ) {
-      const name = packageName(entry);
-      needs.set(name, [
-        ...needs.get(name) ?? [],
-        ...dependencies.map(packageName),
-      ]);
+    const packages: Record<string, { dependencies?: string[] }> = lock.jsr;
+    const specifiers: Record<string, string> = lock.specifiers;
+    const entries = Object.keys(packages);
+    // Deno names a dependency by its range only when the lock holds several
+    // versions of the package.
+    const entriesOf = (reference: string): string[] => {
+      const name = packageName(reference);
+      const version = specifiers[reference];
+      return version === undefined
+        ? entries.filter((entry) => packageName(entry) === name)
+        : [`${name}@${version}`];
+    };
+    const reached = new Set(entriesOf(CHISEL_PACKAGE));
+    if (reached.size === 0) return false;
+    for (const entry of reached) {
+      for (const dependency of packages[entry].dependencies ?? []) {
+        for (const next of entriesOf(dependency)) reached.add(next);
+      }
     }
-    if (!needs.has(CHISEL_PACKAGE)) return false;
-    const reached = new Set([CHISEL_PACKAGE]);
-    for (const name of reached) {
-      for (const next of needs.get(name) ?? []) reached.add(next);
-    }
-    return [
-      ...needs.keys(),
-      ...Object.keys(lock.specifiers).map(packageName),
-    ].every((name) => reached.has(name));
+    return [...entries, ...Object.keys(specifiers).flatMap(entriesOf)]
+      .every((entry) => reached.has(entry));
   } catch {
     return false;
   }
