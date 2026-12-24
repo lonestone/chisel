@@ -431,14 +431,20 @@ export function recentNode(): boolean {
   }
 }
 
-/** Runs `node` as a real process; exit code, stdout and stderr come back. */
+/**
+ * Runs `node` as a real process; exit code, stdout and stderr come back.
+ * `env`, when given, is its whole environment.
+ */
 export async function node(
   args: string[],
   cwd?: string,
+  env?: Record<string, string>,
 ): Promise<{ code: number; stdout: string; stderr: string }> {
   const out = await new Deno.Command("node", {
     args,
     cwd,
+    env,
+    clearEnv: env !== undefined,
     stdout: "piped",
     stderr: "piped",
   }).output();

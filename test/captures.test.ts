@@ -107,18 +107,12 @@ for (const out of process.argv.slice(1)) {
       await Deno.writeTextFile(join(kept, ".gitignore"), "mine\n");
       const env = { ...Deno.env.toObject() };
       delete env.CHISEL_PLAYWRIGHT_WS;
-      const out = await new Deno.Command("node", {
-        args: ["--input-type=module", "-e", probe, fresh, kept],
+      const out = await node(
+        ["--input-type=module", "-e", probe, fresh, kept],
+        undefined,
         env,
-        clearEnv: true,
-        stdout: "piped",
-        stderr: "piped",
-      }).output();
-      assertEquals(
-        out.code,
-        0,
-        new TextDecoder().decode(out.stderr),
       );
+      assertEquals(out.code, 0, out.stderr);
       assertEquals(
         await Deno.readTextFile(join(fresh, ".gitignore")),
         "*\n",
@@ -184,15 +178,13 @@ for (const before of [undefined, w + "/before"]) {
 console.log(JSON.stringify(left));`;
       const env = { ...Deno.env.toObject() };
       delete env.CHISEL_PLAYWRIGHT_WS;
-      const out = await new Deno.Command("node", {
-        args: ["--input-type=module", "-e", probe, work],
+      const out = await node(
+        ["--input-type=module", "-e", probe, work],
+        undefined,
         env,
-        clearEnv: true,
-        stdout: "piped",
-        stderr: "piped",
-      }).output();
-      assertEquals(out.code, 0, new TextDecoder().decode(out.stderr));
-      assertEquals(JSON.parse(new TextDecoder().decode(out.stdout)), [
+      );
+      assertEquals(out.code, 0, out.stderr);
+      assertEquals(JSON.parse(out.stdout), [
         [false, true],
         [false, true],
       ]);

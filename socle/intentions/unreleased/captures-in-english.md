@@ -24,7 +24,7 @@ and a program that reads an old key finds nothing.
 
 ## Do Not Apply When
 
-- The project never names the command nor its output.
+- None beyond the human's decision.
 
 ## Observable Gaps
 
@@ -48,8 +48,8 @@ and a program that reads an old key finds nothing.
    script.
    Done when: the program runs on an output of the new command.
 3. **The home page's file.** Signal: a proofs folder of an open task holds
-   `accueil-<width>.png`. Rename it `home-<width>.png`: the next comparison
-   looks for that name.
+   `accueil-<width>.png` or its `.diff.png` map. Rename each, `accueil-` to
+   `home-`: the next comparison looks for that name.
    Done when: no proofs folder of an open task holds an `accueil-` file.
 
 ## Out of Scope
@@ -68,6 +68,8 @@ and a program that reads an old key finds nothing.
 
 - A search of the project for the five old options, outside the archive and
   chisel's own files, finds no call of the shipped command.
+- Each program of gap 2 ran on an output of the new command.
+- `find` on the proofs folders of open tasks finds no `accueil-*` file.
 
 ## Record Result
 
