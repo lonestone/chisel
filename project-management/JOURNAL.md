@@ -5,6 +5,25 @@ ships.
 
 ---
 
+## 62. 2026-12-24 — Six small fixes from the repos that use chisel
+
+Six defects the equipped repos reported, one commit each. Two ask something
+of them: the capture command's options are English, with no alias
+(`captures-in-english`, a migration), and §J has a `Captures floor` line
+that turns off the captures a touched screen brings (`captures-floor-switch`).
+The others reach them by the update: the `deno.lock` of a chisel run is taken
+away, a skill named like one of chisel's is staged instead of overwritten,
+`code-review` compares to the fetched remote branch, the README places
+`--min-dep-age 0`, and a usage limit lowers the Mason's tier without merging
+the roles.
+
+One thing learnt while planning: taking the lock away after `init` and
+`update` was not enough. `deno x … check` writes it again, and an update
+session ends on `check`, so every command that works on a repo now removes
+it.
+
+---
+
 ## 60. 2026-12-17 — The Architect judges the design
 
 Five sentences of the workflow make the Architect the technical lead. It reads
