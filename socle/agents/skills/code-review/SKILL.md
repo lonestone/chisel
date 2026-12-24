@@ -23,6 +23,8 @@ In this repo, work is tracked as task files under the task workspace declared in
 
 Whatever the user said is the fixed point — a commit SHA, branch name, tag, `main`, `HEAD~5`, etc. If they didn't specify one, ask for it.
 
+When the fixed point is a branch, local or remote (`main`, `origin/main`), fetch it (`git fetch <remote> <branch>`) and use `<remote>/<branch>` as the fixed point from here on: a local branch can be behind. A commit, a tag or a relative ref (`HEAD~5`) is used as given. If the fetch fails, or the branch has no remote, go on with the ref you have and say it in the report.
+
 Capture the diff command once: `git diff <fixed-point>...HEAD` (three-dot, so the comparison is against the merge-base). Also note the list of commits via `git log <fixed-point>..HEAD --oneline`.
 
 Before going further, confirm the fixed point resolves (`git rev-parse <fixed-point>`) and the diff is non-empty. A bad ref or empty diff should fail here — not inside two parallel sub-agents.
