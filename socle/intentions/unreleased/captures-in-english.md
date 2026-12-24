@@ -49,7 +49,7 @@ and a program that reads an old key finds nothing.
    Done when: the program runs on an output of the new command.
 3. **The home page's file.** Signal: a proofs folder of an open task holds
    `accueil-<width>.png` or its `.diff.png` map. Rename each, `accueil-` to
-   `home-`: the next comparison looks for that name.
+   `index-`: the next comparison looks for that name.
    Done when: no proofs folder of an open task holds an `accueil-` file.
 
 ## Out of Scope
