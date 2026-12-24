@@ -289,6 +289,13 @@ Mason is kept for its whole task: the one that wrote the plan launches its
 Typist, runs the review, closes, and fixes the human review's comments.
 "Who fixes the comments", in step 8, says when a fresh one replaces it.
 
+When a usage limit stops a Mason, the tier may drop, the roles may not. The
+Architect launches a fresh Mason one tier down, from the work document and
+the branch, and still reads its plan before any code; it never plans and
+codes in the Mason's place. The pull request says which tier did the work,
+and why. With no tier left, the task is `blocked`, with the reason and when
+the limit lifts.
+
 A sub-agent does not inherit the repo's or the runtime's rules, only its
 brief, so every brief below also carries these:
 
