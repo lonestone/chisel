@@ -26,7 +26,7 @@ and the human sees the images.
   as soon as a recording or another command's capture lands there.
 
 Use only the commands §J names. A line left at _(none …)_ means the task has
-no proof of that kind, and the review says so. The app runs as the Browser
+no proof of that kind; the review says so when the list below holds one. The app runs as the Browser
 check line of §F · Gate commands says.
 
 ## Which proofs: the depth line and the floor
@@ -40,14 +40,17 @@ check line of §F · Gate commands says.
    sees: a page, a component, a stylesheet, a template, a displayed string,
    an image or a font. Judge it from the diff; path patterns miss cases. A
    screen touched makes the floor `captures`; otherwise the floor is none.
-3. **List the proofs**: the line's plus the floor's, so a screen touched
-   gets captures even when the line left them out. Capture only the screens
+   §J's *Captures floor* line at `off` makes the floor none whatever the
+   diff touches; no such line means `on`.
+3. **List the proofs**: the line's plus the floor's, so a `captures` floor
+   adds them even when the line left them out. Capture only the screens
    the diff touches, each with its path and only the widths it needs
-   (`--largeurs`): every extra image is one more for the human to look at.
+   (`--widths`): every extra image is one more for the human to look at.
    Done when every screen touched has its widths and every proof asked has
    a line.
-4. **Empty list: stop.** No floor and no proof asked means no capture and
-   no browser. Write it in the depth record.
+4. **Empty list: no proof.** Take no capture and report none missing. Open a
+   browser only to check a screen touched, once the work is typed. Write it
+   in the depth record.
 
 ## When: before, during, after
 
@@ -62,7 +65,7 @@ check line of §F · Gate commands says.
   check is for you; it joins the proofs only when the depth line asks for
   `e2e` or `recording`.
 - **At the close.** Capture the after, compared with the before:
-  `<screenshot command> <base url> <path,path…> --out <proofs folder>/after --avant <proofs folder>/before`.
+  `<screenshot command> <base url> <path,path…> --out <proofs folder>/after --before <proofs folder>/before`.
   Then build the proofs page:
   `node .agents/skills/visual-proof/scripts/proofs-page.ts <proofs folder>`.
   Note the values used (screens or addresses, options, base and head
@@ -72,30 +75,31 @@ check line of §F · Gate commands says.
 
 ## Mechanical first
 
-The capture command writes the captures to disk and prints a text report,
-in French. Its options:
+The capture command writes the captures to disk and prints a text report.
+Its options:
 
-- `--largeurs` sets the widths, 390 and 1280 by default;
-- `--avant <folder>` compares each capture, at the pixel, with the one of
-  the same name in that folder;
-- `--clic <selector>`, repeated, clicks before the capture, to open a
+- `--widths` sets the widths, 390 and 1280 by default;
+- `--before <folder>` compares each capture, at the pixel, with the one of
+  the same name in that folder. A new capture removes the map an earlier
+  run left for the same screen;
+- `--click <selector>`, repeated, clicks before the capture, to open a
   menu, a tab or an accordion;
-- `--sombre` captures the dark colour scheme;
-- `--plein` grows the window until a scrolling container shows everything;
+- `--dark` captures the dark colour scheme;
+- `--full` grows the window until a scrolling container shows everything;
 - `--json` prints the same facts as JSON.
 
-With `--avant`, each screen gets a verdict:
+With `--before`, each screen gets a verdict:
 
-- `identique`: nothing changed;
+- `identical`: nothing changed;
 - a share of pixels changed, with the zone and a `.diff.png` map;
-- `pas de capture avant`: a new screen;
-- `la taille change`: the size changed.
+- `new, no before capture`: a new screen;
+- `size changed`: the size changed.
 
-The report also gives an overflow at each width (`DÉBORDE`), console
+The report also gives an overflow at each width (`OVERFLOWS`), console
 errors, requests that leave the site, and content hidden below the fold of
-a scrolling container (`SOUS LE PLI`: run again with `--plein`).
+a scrolling container (`BELOW THE FOLD`: run again with `--full`).
 
-Often the text settles it. `identique` where nothing should change is
+Often the text settles it. `identical` where nothing should change is
 verified. An overflow at 390 px is a bug: fix it before anyone looks.
 
 The two commands run from the project's root and need:
@@ -122,7 +126,7 @@ page's path and one line per screen, with its status:
 |---|---|
 | changed | The bytes differ; an up-to-date diff map shows where. |
 | size changed | The two captures have different sizes. |
-| differs | The bytes differ; no up-to-date map shows where. Quote the capture command's verdict beside it: its `identique` means every pixel is under the threshold. |
+| differs | The bytes differ; no up-to-date map shows where. Quote the capture command's verdict beside it: its `identical` means every pixel is under the threshold. |
 | new | An after capture, no before. |
 | no after | A before capture, no after: the screen was removed or not captured again. |
 | identical | The bytes are equal, and only then. |

@@ -84,8 +84,9 @@ confirm is written to `.agents/project.md`, the one file that makes chisel
 yours.
 
 On a repo that already has a method of its own — OpenSpec or Spec Kit
-specs, a task folder, decision records, another agent's rules, a
-hand-written `AGENTS.md` — `init` installs nothing. It names what it found,
+specs, a task folder, decision records, another agent's rules, a skill
+named like one of chisel's, a hand-written `AGENTS.md` — `init` installs
+nothing. It names what it found,
 stages a workspace git ignores, `.chisel-workspace/`, and exits with code 3.
 The same skill starts there: for each thing found, it recommends keeping it
 where it is with chisel pointing at it, bringing it into chisel's format, or
@@ -100,7 +101,12 @@ global install. `deno x` runs with every permission, as npx would; `deno run
 jsr:@lonestone/chisel` asks only for read and write in the target directory
 and network access to `jsr.io`. To pin a version, name it:
 `jsr:@lonestone/chisel@0.2.2`. In the day after a release Deno refuses a
-version that fresh; add `--min-dep-age 0` to the command, or wait.
+version that fresh. Wait, or put
+`--min-dep-age 0` before the package; after it, the option goes to chisel:
+
+```bash
+deno x --min-dep-age 0 jsr:@lonestone/chisel@<version> update
+```
 
 ## What happens when you give it a task
 
@@ -140,8 +146,8 @@ skipped. When every pending intention needs no judgement, `update` copies
 and records them, as above.
 
 **When one needs judgement, or your repo is not as chisel installed it** —
-no manifest, the first version's files, a symbolic link where chisel
-writes — `update` writes nothing in your files. It stages a workspace,
+no manifest, the first version's files, a symbolic link or a skill of your
+own where chisel writes — `update` writes nothing in your files. It stages a workspace,
 `.chisel-workspace/`, that git ignores: the pending intentions, the
 reference tree of the new version, and a checklist. It prints the
 checklist and exits with code 3. Then ask your agent to follow the
@@ -162,7 +168,8 @@ to the current layout whole, wherever its method lives today.
 
 On a repo chisel has not installed yet, a path `init` would write that is
 a symbolic link, or sits under one, is one of the things it stages for the
-setup skill; `init --arranged` refuses one, naming each. Outside
+setup skill; `init --arranged` refuses one, naming each, as it does a skill
+of your own under a name chisel ships. Outside
 `.agents/`, `update` only refreshes the files it installed and you kept, so
 it never plants a second task workspace beside yours.
 

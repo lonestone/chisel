@@ -16,6 +16,7 @@ import {
   runChisel,
   snapshot,
   withRepo,
+  WORKSPACE,
 } from "./helpers.ts";
 
 const BLOCK_BEGIN = "<!-- chisel:begin -->";
@@ -302,6 +303,11 @@ Deno.test("init: the review section and the synthesis template are installed", a
       "full",
       "§J declares a default review depth",
     );
+    assertEquals(
+      glueItem(glueSection(glue, "J"), "Captures floor")?.value,
+      "on",
+      "§J declares the captures floor",
+    );
     for (
       const label of [
         "E2E command",
@@ -315,5 +321,62 @@ Deno.test("init: the review section and the synthesis template are installed", a
         `§J declares the ${label} line`,
       );
     }
+  });
+});
+
+// Why: the human reads that line to know what is in place. Catches `init`
+// calling ready a `.claude/skills` that stays the project's own directory.
+Deno.test("init: the last line does not call ready a .claude/skills it did not place", async () => {
+  await withRepo(async (workspace) => {
+    const readyLine = (stdout: string) =>
+      stdout.split("\n").find((line) => line.includes("ready")) ?? "";
+    const own = await workspace.dir("own-skills");
+    await Deno.mkdir(join(own, ".claude", "skills"), { recursive: true });
+
+    const kept = await runChisel(["init", "--arranged", own]);
+    assertEquals(kept.code, 0, kept.output);
+    assertStringIncludes(readyLine(kept.stdout), "AGENTS.md");
+    assert(!readyLine(kept.stdout).includes(".claude/skills"), kept.stdout);
+    assertStringIncludes(
+      kept.stdout.trimEnd().split("\n").at(-1) ?? "",
+      ".claude/skills",
+    );
+
+    const placed = await runChisel(["init", await workspace.dir("empty")]);
+    assertEquals(placed.code, 0, placed.output);
+    assertStringIncludes(readyLine(placed.stdout), ".claude/skills");
+  });
+});
+
+// Why: Deno may leave a `deno.lock` in a repo that does not use it, and only
+// the human knows whose it is. Catches a command that keeps silent about it,
+// touches it, or speaks of it in a Deno repo.
+Deno.test("init: init and update mention a deno.lock, and leave it alone", async () => {
+  await withRepo(async (workspace) => {
+    const target = await workspace.copy("brownfield");
+    const lock = join(target, "deno.lock");
+    await Deno.writeTextFile(lock, "a lock\n");
+    const mentions = async (args: string[], code: number) => {
+      const result = await runChisel([...args, target]);
+      assertEquals(result.code, code, `${args.join(" ")}\n${result.output}`);
+      assertEquals(await Deno.readTextFile(lock), "a lock\n");
+      return result.stdout.includes("deno.lock");
+    };
+
+    assert(await mentions(["init"], 3), "a staged init");
+    await Deno.remove(join(target, WORKSPACE), { recursive: true });
+    assert(await mentions(["init", "--arranged"], 0), "init");
+    assert(await mentions(["update"], 0), "update");
+    assert(!await mentions(["check"], 0), "check says nothing of it");
+
+    for (const config of ["deno.json", "deno.jsonc"]) {
+      await Deno.writeTextFile(join(target, config), "{}\n");
+      assert(!await mentions(["init"], 0), `init with a ${config}`);
+      assert(!await mentions(["update"], 0), `update with a ${config}`);
+      await Deno.remove(join(target, config));
+    }
+
+    await Deno.remove(join(target, ".agents", ".chisel.json"));
+    assert(await mentions(["update"], 3), "a staged update");
   });
 });

@@ -213,7 +213,8 @@ second question, below.
 
 Write each answer on its §J line: *E2E command*, *Recording command*,
 *Screenshot command*. Keep the reference's *Proofs folder* unless the human
-names another folder.
+names another folder. Keep *Captures floor* at `on`; write `off` only when
+the human wants captures solely where a spec asks for them.
 
 ## Step 3 — §E is read-back only, never asked
 

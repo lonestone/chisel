@@ -10,6 +10,7 @@ import {
   appendTo,
   copyTree,
   outsideWorkspace,
+  repoWithOwnTdd,
   runChisel,
   snapshot,
   withRepo,
@@ -325,6 +326,44 @@ Deno.test("guards: init refuses a linked CLAUDE.md and writes nothing", async ()
       await snapshot(elsewhere),
       destinationBefore,
       "the linked file is unchanged",
+    );
+  });
+});
+
+// Why: `update` writes every skill chisel ships. Catches one overwriting a
+// skill the project wrote under the same name, or a reason that stays once
+// the human's skill has moved out of the way.
+Deno.test("guards: update stages a skill of the same name", async () => {
+  await withRepo(async (workspace) => {
+    const target = await repoWithOwnTdd(workspace);
+    const before = await snapshot(target);
+
+    const refused = await runChisel(["update", target]);
+    assertEquals(refused.code, 3, `an agent has work to do\n${refused.output}`);
+    assertStringIncludes(refused.stdout, ".agents/skills/tdd/");
+    assertEquals(
+      outsideWorkspace(await snapshot(target)),
+      before,
+      "nothing outside the workspace moved",
+    );
+
+    const skills = join(target, ".agents", "skills");
+    await Deno.mkdir(join(skills, "our-tdd"));
+    await Deno.rename(
+      join(skills, "tdd", "SKILL.md"),
+      join(skills, "our-tdd", "SKILL.md"),
+    );
+    await Deno.remove(join(target, WORKSPACE), { recursive: true });
+
+    const updated = await runChisel(["update", target]);
+    assertEquals(updated.code, 0, updated.output);
+    assertEquals(
+      await Deno.readTextFile(join(skills, "our-tdd", "SKILL.md")),
+      "# Our own TDD\n",
+    );
+    assert(
+      !await absent(join(skills, "tdd", "SKILL.md")),
+      "chisel's skill is there too",
     );
   });
 });

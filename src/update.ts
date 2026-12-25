@@ -5,7 +5,9 @@ import { join } from "@std/path";
 import {
   copyManagedFiles,
   managedSocleFiles,
+  mentionDenoLock,
   removeEmptyParents,
+  sameNameSkills,
   v1LayoutFound,
   warnForeignSkills,
   writeAgentsMd,
@@ -40,6 +42,11 @@ import {
   UPDATE_SKILL,
   WORKSPACE_DIR,
 } from "./workspace.ts";
+
+/** How every reason that the update skill settles before the close ends. */
+const CLOSED_BY_SKILL =
+  `"Close the reasons first" in the update skill (${REFERENCE_DIR}/${UPDATE_SKILL}) ` +
+  `closes them with the human.`;
 
 /**
  * The managed files this update writes: everything the socle ships inside
@@ -171,10 +178,19 @@ async function reasonsToStage(
   if (linked.length > 0) {
     reasons.push(
       `Symbolic links on paths chisel writes, and writing them would change the files ` +
-        `they point at: ${
-          linked.join(", ")
-        }. "Close the reasons first" in the update skill ` +
-        `(${REFERENCE_DIR}/${UPDATE_SKILL}) closes them with the human.`,
+        `they point at: ${linked.join(", ")}. ${CLOSED_BY_SKILL}`,
+    );
+  }
+  const sameName = await sameNameSkills(
+    targetDir,
+    Object.keys(previous?.managed ?? {}),
+  );
+  if (sameName.length > 0) {
+    reasons.push(
+      `Skills chisel has no record of installing, under a name it ships, and writing ` +
+        `chisel's would overwrite them: ${
+          sameName.join(", ")
+        }. ${CLOSED_BY_SKILL}`,
     );
   }
   const judged = pending.filter((intention) =>
@@ -204,6 +220,7 @@ async function stage(targetDir: string, staging: Staging): Promise<number> {
   reportLine(
     `next: ask your agent to follow ${REFERENCE_DIR}/${UPDATE_SKILL}`,
   );
+  await mentionDenoLock(targetDir);
   return AGENT_WORK_EXIT;
 }
 
@@ -271,6 +288,7 @@ async function fastPath(
       reportLine(`  read: ${intention.title}`);
     }
   }
+  await mentionDenoLock(targetDir);
   return 0;
 }
 

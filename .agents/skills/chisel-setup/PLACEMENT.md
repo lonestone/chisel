@@ -39,10 +39,12 @@ time. Nothing is written until the user has answered for every item.
    | instructions file | keep | Step 7 of the skill sorts its lines against chisel's block, later in this walk |
    | beads | keep | §B is beads, through Step 6 of the skill |
    | first chisel version | migrate | — its rules and visual guide are retired; the current files replace them |
+   | skill of the same name | ask, after reading both: rename theirs, or drop it for chisel's | it moves with `git mv` to a name chisel does not ship, its frontmatter `name` with it, and both stay |
    | linked path | ask where the link points before anything else | the link gives way to the file it points at, or the path moves out of chisel's way |
 
-   A linked path is settled first, and it must end with no link on a path
-   chisel writes: `init --arranged` still refuses one.
+   A linked path and a skill of the same name are settled first, before the
+   install: no link is left on a path chisel writes, and no skill of theirs
+   under a name chisel ships. `init --arranged` still refuses either.
 
    Before installing, name what `init --arranged` will overwrite: it always
    writes `project-management/000-template.spec.md`,

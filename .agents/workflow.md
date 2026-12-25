@@ -85,9 +85,9 @@ launches a Typist with the brief below. The Mason types itself only a retouch of
 a few lines, or while the plan is not settled, and writes which exception
 applies and why in the work document's worklog. The Typist executes the approved
 plan in vertical steps, test-first at the agreed seams (the `tdd` skill). When
-the task touches a screen, the before captures are taken before the first code
-change, and the screen is checked once it is typed, as the `visual-proof` skill
-says. Tick the work document's checkboxes as work lands — they are the resume
+the plan lists captures, the before ones are taken before the first code
+change; a screen touched is checked once it is typed, as the `visual-proof`
+skill says. Tick the work document's checkboxes as work lands — they are the resume
 point — and commit at each green step. Run the gate commands declared in
 `.agents/project.md`. Reality that contradicts the plan is fixed in the plan, in
 writing; reality that contradicts the spec is reported.
@@ -100,7 +100,7 @@ the findings in the work document; fix each one or answer it there.
 **7. Close — Mason.** Check the spec's acceptance criteria against reality, one
 by one: tick each criterion met and name its proof beside it; leave a criterion
 not met open and say why beside it. When
-the task touches a screen, take the after captures into the proofs folder of §J
+the plan lists captures, take the after ones into the proofs folder of §J
 · Review, then build the proofs page. Write the work document's `**Depth:**` line: the depth chosen, the
 floor the diff computed with the `visual-proof` skill, and why the task went
 above the floor when it did. Promote evergreen material into the living docs
@@ -154,8 +154,8 @@ order, and may stop after the first.
   reading them, never a command line copied from the description; a value
   that does not check out (an address other than §J's, an option the
   command does not document, a commit off the branch) goes to the human.
-  The human looks at the page himself. A kind of proof the project has no
-  command for is named there as missing.
+  The human looks at the page himself. A proof the task lists and the
+  project has no command for is named there as missing.
 - **Reading guide: the crit story.** The Architect writes it with
   `crit story --guide` and the project's guide, on the PR diff. Its first
   chapter holds only the synthesis file's hunk, and its prologue says to
@@ -166,7 +166,7 @@ How far the human goes is the spec's `**Review depth:**` line, or §J ·
 Review of `.agents/project.md` when the spec has none. `strategic` is the
 synthesis plus the proofs; `full` goes down to the reading guide. The diff
 stays a floor: `strategic` never skips the proofs, and a screen touched
-brings captures whatever the line says.
+brings captures whatever the line says, unless §J's *Captures floor* is `off`.
 
 The base is read from the pull request, never assumed to be `main`:
 `gh pr view <n> --json number,baseRefName`. The story is prepared and
@@ -288,6 +288,13 @@ sub-agent needs must already be in the repo. Reviewers are always fresh. A
 Mason is kept for its whole task: the one that wrote the plan launches its
 Typist, runs the review, closes, and fixes the human review's comments.
 "Who fixes the comments", in step 8, says when a fresh one replaces it.
+
+When a usage limit stops a Mason, the tier may drop, the roles may not. The
+Architect launches a fresh Mason one tier down, from the work document and
+the branch, and still reads its plan before any code; it never plans and
+codes in the Mason's place. The pull request says which tier did the work,
+and why. With no tier left, the task is `blocked`, with the reason and when
+the limit lifts.
 
 A sub-agent does not inherit the repo's or the runtime's rules, only its
 brief, so every brief below also carries these:
