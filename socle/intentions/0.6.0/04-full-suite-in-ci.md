@@ -1,5 +1,5 @@
 ---
-id: unreleased/full-suite-in-ci
+id: 0.6.0/full-suite-in-ci
 classification: migration
 ---
 

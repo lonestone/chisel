@@ -1,5 +1,5 @@
 ---
-id: unreleased/captures-in-english
+id: 0.6.0/captures-in-english
 classification: migration
 ---
 

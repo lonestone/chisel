@@ -1,5 +1,5 @@
 ---
-id: unreleased/mason-on-request
+id: 0.6.0/mason-on-request
 classification: migration
 ---
 

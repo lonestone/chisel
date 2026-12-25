@@ -1,5 +1,5 @@
 ---
-id: unreleased/architect-judges
+id: 0.6.0/architect-judges
 classification: migration
 ---
 
