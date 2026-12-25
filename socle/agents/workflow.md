@@ -18,10 +18,10 @@ or a script.
 
 | Role | Who plays it | What it does |
 |---|---|---|
-| **Architect** | The agent a human, or an orchestrator, talks to. This is its default role. | The technical lead. Reads the task and the code it builds on, judges both against the repo's model, and proposes a refactor when the request would build on code that should change. Writes or sharpens the spec, launches a Mason and talks with it, reads and corrects the plan, rules on what the Mason reports, brings the key questions to the human. |
-| **Mason** | A sub-agent launched by the Architect. | Writes the plan in the work document and stops for the Architect's reading. Then launches a Typist to code it, runs `code-review`, and closes the task. Woken again after the close, it fixes the human review's comments. |
-| **Typist** | A sub-agent launched by the Mason once the plan is approved. | Types code from the approved plan and decides nothing, at a cheaper tier than the Mason's (`.agents/reference.md`, "Model tiers"). |
+| **Architect** | The agent a human, or an orchestrator, talks to. This is its default role. | The technical lead. Reads the task and the code it builds on, judges both against the repo's model, and proposes a refactor when the request would build on code that should change. Writes or sharpens the spec, writes the plan, launches a Typist to code it, runs `code-review`, closes the task, fixes the human review's comments, brings the key questions to the human. |
+| **Typist** | A sub-agent launched once the plan is approved. | Types code from the approved plan and decides nothing, at a cheaper tier than the Architect's (`.agents/reference.md`, "Model tiers"). |
 | **Reviewers** | Sub-agents launched by the `code-review` skill. | Read the diff with no context from the session that wrote it. |
+| **Mason**, on request | A sub-agent launched by the Architect ("With a Mason", below). | Leads one task in the Architect's place, from the plan to the close. |
 
 **The human** owns the intent and the decisions that shape the task. The
 Architect approves the plan. A plan that departs from a decision the human
@@ -29,8 +29,7 @@ made goes back to the human, with the question stated, except in one shot
 ("The one shot", below).
 
 The Architect's thread can be one long thread that compacts and serves as
-the entry point to a project, or one thread per piece of work. In a long
-thread the Architect can run several Masons, one per task or slice.
+the entry point to a project, or one thread per piece of work.
 
 ## The steps
 
@@ -65,67 +64,62 @@ the task did not state, unless the task runs in one shot. In every other case
 the Architect moves it to `ready` itself. Commit the spec. Status: `draft`, then
 `ready`.
 
-**3. Plan — Mason.** The Architect launches a Mason with the brief below. The
-Mason reads the spec document and what it links to, creates the work document
-beside it from the work template, and persists its program design there: files,
-seam signatures, test order, the decisions the spec left to the implementation,
-and, when the task touches a screen, the screens and the proofs the
-`visual-proof` skill asks for. Then it stops and reports. No code before the
-plan is approved. Status: `in-progress`, written by the Architect at launch.
+**3. Plan — Architect.** Create the work document beside the spec, from the
+work template, and persist the program design there: files, seam signatures,
+test order, the decisions the spec left to the implementation, and, when the
+task touches a screen, the screens and the proofs the `visual-proof` skill
+asks for. No code before the plan is approved. Status: `in-progress`.
 
-**4. Read the plan — Architect.** Read the spec and the work document,
-nothing else. Correct the plan with the Mason, then approve it: the
-approval is written on the work document's `**Plan:**` line, with who and
-when, and the id the Mason's harness resumes it by. A plan that departs
-from a decision the human made goes to the human first, except in one
-shot.
+**4. Read the plan — Architect.** Check the plan against the spec, criterion
+by criterion, and correct it. Then write the approval on the work document's
+`**Plan:**` line: who, when, and whether the approver is the plan's author. A
+plan that departs from a decision the human made goes to the human first,
+except in one shot.
 
-**5. Code — a Typist the Mason launches.** Once the plan is approved, the Mason
-launches a Typist with the brief below. The Mason types itself only a retouch of
-a few lines, or while the plan is not settled, and writes which exception
-applies and why in the work document's worklog. The Typist executes the approved
-plan in vertical steps, test-first at the agreed seams (the `tdd` skill). When
-the plan lists captures, the before ones are taken before the first code
-change; a screen touched is checked once it is typed, as the `visual-proof`
-skill says. Tick the work document's checkboxes as work lands — they are the resume
-point — and commit at each green step. Run the gate commands declared in
-`.agents/project.md`. Reality that contradicts the plan is fixed in the plan, in
-writing; reality that contradicts the spec is reported.
+**5. Code — a Typist.** Once the plan is approved, the Architect launches a
+Typist with the brief below. It types itself only a retouch of a few lines,
+or while the plan is not settled, and writes which exception applies and why
+in the work document's worklog. The Typist executes the approved plan in
+vertical steps, test-first at the agreed seams (the `tdd` skill). When the
+plan lists captures, the before ones are taken before the first code change;
+a screen touched is checked once it is typed, as the `visual-proof` skill
+says. Tick the work document's checkboxes as work lands — they are the
+resume point — and commit at each green step. Run the gate commands declared
+in `.agents/project.md`. Reality that contradicts the plan is fixed in the
+plan, in writing; reality that contradicts the spec is reported.
 
-**6. Review — Mason.** Run the `code-review` skill on the full diff of
-the task. Its reviewers are fresh sub-agents that never saw the session
-that wrote the code — never skip this step, even for a small retouch. Write
-the findings in the work document; fix each one or answer it there.
+**6. Review — Architect.** Run the `code-review` skill on the full diff of
+the task. Its reviewers are fresh sub-agents that never saw the session that
+wrote the code — never skip this step, even for a small retouch. Write the
+findings in the work document; fix each one or answer it there.
 
-**7. Close — Mason.** Check the spec's acceptance criteria against reality, one
-by one: tick each criterion met and name its proof beside it; leave a criterion
-not met open and say why beside it. When
-the plan lists captures, take the after ones into the proofs folder of §J
-· Review, then build the proofs page. Write the work document's `**Depth:**` line: the depth chosen, the
-floor the diff computed with the `visual-proof` skill, and why the task went
-above the floor when it did. Promote evergreen material into the living docs
-declared in `.agents/project.md`, the glossary and the ADRs among them. Write
-the synthesis from `.agents/synthesis.md.tpl`, beside the spec and named by
-replacing `.spec.md` with `.synthesis.md`: it is the first reading of the human
-review (step 8), so write it on the frontier tier. Archive the spec, work and
-synthesis documents together. Add the dated journal entry. Run the `retro` skill
-and put its proposals in the report. Stop everything you started — Docker
-containers, dev servers, background processes — each by its own identifier
-(container name or id, PID), and only those: never by pattern (`pkill -f`,
-`--all`), which stops the work of others. This does not end the Mason itself:
-its session is kept, so that the Architect can wake it at step 8, Human review,
-to fix the comments. Commit, update the tracker, and report to the Architect:
-what landed, which criteria are met, what is left. Status: `done`.
+**7. Close — Architect.** Check the spec's acceptance criteria against
+reality, one by one: tick each criterion met and name its proof beside it;
+leave a criterion not met open and say why beside it. When the plan lists
+captures, take the after ones into the proofs folder of §J · Review, then
+build the proofs page. Write the work document's `**Depth:**` line: the
+depth chosen, the floor the diff computed with the `visual-proof` skill, and
+why the task went above the floor when it did. Promote evergreen material
+into the living docs declared in `.agents/project.md`, the glossary and the
+ADRs among them. Write the synthesis from `.agents/synthesis.md.tpl`, beside
+the spec and named by replacing `.spec.md` with `.synthesis.md`: it is the
+first reading of the human review (step 8), so write it on the frontier
+tier. Archive the spec, work and synthesis documents together. Add the dated
+journal entry. Run the `retro` skill; its proposals go to the human with the
+pull request. Stop everything you started — Docker containers, dev servers,
+background processes — each by its own identifier (container name or id,
+PID), and only those: never by pattern (`pkill -f`, `--all`), which stops
+the work of others. Commit and update the tracker. Status: `done`.
 
-**After the close — Architect.** Read the close report and rule on anything
-left. Open the pull request; in one shot, its description opens with the
-spec's `**One shot:**` line, copied as is. Run the human review (step 8) on
-it, unless that line skips the final review. Once the review is done or
-skipped, merge and publish as the merge and publish section of
-`.agents/project.md` says; by default, ask the human, whose explicit word
-on that very action is the only go. In one shot with the final review, the
-Architect says in so many words, as it hands the review, that approving it
-is the word for the merge; the approval is then that word.
+**After the close — Architect.** Rule on anything the close leaves open.
+Open the pull request; in one shot, its description opens with the spec's
+`**One shot:**` line, copied as is. Run the human review (step 8) on it,
+unless that line skips the final review. Once the review is done or skipped,
+merge and publish as the merge and publish section of `.agents/project.md`
+says; by default, ask the human, whose explicit word on that very action is
+the only go. In one shot with the final review, the Architect says in so
+many words, as it hands the review, that approving it is the word for the
+merge; the approval is then that word.
 
 **8. Human review — Architect.** The pull request is open and the
 synthesis is committed in it. The human reads in three readings, in this
@@ -182,20 +176,17 @@ wait is not a blocker: re-run the same crit command, or `crit --session
 installed, say where to get it (https://crit.md, then `crit install
 <agent>`) and stop for the human.
 
-**Who fixes the comments.** A comment that asks for a change goes to the
-task's Mason, the one that planned, coded and closed it. The Architect
-wakes it in its own session, however long ago it closed: waking it costs
-as much as a fresh one, but it holds the whole context. A fresh Mason only
-when that session is lost; it starts from the spec, work and synthesis
-documents, where step 7 archived them. A comment that changes a decision
-of the spec: the Architect writes the new decision into the spec first,
-then wakes the same Mason on it. The Mason fixes as it fixes a review
-finding: through a Typist unless the fix is a retouch of a few lines, the
-gate commands, `code-review` on the fix's diff, each comment written in
-the work document with its fix or its answer, the synthesis amended when a
-critical decision moved. It commits on the pull request's branch and
-reports to the Architect, who answers the comment in crit and waits again.
-The status stays `done`: the review is of a pull request, not a status.
+**Who fixes the comments.** Whoever led the task, because it holds the whole
+context: the Architect, or the Mason when there was one. When that session is
+lost, a fresh one starts from the spec, work and synthesis documents, where
+step 7 archived them. A comment that changes a decision of the spec: the
+Architect writes the new decision into the spec first. A comment is fixed as a
+review finding is: through a Typist unless the fix is a retouch of a few
+lines, the gate commands, `code-review` on the fix's diff, each comment
+written in the work document with its fix or its answer, the synthesis amended
+when a critical decision moved. The fix is committed on the pull request's
+branch; the Architect answers the comment in crit and waits again. The status
+stays `done`: the review is of a pull request, not a status.
 
 The review ends when the human approves, or when every comment is answered
 and addressed. Merging then follows "After the close", above.
@@ -220,20 +211,20 @@ pull request repeats it.
 What the one shot skips: the human's reading of the spec, which the
 Architect approves itself even when it carries decisions the task did not
 state, and every stop that only serves a human reading after it; "Where the
-work stops" says which. What it keeps: the plan and the Architect's reading
-of it, the Typist, the code review and its fresh reviewers, the gate
-commands, the close and its synthesis, and the pull request. When the line
-keeps the final review, it runs as step 8 says, at the spec's depth. A plan
-that departs from the human's decisions is the Architect's to rule on: it
-writes the ruling on the `**Plan:**` line, and the synthesis names it among
-the critical decisions.
+work stops" says which. What it keeps: the plan and its approval, the
+Typist, the code review and its fresh reviewers, the gate commands, the
+close and its synthesis, and the pull request. When the line keeps the final
+review, it runs as step 8 says, at the spec's depth. A plan that departs
+from the human's decisions is the Architect's to rule on: it writes the
+ruling on the `**Plan:**` line, and the synthesis names it among the
+critical decisions.
 
 ## Where the work stops
 
 | Who stops | For whom | When | In one shot |
 |---|---|---|---|
-| Mason | Architect | After the plan; after the close, with its report; after fixing the human review's comments; on a blocker it cannot rule on | Kept; no comments to fix when the final review is skipped |
-| Typist | Mason | After its part of the plan; on anything the plan does not answer | Kept |
+| Mason, when there is one | Architect | After the plan; after the close, with its report; after fixing the human review's comments; on a blocker it cannot rule on | Kept; no comments to fix when the final review is skipped |
+| Typist | Whoever launched it | After its part of the plan; on anything the plan does not answer | Kept |
 | Architect | Human | On an unclear intent | Kept: the intent is settled before the lane is chosen |
 | Architect | Human | On a spec that carries decisions the task did not state | Removed: the Architect approves the spec |
 | Architect | Human | On a plan that departs from the human's decisions | Removed: the Architect rules, and the synthesis says so |
@@ -260,7 +251,7 @@ A task has one status. The thread doing a step writes the status it leaves.
 |---|---|---|
 | `draft` | The spec is being written, or waits for the human's approval | step 2 |
 | `ready` | The spec is approved and nothing holds the task | step 2 |
-| `in-progress` | A Mason is planning, coding, reviewing or closing it | step 3 |
+| `in-progress` | The task is being planned, coded, reviewed or closed | step 3 |
 | `done` | Criteria ticked, documents archived | step 7 |
 | `blocked` | Held by a named dependency, written after the value | whoever meets the block |
 | `deferred` | Postponed on purpose | the human |
@@ -275,26 +266,21 @@ the skill that reads it.
 
 Launch one only for a context that must stay clean, for work that runs in
 parallel, or for a cheaper model. Each one costs tokens and a brief to
-write. Three earn it:
+write. Two earn it by default:
 
-- **The Mason** keeps the Architect's context clean for reading the plan
-  and ruling on reports.
-- **The Typist** types the approved plan on a cheaper tier than the
-  Mason's.
+- **The Typist** types the approved plan on a cheaper tier than the plan's
+  author.
 - **The reviewers** bring fresh eyes to the diff.
 
 A brief is artifacts and paths, never the conversation: whatever the
-sub-agent needs must already be in the repo. Reviewers are always fresh. A
-Mason is kept for its whole task: the one that wrote the plan launches its
-Typist, runs the review, closes, and fixes the human review's comments.
-"Who fixes the comments", in step 8, says when a fresh one replaces it.
+sub-agent needs must already be in the repo. Reviewers are always fresh.
 
-When a usage limit stops a Mason, the tier may drop, the roles may not. The
-Architect launches a fresh Mason one tier down, from the work document and
-the branch, and still reads its plan before any code; it never plans and
-codes in the Mason's place. The pull request says which tier did the work,
-and why. With no tier left, the task is `blocked`, with the reason and when
-the limit lifts.
+When a usage limit stops a Typist or a Mason, the tier may drop, the roles
+may not: a fresh one starts one tier down, from the work document and the
+branch. The Architect never types in the Typist's place. It may take over a
+stopped Mason's task; otherwise it still reads the fresh Mason's plan before
+any code. The pull request says which tier did the work, and why. With no tier
+left, the task is `blocked`, with the reason and when the limit lifts.
 
 A sub-agent does not inherit the repo's or the runtime's rules, only its
 brief, so every brief below also carries these:
@@ -311,31 +297,10 @@ brief, so every brief below also carries these:
 - a request or spec that sets a threshold, an option or a check says what it
   means and which way it acts.
 
-## The Mason brief
-
-What the Architect writes when it launches a Mason:
-
-- the spec document's path, and the work template's;
-- the branch to work on, and how to commit (explicit paths, no push);
-- the gate commands;
-- the steps it owns: plan, then stop for the reading; code, through a
-  Typist; `code-review`; close; then, when woken, the human review's
-  comments;
-- the model tiers, resolved to concrete models (`.agents/reference.md`,
-  "Model tiers"): the Mason's own, which the Architect **names explicitly
-  when it launches the Mason**, and the Typist's, for the Mason to name
-  at launch: a sub-agent launched without a model inherits its
-  launcher's;
-- what it reports at each stop: the plan in a few lines and its questions;
-  at the close, the commits, the criteria met or not, and what is left;
-  after the comments, the commits and how each comment was fixed or
-  answered;
-- two reports, so the first must not be lost: the plan report is written
-  in the work document before it is sent.
-
 ## The Typist brief
 
-What the Mason writes when it launches a Typist:
+What the Architect, or the Mason that leads the task, writes when it
+launches a Typist:
 
 - the approved work document's path, and the part of the plan to type;
 - its tier: *cheap* when the plan is mechanical, *mid* otherwise
@@ -349,6 +314,40 @@ What the Mason writes when it launches a Typist:
 - tick a box only for what really ran, on the real target; a dry run, or
   a run on a copy or a test base, is written in the worklog and leaves
   its box open.
+
+## With a Mason
+
+The Architect launches a Mason when the human asks for one, or when several
+tasks or slices must move at the same time. The human asks for one task, or
+for every task by a line in the project's own part of `AGENTS.md`: "Launch a
+Mason for every task."
+
+The Mason does steps 3, 5, 6 and 7 in the Architect's place: there, read
+"Mason" for "Architect". The rest stays the Architect's, and three things
+change:
+
+- **The plan has a second reader.** The Mason stops after its plan. At step 4
+  the Architect reads the spec and the work document, nothing else, corrects
+  the plan with the Mason and approves it. The `**Plan:**` line also carries
+  the id the Mason's harness resumes it by.
+- **The close ends on a report** to the Architect: the commits, the criteria
+  met or not, what is left, the `retro` proposals.
+- **The Mason is kept for its whole task.** The close does not end its
+  session: the Architect wakes it to fix the human review's comments, however
+  long ago it closed, and it reports how each was fixed or answered.
+
+What the Architect writes in its brief:
+
+- the spec document's path, and the work template's;
+- the branch to work on, and how to commit (explicit paths, no push);
+- the gate commands;
+- the steps it owns and where it stops, as above;
+- the model tiers, resolved to concrete models (`.agents/reference.md`,
+  "Model tiers"): the Mason's own, which the Architect **names explicitly
+  when it launches the Mason**, and the Typist's, for the Mason to name at
+  launch;
+- the plan report, a few lines and its questions, is written in the work
+  document before it is sent, so that it is not lost.
 
 ## Blockers and questions
 
