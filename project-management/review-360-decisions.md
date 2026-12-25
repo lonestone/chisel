@@ -1415,3 +1415,25 @@ fait sauter une lecture de plan (tâche chisel-intentions). L'Owner :
 - ✅ **Le Typist ne coche que ce qui a vraiment tourné**, sur la vraie
   cible ; un essai à blanc ou sur une copie va dans le worklog, la case
   reste ouverte (retour d'un projet équipé, tâche id-by-rivoli).
+
+## Addendum 20 (2026-12-25) — le Mason sur demande, à l'essai
+
+L'Owner : « Pour le moment je pense qu'on peut tester Chisel sans macon
+oui. » C'est une première réponse à la question laissée ouverte par
+l'Addendum 17. Les essais mesurent le coût du Mason et voient mal la
+qualité : ils ne disent pas que le résultat est le même sans lui.
+
+- ✅ **Par défaut, l'Architect mène la tâche** : plan, lancement du Typist,
+  `code-review`, clôture. Le Typist et les reviewers neufs ne changent pas.
+- ✅ **Le Mason reste, sur demande** de l'humain. Le second cas, plusieurs
+  tâches ou slices à faire avancer en même temps, vient de l'agent, pas de
+  l'Owner.
+- ✅ **Celui qui a mené la tâche corrige les commentaires de la review
+  humaine.** Cela remplace « The Mason who did the work fixes the comments »
+  (« toujours le maçon qui a bossé ! Toujours. ») : la raison, garder celui
+  qui a le contexte, reste.
+- ✅ **Retour en arrière** : « Launch a Mason for every task. » dans
+  l'`AGENTS.md` du projet.
+
+Ces choix entrent en vigueur avec la fusion de la pull request, sur le go de
+l'Owner.

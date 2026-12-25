@@ -1,7 +1,7 @@
 # The Mason works on request — work
 
 Created by the Architect at the plan step, 2026-12-25. Spec:
-`project-management/tasks/20261225-1338-mason-on-request.spec.md`.
+`project-management/archive/20261225-1338-mason-on-request.spec.md`.
 
 **Plan:** approved by the Architect, its author, 2026-12-25, after a check
 against the spec, criterion by criterion. No Mason: that is what the task tries.

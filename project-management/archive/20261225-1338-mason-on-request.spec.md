@@ -1,6 +1,6 @@
 # The Mason works on request; by default the Architect leads the task
 
-**Status:** in-progress
+**Status:** done
 **Review depth:** full
 
 ---
@@ -73,32 +73,44 @@ It is a trial, so it must be easy to undo: the role and its brief stay.
 
 ## Acceptance Criteria
 
-- [ ] **architect-leads-by-default** — in `workflow.md`, steps 3 to 7 and
+- [x] **architect-leads-by-default** — in `workflow.md`, steps 3 to 7 and
   "Who fixes the comments" name the Architect; followed as written with no
   Mason, no step waits for one.
-- [ ] **mason-still-works** — one section of `workflow.md` holds all that is
+  Proof: a fresh reader with no Mason line gave steps 1 to 4, 6, 7 and the comments to the Architect, the code to a Typist.
+- [x] **mason-still-works** — one section of `workflow.md` holds all that is
   particular to a Mason: when to launch one, the steps it takes over, where
   it stops, its brief, the Architect's reading of its plan, its session kept
   for the comments.
-- [ ] **one-sentence-says-when** — the sentence of decision 1 is written once,
+  Proof: "With a Mason" in `workflow.md`; a fresh reader with the line wrote a correct Mason brief from it.
+- [x] **one-sentence-says-when** — the sentence of decision 1 is written once,
   in that section; other files point to it or stay silent.
-- [ ] **no-text-assumes-a-mason** — every remaining "Mason" outside history
+  Proof: `git grep "must move"` finds it in `workflow.md` and its mirror only.
+- [x] **no-text-assumes-a-mason** — every remaining "Mason" outside history
   reads as optional, checked one by one by a search of the repo, and by a
   fresh reader who looks for the idea without the word.
-- [ ] **stops-unchanged** — the rows of "Where the work stops" whose stop is
+  Proof: every "Mason" read one by one; the fresh reader found the idea without the word in `visual-proof`, `slice-task` and `retro`, now fixed.
+- [x] **stops-unchanged** — the rows of "Where the work stops" whose stop is
   for the human are identical to `main`.
-- [ ] **no-quality-claim** — no text says that the quality is the same; where
+  Proof: the diff of the table touches the Mason and Typist rows only.
+- [x] **no-quality-claim** — no text says that the quality is the same; where
   the figures appear, their limit appears beside them.
-- [ ] **nothing-private** — the diff names no private project, server or tool.
-- [ ] **not-longer** — `wc -w` over `socle/agents/*.md`, `socle/templates/*.md`,
+  Proof: the figures are in `methodology.md`, the intention and the journal, each with their limit.
+- [x] **nothing-private** — the diff names no private project, server or tool.
+  Proof: the diff searched for the names; the one found was removed.
+- [x] **not-longer** — `wc -w` over `socle/agents/*.md`, `socle/templates/*.md`,
   `CHARTER.md`, `README.md`, `PHILOSOPHY.md` and `AGENTS.md` gives at most
   the 14,489 words of `main` (cca4a20).
-- [ ] **intention-ships** — `unreleased/mason-on-request` follows
+  Proof: 14,488 words.
+- [x] **intention-ships** — `unreleased/mason-on-request` follows
   `socle/intentions/TEMPLATE.md` and is listed in `src/socle-files.ts`.
-- [ ] **mirrors-identical** — `diff -r socle/agents .agents` shows only what it
+  Proof: `test/intentions.test.ts`, 11 passed.
+- [x] **mirrors-identical** — `diff -r socle/agents .agents` shows only what it
   shows on `main`; the same for the templates and the `AGENTS.md` block.
+  Proof: `diff -r` shows the four entries of `main`; the templates are identical.
 - [ ] **gates-green** — the gate commands of `.agents/project.md` §F pass; the
   full suite passes in the pull request's CI.
+  Open: `check`, `integrity` and `intentions` pass locally; the full suite runs
+  in the pull request's CI.
 
 ## Seams
 
