@@ -1,6 +1,6 @@
 # The Mason works on request; by default the Architect leads the task
 
-**Status:** draft
+**Status:** in-progress
 **Review depth:** full
 
 ---
@@ -180,3 +180,12 @@ wording of steps 3 to 7, not its removal of the role.
   trials without a Mason.
 
 ## Notes
+
+- 2026-12-25, 12:39 UTC: spec approved by the agent that launched the task,
+  the five decisions included. It is not the word for the merge. Its
+  conditions: the pull request's description opens with decisions 3 and 4 (the
+  Owner's earlier sentence, what replaces it, the diff of `CHARTER.md`), says
+  that the parallel case of decision 1 is ours and not the Owner's words, and
+  says what decision 2 loses. The fresh reader also gets the line "Launch a
+  Mason for every task." in an `AGENTS.md`, and says who does each step. #17
+  is not waited for: it will be the one reworded.
