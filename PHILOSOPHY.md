@@ -85,11 +85,11 @@ These are the beliefs chisel is built on:
   review, to dependent slices, and to re-runs.
 - **The fewest roles that hold the quality.** Current frontier models are
   good enough that heavy guidance costs more than it returns. The Architect
-  scopes the task and reads the plan; a Mason plans and closes, a Typist types;
-  fresh reviewers read the diff. The **system design is the delegation
-  boundary**: the architecture, the scope and the seams are settled in the
-  spec; the program design and the typing belong to the session that
-  implements. A Typist on a cheaper model types the approved plan: the
+  scopes, plans and closes the task, a Typist types, fresh reviewers read
+  the diff; a Mason leads the task in its place only on request. The
+  **system design is the delegation boundary**: the architecture, the scope
+  and the seams are settled in the spec; the program design is settled in
+  the plan. A Typist on a cheaper model types the approved plan: the
   frontier price goes to the judgement, not to the typing.
 - **No sub-agent without a reason.** Each one costs tokens and a brief. One
   is launched for a context that must stay clean, for parallel work, or for
@@ -122,15 +122,15 @@ Three situations, one discipline:
   task when the work outgrows the chat. This is what the agent does when
   there is nothing to file.
 - **One task** — the Architect reads it where it lives (a file, a bead, a
-  Plane issue) and writes the spec document: straight from the task when
-  it is clear, after an interview when it is not. A Mason plans against
-  the real code, persists the plan in the work document and stops; the
-  Architect reads and approves it; a Typist codes it; the Mason runs the two-axis
-  review and closes (lint/tests/build, the journal, living docs, the
-  tracker).
+  Plane issue) and writes the spec document: straight from the task when it
+  is clear, after an interview when it is not. It plans against the real
+  code, persists the plan in the work document and approves it; a Typist
+  codes it; the Architect runs the two-axis review and closes
+  (lint/tests/build, the journal, living docs, the tracker).
 - **A parent task with slices** — big features: a parent spec document plus
   thin vertical slices with dependency edges. Any slice whose blockers are
-  done can start, each with its own Mason and work document.
+  done can start, each with its own work document, and its own Mason when
+  several move at once.
 
 **The workflow is prose**, one page, as the first version was. **Chisel
 processes one task and does not orchestrate**: chaining tasks, watching a

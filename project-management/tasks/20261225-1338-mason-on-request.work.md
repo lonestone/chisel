@@ -423,7 +423,7 @@ snippets and worklog live in the work document."
 
 - [x] Step 1: `workflow.md` and its mirror
 - [x] Step 2: the rest of the socle, the mirrors, the intention
-- [ ] Step 3: the pages of the repo
+- [x] Step 3: the pages of the repo
 
 ## Notes & Snippets
 
