@@ -5,6 +5,25 @@ ships.
 
 ---
 
+## 63. 2026-12-25 — The Mason works on request
+
+By default the Architect now leads the task itself: plan, launch of the
+Typist, review, close, fixes after the human review. A Mason is launched when
+the human asks for one, or when several tasks or slices must move at the same
+time. The intention `unreleased/mason-on-request` (a migration) tells updated
+repos, and the charter follows.
+
+It is a trial. On a short pull request, three trials each, a task cost $10.97
+on average with a Mason and $6.99 without; these trials see quality poorly, and
+do not say that the results are equal. What is lost is a second reader of the
+plan before the code.
+
+This task was the first led that way here. The fresh reviewers found what a
+reader of the plan could have: the plan broke two of the spec's own criteria,
+and missed a skill that assumed a Mason without the word.
+
+---
+
 ## 62. 2026-12-24 — Six small fixes from the repos that use chisel
 
 Six defects the equipped repos reported, one commit each. Two ask something

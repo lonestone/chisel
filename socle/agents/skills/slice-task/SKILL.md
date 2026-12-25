@@ -6,7 +6,7 @@ x-upstream:
   repo: mattpocock/skills
   path: skills/engineering/to-tickets
   sha: 2ab958093e83e0ec752e6c1c5932da465bf23e0c
-  changes: "adapted: publishes slices into the task folder; 'ticket' reserved for external trackers; project paths resolve via .agents/project.md; each slice is published as one <NN>-<slug>.spec.md spec document whose emitted template carries no program design and no agent zone — the implementing session creates the matching .work.md at its plan step"
+  changes: "adapted: publishes slices into the task folder; 'ticket' reserved for external trackers; project paths resolve via .agents/project.md; each slice is published as one <NN>-<slug>.spec.md spec document whose emitted template carries no program design and no agent zone — whoever leads the slice creates the matching .work.md at the plan step"
 ---
 
 # Slice Task
@@ -89,9 +89,9 @@ where `<time-id>` comes from `scripts/task-id.sh` and `<NN>` numbers the
 slices from `01` in dependency order (blockers first). The parent spec
 document (if one exists) stays in place and links to the slice folder.
 
-No work document is created here. The Mason that implements a slice creates
-the matching `<NN>-<slug>.work.md` beside it at its `plan` step, from the work
-template declared in §A · Task workspace of `.agents/project.md`.
+No work document is created here. Whoever leads a slice creates the matching
+`<NN>-<slug>.work.md` beside it at its `plan` step, from the work template
+declared in §A · Task workspace of `.agents/project.md`.
 
 Work the **frontier**: any slice whose blockers are all done. For a purely
 linear chain that means top to bottom.
@@ -122,8 +122,8 @@ user's perspective — not a layer-by-layer implementation list.
 ## Notes
 
 _A question or a blocker met before the plan — only what is written into
-this document before its work document exists. Not the Mason's working
-space: its notes, snippets and worklog live in the work document._
+this document before its work document exists. Not a working space: notes,
+snippets and worklog live in the work document._
 
 </slice-template>
 
@@ -134,7 +134,7 @@ produced a snippet that encodes a decision more precisely than prose can
 it came from a prototype. Trim to the decision-rich parts.
 
 The program design is different, and it does not live in this document at
-all: it is written at PLAN time by the implementing session, right before the
+all: it is written at PLAN time by whoever leads the slice, right before the
 code, and persisted into the matching `.work.md` — target shapes, signatures
 and illustrative snippets are welcome there because they are hours old, not
 weeks. That file also carries the worklog and the implementation checkboxes.

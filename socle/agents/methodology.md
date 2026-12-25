@@ -21,7 +21,7 @@ version, written in prose, and the extra context engineering did not pay.
 So the workflow is one page of prose, and chisel processes one task:
 chaining tasks belongs to the layer above.
 
-The roles are the fewest that hold the quality. The Architect reads the plan
+The roles are the fewest that hold the quality. The Architect leads the task
 and settles what it can, so only the key questions reach the human. A
 sub-agent is launched only for a context that must stay clean, for parallel
 work, or for a cheaper model. The code review is the one place where a
@@ -63,10 +63,10 @@ asking for approval of what the human already wrote is load for nothing.
 
 ## Why the Architect judges the design
 
-Every role below the spec is built for fidelity: the Mason stops outside the
-approved plan, the Typist decides nothing, the review checks conformity to
-the rules and to the spec. So the design is as good as the spec, and the
-Architect is the one who can judge it before code exists. On one task, a brief's
+Everything below the spec is built for fidelity: the plan follows the spec,
+the Typist decides nothing, the review checks conformity to the rules and to
+the spec. So the design is as good as the spec, and the Architect is the one
+who can judge it before code exists. On one task, a brief's
 « keep the ports » reached the spec as if the human had decided it: every
 review was green, and the human refused the design.
 
@@ -108,9 +108,9 @@ is that the expensive-to-reverse decisions are made, not that it is small.
 **Program design** — the target shape inside the agreed architecture: files,
 seam signatures, test order — is deliberately NOT written with the spec.
 Designing slice 6's files before slices 1–3 have taught anything produces
-stale guesses. The Mason writes it at the plan step, with the real code
-in view, and **persists it in the work document** before any code; the
-Architect reads and approves it there. Three reasons to persist it:
+stale guesses. It is written at the plan step, with the real code in view,
+and **persisted in the work document**, where it is approved before any
+code. Three reasons to persist it:
 
 1. **The review reads the pair.** `code-review`'s Spec axis treats the whole
    spec document as requirements and the work document as evidence; a
@@ -123,21 +123,30 @@ Architect reads and approves it there. Three reasons to persist it:
 
 The delegation boundary is the **system design**: above it the *what* —
 architecture, scope, seams — settled in the spec; below it the *how*,
-designed and typed by the session that implements. A Mason asked to
-"figure out" something the *what* left open is a specification failure, and
-it goes back to the spec. An open *how* is not a hole: it is what the plan
-step is for.
+settled in the plan. A plan that must "figure out" something the *what* left
+open shows a specification failure, and it goes back to the spec. An open
+*how* is not a hole: it is what the plan step is for.
 
 Once the plan is approved it is a complete brief, which is what makes a
-Typist possible: a cheaper model types a settled plan, and the frontier
-tier is kept for judgement — the spec, the plan, the review. So the
-Mason hands the typing to a Typist by default. A Mason that types its
-own plan pays the frontier price for typing: on 2026-11-03 one of chisel's
-own tasks ran 383 calls, all at the frontier tier, none of them a Typist's.
-The brief is **artifacts
+Typist possible: a cheaper model types a settled plan, and the frontier tier
+is kept for judgement — the spec, the plan, the review. So the typing goes
+to a Typist by default. An author who types its own plan pays the frontier
+price for typing: on 2026-11-03 one of chisel's own tasks ran 383 calls, all
+at the frontier tier, none of them a Typist's. The brief is **artifacts
 only, never the conversation**: explicit references beat shared memory, and
-a plan that could not be implemented from the artifacts is a finding
-against the spec — fix the file, not the session's context.
+a plan that could not be implemented from the artifacts is a finding against
+the spec — fix the file, not the session's context.
+
+## Why the Mason is on request
+
+A Mason, a sub-agent that plans and closes in the Architect's place, used to
+lead every task. On a short pull request of a private project, three trials
+each, a task cost $10.97 on average with one and $6.99 without. On a longer
+one, one trial each, the one with a Mason was not finished after 4 hours and
+over $39; the one without took 70 minutes and $15.96. These trials measure
+the cost and see quality poorly: they do not say that the results are equal.
+What is lost by default is a second reader of the plan before the code. So
+the role stays: the default is on trial.
 
 ## Why the review runs on two axes, in fresh sub-agents
 

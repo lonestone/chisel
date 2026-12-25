@@ -9,18 +9,19 @@ and its section title — never a line number, which is wrong by the next edit
 — and says in one sentence what the reader finds there. The rule is the
 writing rule of `.agents/discipline.md`.
 
-The work document is the Mason's own file: its program design and the
-line that records its approval, its worklog, its implementation checkboxes,
-its Notes & Snippets, and the findings of the review. No zone marker: the
-reading gradient does not apply to working material. The reasoning behind
-the split is "The two designs — and why they do not happen at the same
-moment" of [methodology.md](/.agents/methodology.md).
+The work document is the working file of whoever leads the task, the
+Architect or its Mason: the program design and the line that records its
+approval, the worklog, the implementation checkboxes, the Notes & Snippets,
+and the findings of the review. No zone marker: the reading gradient does
+not apply to working material. The reasoning behind the split is "The two
+designs — and why they do not happen at the same moment" of
+[methodology.md](/.agents/methodology.md).
 
-**Who creates it, when, where, under what name.** The Mason creates it at
-the plan step, never earlier. It lives beside its spec, named by replacing
-the spec's `.spec.md` suffix with `.work.md`: same time id (or slice
-number), same directory. A spec with no work document beside it has never
-been planned.
+**Who creates it, when, where, under what name.** Whoever leads the task
+creates it at the plan step, never earlier. It lives beside its spec, named
+by replacing the spec's `.spec.md` suffix with `.work.md`: same time id (or
+slice number), same directory. A spec with no work document beside it has
+never been planned.
 
 **Lifecycle.** While work is live, the work document can be deleted and
 regenerated. At the close it is archived **alongside its spec**, both files
@@ -29,18 +30,16 @@ retrospective may cite the worklog, and the repo is the only memory this
 system has. A parent spec of a sliced task never gets a work document of its
 own — only its slices do.
 
-**The Architect reads it and approves the plan.** It corrects the plan with
-the Mason, then the approval goes on the `**Plan:**` line. Plan approval
-is that line, not a status.
+**The Architect approves the plan**, its own or a Mason's, on the
+`**Plan:**` line. Plan approval is that line, not a status.
 
-**The close records the depth.** At the close the Mason writes the
-`**Depth:**` line: the depth the spec chose, the floor the diff computed
-with the `visual-proof` skill, and why the task went above the floor when
-it did. The `retro` skill compares the two across tasks.
+**The close records the depth.** The close writes the `**Depth:**` line: the
+depth the spec chose, the floor the diff computed with the `visual-proof`
+skill, and why the task went above the floor when it did. The `retro` skill
+compares the two across tasks.
 
-**The review writes into it.** `code-review` reports its findings, and the
-Mason records each one in the Diff-Review Findings section with its fix
-or its answer.
+**The review writes into it.** `code-review` reports its findings, and each
+one goes in the Diff-Review Findings section with its fix or its answer.
 
 ## Work Document Template
 
@@ -49,11 +48,12 @@ All work documents MUST follow this structure:
 ```markdown
 # <Task name> — work
 
-Created by the Mason at the plan step, <date>. Spec:
+Created by <role> at the plan step, <date>. Spec:
 `<same directory>/<same name>.spec.md`.
 
-**Plan:** waiting for the Architect's reading.
-<!-- Once approved: approved by <who>, <date>[, with the corrections below]. -->
+**Plan:** not approved yet.
+<!-- Once approved: approved by <who>[, its author], <date>[, with the
+corrections below]. -->
 
 **Depth:** written at the close.
 <!-- chosen <the spec's Review depth line, or §J's default>; floor
@@ -96,23 +96,23 @@ The findings of `code-review`, judged against the spec document with this
 file as evidence, each with its fix or its answer.
 ```
 
-## When Creating a Work Document (the Mason)
+## When Creating a Work Document
 
 1. Create it at the plan step, never before — an open question about the
    *what* at this point means the spec is unfinished; report it rather than
    guess.
 2. Name it by replacing the spec's `.spec.md` suffix with `.work.md`, same
    directory.
-3. Persist the program design here, in vertical steps — never layer by
-   layer — and stop for the Architect's reading before any code.
+3. Persist the program design here, in vertical steps — never layer by layer
+   — and have it approved before any code.
 4. Tick implementation checkboxes as work lands; they are the resume point.
 5. Commit at every green step. Never carry an open *how* question in your
    head — revise the design here, in writing.
 
 ## When Reading a Work Document
 
-- The Architect reads the Program Design at the plan step, corrects it with
-  the Mason, and records the approval on the `**Plan:**` line.
+- The Architect checks the Program Design against the spec, corrects it, and
+  records the approval on the `**Plan:**` line.
 - The reviewers read the spec document as the requirement and this file as
   evidence.
 - A fresh session resuming the work reads the implementation checkboxes and
