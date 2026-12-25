@@ -12,7 +12,7 @@ for every session are `.agents/discipline.md`.
 |---|---|
 | **Task** | The unit of work. Its spec document lives in the task workspace declared in `.agents/project.md` (default `/project-management/tasks/`), named `<time-id>-<intention>.spec.md`, whatever tracker also carries it; once planned it has a matching `<time-id>-<intention>.work.md` beside it. |
 | **Spec document** | The review surface and the requirement: intent, acceptance criteria, seams, system design, decisions, testing strategy, slices, deliverables, references, pre-plan Notes and retrospective. It carries the task's status line and the reading gradient's two 🧑 zones. |
-| **Work document** | The Mason's companion file, created at the plan step beside the spec document. It carries the program design and its approval line, the worklog, the implementation checkboxes, Notes & Snippets and the review findings. No zone marker. |
+| **Work document** | The spec document's companion, created at the plan step beside it. It carries the program design and its approval line, the worklog, the implementation checkboxes, Notes & Snippets and the review findings. No zone marker. |
 | **Slice** | A child task produced by cutting a large task: a tracer-bullet vertical cut through every layer, demoable on its own, sized for one fresh context window. Lives as `tasks/<time-id>-<feature>/<NN>-<slug>.spec.md`. A small task IS its own single slice. |
 | **Seam** | The public boundary where a feature is tested — named in the spec BEFORE implementation. Tests live at seams, never against internals. Fewer is better (ideal: one). |
 | **Reading gradient** | The ordering of the spec document by review criticality: 🧑 REVIEW CAREFULLY (short, decision-rich) → 🧑 REVIEW IF RELEVANT. Detail is never cut, it is ordered. |
@@ -24,8 +24,8 @@ for every session are `.agents/discipline.md`.
 | **Quick fix** | Work done without a task artifact. The discipline still applies; only the file bookkeeping is skipped. |
 | **One shot** | The lane where a task's only possible human stop is the final review, and that one only when its spec's `**One shot:**` line keeps it ("The one shot" in `.agents/workflow.md`). The other lane is the full lane. |
 
-The roles — Architect, Mason, Typist, reviewers — are defined in "The
-roles" of `.agents/workflow.md`.
+The roles — Architect, Typist, reviewers, and the Mason on request — are
+defined in "The roles" of `.agents/workflow.md`.
 
 We do NOT use the word "ticket" for local work. It is reserved for items in an
 external tracker, named in the tracker section of `.agents/project.md`, and
@@ -40,11 +40,11 @@ carries decisions the task did not state; the Architect approves one written
 from a clear task, and then the zones carry the task's own decisions, which
 are the human's: the human's words, not the wording of a brief that relays
 them. A design constraint the human did not state is the Architect's to
-judge. In one shot the Architect approves the spec even when it
-carries decisions of its own, and those decisions are then its own. The
-work document has no zone: it belongs to the Mason that wrote it. A 🧑 zone
-is never overridden silently — a conflict with one is surfaced, never
-edited sideways.
+judge. In one shot the Architect approves the spec even when it carries
+decisions of its own, and those decisions are then its own. The work
+document has no zone: it belongs to whoever leads the task. A 🧑 zone is
+never overridden silently — a conflict with one is surfaced, never edited
+sideways.
 
 ## Model tiers
 

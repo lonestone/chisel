@@ -71,6 +71,7 @@ export const SOCLE_FILES: readonly string[] = [
   "intentions/unreleased/captures-floor-switch.md",
   "intentions/unreleased/captures-in-english.md",
   "intentions/unreleased/full-suite-in-ci.md",
+  "intentions/unreleased/mason-on-request.md",
   "intentions/unreleased/merge-risk.md",
   "intentions/unreleased/proofs-leave-the-repo.md",
   "scripts/sync-upstream.sh",

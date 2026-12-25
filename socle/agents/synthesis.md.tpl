@@ -1,10 +1,10 @@
 # Synthesis — <what the PR delivers>
 
-<!-- The first reading of the human review (workflow step 8). Written by the
-Mason at the close (step 7), on the frontier tier, for the human who reviews
-the pull request. Copy this template beside the spec of what the PR delivers,
-named by replacing `.spec.md` with `.synthesis.md`, then delete this comment.
-It is one article page at most, never one sentence, and it carries only the
+<!-- The first reading of the human review (workflow step 8). Written at the
+close (step 7), on the frontier tier, for the human who reviews the pull
+request. Copy this template beside the spec of what the PR delivers, named
+by replacing `.spec.md` with `.synthesis.md`, then delete this comment. It
+is one article page at most, never one sentence, and it carries only the
 critical decisions. No proofs and no file-by-file account: those are the two
 other readings. -->
 

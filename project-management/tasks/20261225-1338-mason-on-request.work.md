@@ -422,7 +422,7 @@ snippets and worklog live in the work document."
 ## Implementation Checkboxes
 
 - [x] Step 1: `workflow.md` and its mirror
-- [ ] Step 2: the rest of the socle, the mirrors, the intention
+- [x] Step 2: the rest of the socle, the mirrors, the intention
 - [ ] Step 3: the pages of the repo
 
 ## Notes & Snippets
