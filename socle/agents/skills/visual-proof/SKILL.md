@@ -69,7 +69,7 @@ check line of §F · Gate commands says.
   Then build the proofs page:
   `node .agents/skills/visual-proof/scripts/proofs-page.ts <proofs folder>`.
   Note the values used (screens or addresses, options, base and head
-  commits): the close report gives them.
+  commits): the pull request gives them.
   Done when every listed screen has its after capture and its verdict, and
   the page command has printed the page's path.
 
@@ -157,8 +157,8 @@ expects.
 ## The proofs at the review
 
 The human looks at one page: the proofs page. The proof files stay out of
-git, and the pull request carries text only. Your close report gives the
-Architect:
+git, and the pull request carries text only. It gives, after
+the Mason's close report when there is one:
 
 - the page's path;
 - the verdict of each screen, in text;

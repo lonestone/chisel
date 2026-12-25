@@ -111,8 +111,7 @@ discussed:
 ### Implementation vs review
 
 All work goes through two stages: implementation and review. The
-implementation session (the program design at the plan step, then the
-typing) carries the most context pressure — exploration, writing code,
+implementation (the plan, then the typing) carries the most context pressure — exploration, writing code,
 debugging failures. The review sub-agents carry the least — it receives a
 diff, no exploration needed. This is why coding standards belong with the
 reviewer, not the implementer: enforcement is cheapest where context

@@ -45,9 +45,9 @@ field facts behind this page are in the decisions record,
    it can. Only the key questions reach the human.
 3. **No sub-agent without a reason.** Each one costs tokens and a brief to
    engineer. A sub-agent is launched only for a context that must stay
-   clean, for work that runs in parallel, or for a cheaper model. Anthropic
-   makes the same case in "When to fold subagents into your main agent
-   loop":
+   clean, for work that runs in parallel, for a cheaper model, or because the
+   human asks for a Mason. Anthropic makes the same case in "When to fold
+   subagents into your main agent loop":
    https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop
 4. **Fresh eyes where they matter.** The code review runs in sub-agents that
    never saw the session that wrote the code. It is one of the few moments
@@ -60,7 +60,7 @@ field facts behind this page are in the decisions record,
 | **Architect** | The agent the user, or an orchestrator, talks to: the project lead. This is its default role; nobody launches an Architect. | Scopes the task, asks the questions, clarifies the spec. Writes the plan, has a Typist code it, runs the `code-review` skill, fixes what it finds and closes. Brings the key questions up to the human. |
 | **Typist** | A sub-agent launched once the plan is approved. | Types code from the approved plan, decides nothing, on a cheaper model than the plan's author, who types itself only a retouch of a few lines, or while the plan is not settled. |
 | **Reviewers** | Sub-agents launched by the `code-review` skill. | Read the diff with no context from the coding session. |
-| **Mason**, on request | A sub-agent launched by the Architect, when the human asks for one or when several tasks or slices must move at the same time. | Leads one task in the Architect's place, from the plan to the close. It stops after the plan, which the Architect reads and corrects. |
+| **Mason**, on request | A sub-agent launched by the Architect; "With a Mason" in `.agents/workflow.md` says when. | Leads one task in the Architect's place, from the plan to the close. It stops after the plan, which the Architect reads and corrects. |
 
 **The Architect's thread** is best kept long: one thread that compacts and
 serves as the entry point to a project, holding the context of several

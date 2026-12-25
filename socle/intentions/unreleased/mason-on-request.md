@@ -15,9 +15,10 @@ one line.
 ## Why
 
 Every task used to go through a Mason, a sub-agent between the Architect
-and the Typist. In a few trials it cost more, and no advantage was measured:
-"Why the Mason is on request" in `.agents/methodology.md` gives the figures
-and their limit, which is that they see quality poorly. The default is
+and the Typist. On a short pull request, three trials each, a task cost
+$10.97 on average with a Mason and $6.99 without. These trials see quality
+poorly: they do not say that the results are equal. "Why the Mason is on
+request" in `.agents/methodology.md` gives the rest. The default is
 therefore on trial, and the role stays. The update copies the managed files,
 but not the project's own instructions: one that still says to launch a
 Mason counts as the human asking for it, on every task. This replaces what
@@ -34,22 +35,19 @@ None beyond the human's decision.
 
 ## Observable Gaps
 
-1. **What the human knows.** Signal: none in the repo. Say it to the human:
+1. **The human's choice of default.** Signal: no line in `AGENTS.md` asks for
+   a Mason on every task, and the human was not asked. Say it to the human:
    by default no one but its author reads the plan before the code, and the
-   fresh reviewers read the diff; a Mason is launched when the human asks
-   for one, or when several tasks or slices must move at the same time. Ask
-   whether this project follows the new default, or keeps a Mason for every
-   task.
-   Done when: the human has answered.
-2. **The project keeps a Mason.** Signal: the human answered so. Write
-   "Launch a Mason for every task." in `AGENTS.md`, outside the chisel
-   markers.
-   Done when: the line is there, or the human follows the default.
-3. **The project's own instructions.** Signal: a rule, a skill or a doc of
+   fresh reviewers read the diff; "With a Mason" in `.agents/workflow.md`
+   says when a Mason is launched. Ask whether this project follows the new
+   default, or keeps a Mason for every task. To keep it, write "Launch a
+   Mason for every task." in `AGENTS.md`, outside the chisel markers.
+   Done when: the human has answered, and the line is there if they keep it.
+2. **The project's own instructions.** Signal: a rule, a skill or a doc of
    the project, outside chisel's files and the archive, says that a Mason
    plans, codes, closes or fixes the comments. Show each to the human, and
-   make it agree with the answer to gap 1.
-   Done when: none contradicts that answer.
+   make it agree with the human's choice of default.
+   Done when: none contradicts that choice.
 
 ## Out of Scope
 
@@ -68,11 +66,11 @@ None beyond the human's decision.
 
 ## Validation
 
-- The human has answered gap 1's question.
+- The human has chosen the default.
 - The line "Launch a Mason for every task." is in `AGENTS.md` if, and only
   if, the human keeps a Mason.
 - A search for "Mason" in the project's own instructions, outside chisel's
-  files and the archive, finds nothing that contradicts the answer.
+  files and the archive, finds nothing that contradicts that choice.
 
 ## Record Result
 

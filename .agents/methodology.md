@@ -63,7 +63,7 @@ asking for approval of what the human already wrote is load for nothing.
 
 ## Why the Architect judges the design
 
-Every role below the spec is built for fidelity: the plan follows the spec,
+Everything below the spec is built for fidelity: the plan follows the spec,
 the Typist decides nothing, the review checks conformity to the rules and to
 the spec. So the design is as good as the spec, and the Architect is the one
 who can judge it before code exists. On one task, a brief's
@@ -142,12 +142,11 @@ the spec — fix the file, not the session's context.
 A Mason, a sub-agent that plans and closes in the Architect's place, used to
 lead every task. On a short pull request of a private project, three trials
 each, a task cost $10.97 on average with one and $6.99 without. On a longer
-one, one trial each, the Mason's was not finished after 4 hours and $39; the
-other took 70 minutes and $15.96. These trials measure the cost and see
-quality poorly: they do not say that the results are equal. What is lost by
-default is a second reader of the plan before the code. So the role stays,
-for work that runs in parallel and for a human who wants that reader, and the
-default is on trial.
+one, one trial each, the one with a Mason was not finished after 4 hours and
+over $39; the one without took 70 minutes and $15.96. These trials measure
+the cost and see quality poorly: they do not say that the results are equal.
+What is lost by default is a second reader of the plan before the code. So
+the role stays: the default is on trial.
 
 ## Why the review runs on two axes, in fresh sub-agents
 

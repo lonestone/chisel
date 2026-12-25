@@ -40,8 +40,7 @@ up where another stopped, even after a session dies.
   the spec, with Pocock's `code-review` skill.
 - **The Mason**, on request, leads a task in the Architect's place, from the
   plan to the close, and the Architect reads its plan. Ask for one when you
-  want that second reading; the Architect launches several, each in its own
-  worktree, when tasks must move at the same time.
+  want that second reading.
 
 **Firm rules for the end of a task.** No task closes without the review and
 your gate commands: lint, tests, build. What an agent may do on its own is

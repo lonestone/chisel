@@ -6,7 +6,8 @@ Created by the Architect at the plan step, 2026-12-25. Spec:
 **Plan:** approved by the Architect, its author, 2026-12-25, after a check
 against the spec, criterion by criterion. No Mason: that is what the task tries.
 
-**Depth:** written at the close.
+**Depth:** chosen `full` (the spec's Review depth line); floor none, from "no
+screen touched"; at the floor.
 
 ## Program Design
 
@@ -418,6 +419,11 @@ snippets and worklog live in the work document."
 - 2026-12-25 — Plan written and approved by the same session. Checked against
   the spec: each criterion has a step, except `gates-green` and the fresh
   reader, which are the review's.
+- 2026-12-25 — A Typist on the mid tier typed steps 1 to 3 (three commits).
+- 2026-12-25 — Review: two fresh frontier reviewers, and two fresh readers of
+  the pages, one of them with "Launch a Mason for every task." in `AGENTS.md`.
+  The Architect typed the fixes itself, each a retouch of a few lines. They
+  depart from the texts of the design above; the files are what counts.
 
 ## Implementation Checkboxes
 
@@ -428,3 +434,45 @@ snippets and worklog live in the work document."
 ## Notes & Snippets
 
 ## Diff-Review Findings
+
+**Fixed**
+
+- The when-sentence was repeated in `CHARTER.md`, `README.md`, `PHILOSOPHY.md`
+  and the intention, against `one-sentence-says-when`. The plan itself had
+  asked for the repeats. They now point to "With a Mason" or stay silent.
+- 51 words over the limit of `not-longer`. The author had not counted its own
+  plan.
+- `visual-proof` spoke twice of a close report, which only a Mason writes. The
+  plan had missed both: the word "Mason" is not in them.
+- `slice-task` and `retro` spoke of one implementing session, though planning
+  and typing are two.
+- "The Architect never types in the Typist's place" contradicted the exceptions
+  of step 5: it now sets them aside.
+- `CHARTER.md`, objective 3, left no room for a Mason the human asks for.
+- `methodology.md` said "$39" for "over $39", and called a plan a role.
+- `AGENTS.md` rested on the decision this task replaces: it cites Addendum 20.
+- The intention: figures added, two gaps that depended on each other merged,
+  no more bare gap numbers.
+- The Mason's report after the comments had lost "the commits".
+- The spec's Notes named a private agent.
+
+**Answered**
+
+- Bare step numbers in "With a Mason": the page names its steps so throughout.
+- The reason to name the Mason's model is no longer in its brief: the Typist's
+  brief, just above, gives it.
+- `in-progress` is now written by the Mason, not at its launch: it is the
+  status step 3 writes, whoever leads.
+- "Read the plan" as the title of step 4: `discipline.md` cites it.
+- The `AGENTS.md` block gives the steps to the Architect beside a project line
+  that asks for a Mason: it says "by default", and the reader got every step
+  right.
+- Who pushes, whether a quick fix gets a Mason, a one shot with a Mason, a
+  runtime where a Mason cannot launch sub-agents: open on `main` too, left for
+  the retro.
+
+**Fresh readers.** Without the line: the Architect does steps 1 to 4, 6 and 7,
+a Typist codes, no Mason. With the line: the Mason does the plan, the launch of
+the Typist, the review, the close and the comments; the Architect the spec, the
+reading of the plan, the pull request and the merge after the human's word. The
+line is enough.

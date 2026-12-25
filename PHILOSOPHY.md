@@ -129,8 +129,7 @@ Three situations, one discipline:
   (lint/tests/build, the journal, living docs, the tracker).
 - **A parent task with slices** — big features: a parent spec document plus
   thin vertical slices with dependency edges. Any slice whose blockers are
-  done can start, each with its own work document, and its own Mason when
-  several move at once.
+  done can start, each with its work document.
 
 **The workflow is prose**, one page, as the first version was. **Chisel
 processes one task and does not orchestrate**: chaining tasks, watching a

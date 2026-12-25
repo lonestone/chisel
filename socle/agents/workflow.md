@@ -277,8 +277,8 @@ sub-agent needs must already be in the repo. Reviewers are always fresh.
 
 When a usage limit stops a Typist or a Mason, the tier may drop, the roles
 may not: a fresh one starts one tier down, from the work document and the
-branch. The Architect never types in the Typist's place. It may take over a
-stopped Mason's task; otherwise it still reads the fresh Mason's plan before
+branch. Step 5's exceptions aside, the Architect does not type in the
+Typist's place. It may take over a stopped Mason's task; otherwise it still reads the fresh Mason's plan before
 any code. The pull request says which tier did the work, and why. With no tier
 left, the task is `blocked`, with the reason and when the limit lifts.
 
@@ -334,7 +334,8 @@ change:
   met or not, what is left, the `retro` proposals.
 - **The Mason is kept for its whole task.** The close does not end its
   session: the Architect wakes it to fix the human review's comments, however
-  long ago it closed, and it reports how each was fixed or answered.
+  long ago it closed, and it reports the commits and how each was fixed or
+  answered.
 
 What the Architect writes in its brief:
 
