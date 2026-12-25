@@ -1,5 +1,5 @@
 ---
-id: unreleased/captures-in-english
+id: 0.6.0/captures-in-english
 classification: migration
 ---
 
@@ -73,5 +73,5 @@ and a program that reads an old key finds nothing.
 
 ## Record Result
 
-`chisel record unreleased/captures-in-english --applied`, or
+`chisel record 0.6.0/captures-in-english --applied`, or
 `--skipped "<reason>"` after the human's word.
