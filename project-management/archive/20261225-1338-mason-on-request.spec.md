@@ -107,10 +107,10 @@ It is a trial, so it must be easy to undo: the role and its brief stay.
 - [x] **mirrors-identical** — `diff -r socle/agents .agents` shows only what it
   shows on `main`; the same for the templates and the `AGENTS.md` block.
   Proof: `diff -r` shows the four entries of `main`; the templates are identical.
-- [ ] **gates-green** — the gate commands of `.agents/project.md` §F pass; the
+- [x] **gates-green** — the gate commands of `.agents/project.md` §F pass; the
   full suite passes in the pull request's CI.
-  Open: `check`, `integrity` and `intentions` pass locally; the full suite runs
-  in the pull request's CI.
+  Proof: `check`, `integrity` and `intentions` locally; the full suite in the CI
+  of #19.
 
 ## Seams
 
@@ -180,7 +180,7 @@ wording of steps 3 to 7, not its removal of the role.
 
 ## Deliverables
 
-- [ ] One pull request, whose description opens with what changes for the
+- [x] One pull request, whose description opens with what changes for the
   human and how to go back.
 
 ## References
