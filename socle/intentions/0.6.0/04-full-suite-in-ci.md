@@ -86,5 +86,5 @@ it, since a free forge cannot enforce it.
 
 ## Record Result
 
-`chisel record unreleased/full-suite-in-ci --applied`, or
+`chisel record 0.6.0/full-suite-in-ci --applied`, or
 `--skipped "<reason>"` after the human's word.

@@ -108,5 +108,5 @@ None beyond the human's decision.
 
 ## Record Result
 
-`chisel record unreleased/proofs-leave-the-repo --applied`, or
+`chisel record 0.6.0/proofs-leave-the-repo --applied`, or
 `--skipped "<reason>"` after the human's word.

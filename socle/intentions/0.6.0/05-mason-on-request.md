@@ -74,5 +74,5 @@ None beyond the human's decision.
 
 ## Record Result
 
-`chisel record unreleased/mason-on-request --applied`, or
+`chisel record 0.6.0/mason-on-request --applied`, or
 `--skipped "<reason>"` after the human's word.
