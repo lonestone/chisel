@@ -184,9 +184,12 @@ Architect writes the new decision into the spec first. A comment is fixed as a
 review finding is: through a Typist unless the fix is a retouch of a few
 lines, the gate commands, `code-review` on the fix's diff, each comment
 written in the work document with its fix or its answer, the synthesis amended
-when a critical decision moved. The fix is committed on the pull request's
-branch; the Architect answers the comment in crit and waits again. The status
-stays `done`: the review is of a pull request, not a status.
+when a critical decision moved. A comment that holds beyond this pull request
+also corrects its source: add the rule to the standards `code-review` reads,
+correct the rule that contradicts it, or make it a lint; otherwise its answer
+says why not. The fix is committed on the pull request's branch; the Architect
+answers the comment in crit and waits again. The status stays `done`: the
+review is of a pull request, not a status.
 
 The review ends when the human approves, or when every comment is answered
 and addressed. Merging then follows "After the close", above.

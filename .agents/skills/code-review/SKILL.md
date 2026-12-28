@@ -5,7 +5,7 @@ x-upstream:
   repo: mattpocock/skills
   path: skills/engineering/code-review
   sha: 2ab958093e83e0ec752e6c1c5932da465bf23e0c
-  changes: "adapted: spec source is the task's spec document, not the originating issue/PRD; project paths resolve via .agents/project.md; a task is now two documents — the whole spec document, system design included, is the requirement of the Spec axis, and its matching work document is evidence only, never a requirement to judge against"
+  changes: "adapted: spec source is the task's spec document, not the originating issue/PRD; project paths resolve via .agents/project.md; a task is now two documents — the whole spec document, system design included, is the requirement of the Spec axis, and its matching work document is evidence only, never a requirement to judge against; an exception to a standard is proven, by the reviewer and by the fixer, never taken from a comment"
 ---
 
 Two-axis review of the diff between `HEAD` and a fixed point the user supplies:
@@ -84,7 +84,7 @@ strongest model.
 
 - The full diff command and commit list.
 - The list of standards-source files you found in step 3, **plus the smell baseline from step 3** pasted in full — the sub-agent has no other access to it.
-- The brief: "Report — per file/hunk where relevant — (a) every place the diff violates a documented standard: cite the standard (file + the rule); and (b) any baseline smell you spot: name it and quote the hunk. Distinguish hard violations from judgement calls — documented-standard breaches can be hard, but baseline smells are always judgement calls, and a documented repo standard overrides the baseline. Skip anything tooling enforces. Under 400 words."
+- The brief: "Report — per file/hunk where relevant — (a) every place the diff violates a documented standard: cite the standard (file + the rule); and (b) any baseline smell you spot: name it and quote the hunk. Distinguish hard violations from judgement calls — documented-standard breaches can be hard, but baseline smells are always judgement calls, and a documented repo standard overrides the baseline. Skip anything tooling enforces. Where the code departs from a rule that allows an exception, write the version that follows the rule, or run it outside the working tree, before you accept the exception: it holds only if that version cannot do the job, and a comment that says so is a claim, not the proof. When that version does the job, the finding is the departure itself, a hard violation, and gives that version. Under 400 words."
 
 **Spec sub-agent prompt** — include:
 
@@ -97,6 +97,8 @@ If no spec document is found, skip the Spec sub-agent and note this in the final
 ### 5. Aggregate
 
 Present the two reports under `## Standards` and `## Spec` headings, verbatim or lightly cleaned. Do **not** merge or rerank findings — the two axes are deliberately separate (see _Why two axes_).
+
+A finding on an exception closes on the same proof: whoever fixes it writes the version that follows the rule, and keeps the departure only if that version fails, saying how it failed. Adding the comment the rule asks for does not close it.
 
 End with a one-line summary: total findings per axis, and the worst issue _within each axis_ (if any). Don't pick a single winner across axes — that's the reranking the separation exists to prevent.
 
