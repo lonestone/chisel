@@ -1,6 +1,6 @@
 # A written rule holds: an exception is proven, a review comment corrects its source
 
-**Status:** ready
+**Status:** done
 **One shot:** the task is small; final review kept
 
 ---
@@ -38,24 +38,35 @@ that a remark of the human ends up correcting the rule. Today it misses both.
 
 ## Acceptance Criteria
 
-- [ ] **exception-proven-by-reviewer** — the Standards brief has the reviewer
+- [x] **exception-proven-by-reviewer** — the Standards brief has the reviewer
       write or run the version that follows the rule before it accepts an
       exception, and says that a comment is not the proof.
-- [ ] **exception-proven-by-fixer** — the skill says that whoever fixes such a
+      Proof: « Where the code departs from a rule that allows an exception… » in
+      the brief; both runs of the new brief did it.
+- [x] **exception-proven-by-fixer** — the skill says that whoever fixes such a
       finding owes the same proof, and that adding the comment does not close it.
-- [ ] **comment-corrects-its-source** — "Who fixes the comments" says that a
+      Proof: the paragraph « A finding on an exception closes on the same proof »
+      in "Aggregate". Read, not tried.
+- [x] **comment-corrects-its-source** — "Who fixes the comments" says that a
       comment that holds beyond the pull request adds a rule, corrects the one
       that contradicts it, or becomes a lint; otherwise the answer says why not.
-- [ ] **few-sentences** — at most 15 lines added to the two socle files, no
+      Proof: « also corrects its source » in that paragraph. Read, not tried.
+- [x] **few-sentences** — at most 15 lines added to the two socle files, no
       new section.
-- [ ] **intention-shipped** — one file under `socle/intentions/unreleased/`,
+      Proof: `git diff --numstat origin/main -- socle/agents` gives 4 lines added
+      to each.
+- [x] **intention-shipped** — one file under `socle/intentions/unreleased/`,
       listed in `src/socle-files.ts`; `.agents/` matches `socle/agents/`.
-- [ ] **proof-old-against-new** — on one small invented case, one fresh
+      Proof: the `integrity` and `intentions` tests; `diff -r socle/agents
+      .agents` shows no differing file.
+- [x] **proof-old-against-new** — on one small invented case, one fresh
       Standards reviewer per brief, same model. The case holds a false exception
       and a true one, each with its comment. Expected of the new brief: it
       refuses the false one with the version that follows the rule, and accepts
       the true one. Both results are reported as they come, even when the old
       brief does as well.
+      Proof: the table of the work document. The new brief did what was expected;
+      so did the old one, so no better verdict is shown.
 - [ ] **gates-green** — the gate commands of `.agents/project.md` §F pass; the
       full suite passes in the pull request's CI.
 
@@ -113,3 +124,15 @@ for its standards, so that the next review enforces it.
 ## Notes
 
 ## Retrospective
+
+Proposals of 2026-12-28. None is applied; the human accepts each. Sources: the
+session, and the reports of its five sub-agents.
+
+1. **Reproduce the failure before changing a prompt.** `CONTRIBUTING.md`,
+   "Content written for agents". The old brief was run beside the new one, after
+   the text was written, and did not fail. Proposal: a change to a brief first
+   runs the old brief on the case; when it does not fail, the case is changed or
+   the pull request says so.
+2. **The commit hook finds Deno by itself.** The hook that `deno task hooks`
+   installs calls `deno` from the PATH, which an agent's shell may lack, and the
+   commit fails. Proposal: fall back on `~/.deno/bin/deno`.

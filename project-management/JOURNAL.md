@@ -5,6 +5,24 @@ ships.
 
 ---
 
+## 64. 2026-12-28 — A written rule holds
+
+A rule allowed raw SQL only where the ORM could not do the job, with a comment.
+The reviewer asked for the comment, the fixer wrote it, and nobody tried the
+ORM, which could. Now the Standards reviewer writes the version that follows the
+rule before it accepts an exception, and closing the finding takes the same
+proof. And in the human review, a comment that holds beyond its pull request
+adds a rule, corrects one or becomes a lint. The informational intention
+`unreleased/written-rules-hold` tells updated repos.
+
+The trial did not separate the two briefs: on a small invented case the old one
+refused the false exception too, by reading, where the new one ran both
+versions, for 35 to 45 seconds more. The fresh reviewers changed all three
+passages: when to run the proof, a trace for an accepted exception, and a duty
+that a Typist would never have seen.
+
+---
+
 ## 63. 2026-12-25 — The Mason works on request
 
 By default the Architect now leads the task itself: plan, launch of the

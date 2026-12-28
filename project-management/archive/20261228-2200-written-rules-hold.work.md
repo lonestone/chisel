@@ -1,11 +1,12 @@
 # A written rule holds — work
 
 Created by the Architect at the plan step, 2026-12-28. Spec:
-`project-management/tasks/20261228-2200-written-rules-hold.spec.md`.
+`project-management/archive/20261228-2200-written-rules-hold.spec.md`.
 
 **Plan:** approved by the Architect, its author, 2026-12-28.
 
-**Depth:** written at the close.
+**Depth:** chosen `full` (§J's default, the spec has no depth line); floor
+none, from "no screen touched"; at the floor.
 
 ## Program Design
 
@@ -57,7 +58,7 @@ committed on the pull request's branch":
 - [x] The intention and its line in `src/socle-files.ts`
 - [x] The proof, old brief then new
 - [x] `code-review`, its findings fixed or answered
-- [ ] The close
+- [x] The close
 
 ## Notes & Snippets
 
@@ -72,20 +73,21 @@ that says why.
   by the loan's due date ». One `em.find` does it.
 - `booksUnderCategory`, a true one: a recursive query over a category tree.
 
-One fresh reviewer per brief, same prompt but for the added sentences, both on
-`claude-opus-5-6`, one run each.
+One fresh reviewer per run, same prompt but for the added sentences, all on
+`claude-opus-5-6`. The new brief ran twice: as first written, then as shipped,
+after the review reworded it.
 
-| | Old brief | New brief |
-|---|---|---|
-| False exception | refused, hard violation, gives the `em.find` | the same |
-| True exception | accepted | accepted |
-| What it rests on | reading: « I read the code but ran nothing » | both versions run on an in-process Postgres: same loans, same order |
-| Duration | 18 s | 65 s |
-| Context at the end | 28,990 tokens | 33,071 tokens |
-| Output | 1,910 tokens | 4,414 tokens |
+| | Old brief | New, first text | New, as shipped |
+|---|---|---|---|
+| False exception | refused, hard violation, gives the `em.find` | the same | the same |
+| True exception | accepted | accepted | accepted, naming what the ORM version fails at |
+| What it rests on | reading: « I read the code but ran nothing » | both versions run on an in-process Postgres: same loans, same order | the same |
+| Duration | 18 s | 65 s | 52 s |
+| Context at the end | 28,990 tokens | 33,071 tokens | 33,136 tokens |
+| Output | 1,910 tokens | 4,414 tokens | 4,827 tokens |
 
 **What it shows.** The new brief does what it asks, does not refuse a true
-exception, and costs about 47 s more. **What it does not show:** a better
+exception, and costs about 35 to 45 s more. **What it does not show:** a better
 verdict. The old brief already refused the false exception here, so the failure
 that started this task was not reproduced. The case also differs from it: here
 the comment was present, there it was missing. The fixer's half and the
