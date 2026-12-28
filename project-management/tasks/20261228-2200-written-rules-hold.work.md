@@ -49,12 +49,42 @@ committed on the pull request's branch":
 
 ## Implementation Checkboxes
 
-- [ ] The two socle files and their copies
-- [ ] The intention and its line in `src/socle-files.ts`
-- [ ] The proof, old brief then new
+- [x] The two socle files and their copies
+- [x] The intention and its line in `src/socle-files.ts`
+- [x] The proof, old brief then new
 - [ ] `code-review`, its findings fixed or answered
 - [ ] The close
 
 ## Notes & Snippets
+
+### The proof, old brief against new
+
+**The case**, invented, two methods added to a small library API on MikroORM.
+Its rule: no raw SQL, except a query the ORM cannot express, with a comment
+that says why.
+
+- `loansToRemind`, a false exception. Its comment: « the ORM cannot filter in
+  one query on the copy's branch and on the member's suspension while ordering
+  by the loan's due date ». One `em.find` does it.
+- `booksUnderCategory`, a true one: a recursive query over a category tree.
+
+One fresh reviewer per brief, same prompt but for the added sentences, both on
+`claude-opus-5-6`, one run each.
+
+| | Old brief | New brief |
+|---|---|---|
+| False exception | refused, hard violation, gives the `em.find` | the same |
+| True exception | accepted | accepted |
+| What it rests on | reading: « I read the code but ran nothing » | both versions run on an in-process Postgres: same loans, same order |
+| Duration | 18 s | 65 s |
+| Context at the end | 28,990 tokens | 33,071 tokens |
+| Output | 1,910 tokens | 4,414 tokens |
+
+**What it shows.** The new brief does what it asks, does not refuse a true
+exception, and costs about 47 s more. **What it does not show:** a better
+verdict. The old brief already refused the false exception here, so the failure
+that started this task was not reproduced. The case also differs from it: here
+the comment was present, there it was missing. The fixer's half and the
+workflow's sentence were not tried.
 
 ## Diff-Review Findings
