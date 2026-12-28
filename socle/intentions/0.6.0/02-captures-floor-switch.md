@@ -1,5 +1,5 @@
 ---
-id: unreleased/captures-floor-switch
+id: 0.6.0/captures-floor-switch
 classification: informational
 ---
 

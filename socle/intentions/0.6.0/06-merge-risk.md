@@ -1,5 +1,5 @@
 ---
-id: unreleased/merge-risk
+id: 0.6.0/merge-risk
 classification: informational
 ---
 

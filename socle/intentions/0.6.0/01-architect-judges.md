@@ -1,5 +1,5 @@
 ---
-id: unreleased/architect-judges
+id: 0.6.0/architect-judges
 classification: migration
 ---
 
@@ -74,5 +74,5 @@ the project can say what that is.
 
 ## Record Result
 
-`chisel record unreleased/architect-judges --applied`, or
+`chisel record 0.6.0/architect-judges --applied`, or
 `--skipped "<reason>"` after the human's word.
