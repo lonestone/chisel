@@ -18,7 +18,7 @@ that a remark of the human ends up correcting the rule. Today it misses both.
   Standards reviewer saw raw SQL and asked only for the missing comment. The
   fixer wrote that the ORM could not do it, and the finding was closed. One
   ordinary ORM call was enough. Nobody had tried it; the human found it.
-- **A remark is fixed once.** Step 8 of `workflow.md` fixes a comment in the
+- **A remark is fixed once.** Step 8 of `workflow.md`, "Human review", fixes a comment in the
   code it points at. Nothing asks whether the rule that let it through is
   missing or wrong, so the same remark comes back on the next pull request.
 
@@ -67,8 +67,9 @@ that a remark of the human ends up correcting the rule. Today it misses both.
 ## Architecture
 
 **System design.** The reviewer sees only its brief, so its duty goes inside the
-brief. The fixer reads the skill, so its duty goes in "Aggregate", where the
-findings are handed over. The rule a comment adds goes where `code-review` looks
+brief. Whoever closes a finding reads the skill, so its duty goes in
+"Aggregate", where the findings are handed over; a Typist that types the fix
+sees only its brief, so the closer passes it on. The rule a comment adds goes where `code-review` looks
 for its standards, so that the next review enforces it.
 
 ---
@@ -77,8 +78,9 @@ for its standards, so that the next review enforces it.
 
 ## Implementation Decisions
 
-- **How this joins `standards-reads-the-model`** (a draft spec, on its own
-  branch). Its criterion `spec-excuses-nothing` rewrites the same brief: no
+- **How this joins `standards-reads-the-model`** (a draft spec,
+  `20261221-1052-standards-reads-the-model.spec.md`, on the branch
+  `chisel-standards-lit-modele`). Its criterion `spec-excuses-nothing` rewrites the same brief: no
   reason written elsewhere excuses a departure, except a condition the rule
   itself sets « and the code meets ». This task says how one knows the code
   meets it. Whichever merges second keeps one passage: first its sentence on

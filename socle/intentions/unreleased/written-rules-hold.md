@@ -35,12 +35,12 @@ written ones are followed, and that the human's remarks correct them.
 
 1. **What the human knows.** Signal: none in the repo. Say it to the human in
    a few sentences: when code departs from a rule by an exception the rule
-   allows, the Standards reviewer writes or runs the version that follows the
-   rule before accepting it, and whoever fixes the finding owes the same proof;
-   a comment in the code is not enough. A comment of the human review that
+   allows, the Standards reviewer writes the version that follows the rule
+   before accepting it, and runs it when reading cannot settle it; closing the
+   finding takes the same proof, and a comment in the code is not enough. A comment of the human review that
    holds beyond the pull request adds a rule to the repo's standards, corrects
    the one that contradicts it, or becomes a lint, in the same pull request;
-   otherwise the answer says why not. So expect changes to the repo's rules in
+   when it gets none of the three, the answer says why. So expect changes to the repo's rules in
    the pull requests you comment on.
    Done when: the human has read it.
 

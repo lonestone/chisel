@@ -84,7 +84,7 @@ strongest model.
 
 - The full diff command and commit list.
 - The list of standards-source files you found in step 3, **plus the smell baseline from step 3** pasted in full — the sub-agent has no other access to it.
-- The brief: "Report — per file/hunk where relevant — (a) every place the diff violates a documented standard: cite the standard (file + the rule); and (b) any baseline smell you spot: name it and quote the hunk. Distinguish hard violations from judgement calls — documented-standard breaches can be hard, but baseline smells are always judgement calls, and a documented repo standard overrides the baseline. Skip anything tooling enforces. Where the code departs from a rule that allows an exception, write the version that follows the rule, or run it outside the working tree, before you accept the exception: it holds only if that version cannot do the job, and a comment that says so is a claim, not the proof. When that version does the job, the finding is the departure itself, a hard violation, and gives that version. Under 400 words."
+- The brief: "Report — per file/hunk where relevant — (a) every place the diff violates a documented standard: cite the standard (file + the rule); and (b) any baseline smell you spot: name it and quote the hunk. Distinguish hard violations from judgement calls — documented-standard breaches can be hard, but baseline smells are always judgement calls, and a documented repo standard overrides the baseline. Skip anything tooling enforces. Where the code departs from a rule that allows an exception, write the version that follows the rule before you accept the exception, and run it outside the working tree when reading cannot settle it: the exception holds only if that version cannot do the job, and a comment that says so is a claim, not the proof. When that version does the job, the finding is the departure itself, and gives that version; when it cannot, name the exception and what that version fails at. Under 400 words."
 
 **Spec sub-agent prompt** — include:
 
@@ -98,7 +98,7 @@ If no spec document is found, skip the Spec sub-agent and note this in the final
 
 Present the two reports under `## Standards` and `## Spec` headings, verbatim or lightly cleaned. Do **not** merge or rerank findings — the two axes are deliberately separate (see _Why two axes_).
 
-A finding on an exception closes on the same proof: whoever fixes it writes the version that follows the rule, and keeps the departure only if that version fails, saying how it failed. Adding the comment the rule asks for does not close it.
+A finding on an exception closes on the same proof: the version that follows the rule is written, by you or by the Typist you brief, and it replaces the departure unless it fails; the answer then says how it failed. Adding the comment the rule asks for does not close it.
 
 End with a one-line summary: total findings per axis, and the worst issue _within each axis_ (if any). Don't pick a single winner across axes — that's the reranking the separation exists to prevent.
 

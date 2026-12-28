@@ -44,15 +44,19 @@ committed on the pull request's branch":
 
 ## Worklog
 
-- 2026-12-28 — No Typist: every change is a retouch of a few lines (step 5's
-  exception).
+- 2026-12-28 — No Typist: the changes to the two socle files are a retouch of a
+  few lines, the exception of step 5, "Code — a Typist", in
+  `.agents/workflow.md`. The intention, a page of prose, is longer than a
+  retouch: a departure, the task asking that the Architect type it all.
+- 2026-12-28 — The review reworded the three passages. The text shipped is the
+  socle's, not the one in "Program Design" above.
 
 ## Implementation Checkboxes
 
 - [x] The two socle files and their copies
 - [x] The intention and its line in `src/socle-files.ts`
 - [x] The proof, old brief then new
-- [ ] `code-review`, its findings fixed or answered
+- [x] `code-review`, its findings fixed or answered
 - [ ] The close
 
 ## Notes & Snippets
@@ -88,3 +92,26 @@ the comment was present, there it was missing. The fixer's half and the
 workflow's sentence were not tried.
 
 ## Diff-Review Findings
+
+Two fresh reviewers on `origin/main...ed2d16c`, 2026-12-28.
+
+**Standards**
+
+- *The worklog calls the whole change a retouch* — fixed: the intention is
+  named as a departure.
+- *References without a title or a file* — fixed, three places.
+- *« write, or run » lets an unrun version settle what only a run can show* —
+  fixed: written always, run when reading cannot settle it.
+- *An accepted exception leaves no trace in the report* — fixed: the report
+  names it and what the other version fails at.
+- *« otherwise » is ambiguous in step 8, "Human review"* — fixed there and in
+  the intention.
+- *"the version that follows the rule" is said twice in the skill* — kept: the
+  sub-agent sees only its brief.
+
+**Spec**
+
+- *The brief sets the severity, « a hard violation », which nobody asked for* —
+  fixed: removed, the brief already says how to tell the two apart.
+- *A Typist that types the fix never sees "Aggregate"* — fixed: the duty is on
+  whoever closes the finding, who briefs the Typist.
