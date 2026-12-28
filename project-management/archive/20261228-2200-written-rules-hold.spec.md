@@ -67,8 +67,9 @@ that a remark of the human ends up correcting the rule. Today it misses both.
       brief does as well.
       Proof: the table of the work document. The new brief did what was expected;
       so did the old one, so no better verdict is shown.
-- [ ] **gates-green** — the gate commands of `.agents/project.md` §F pass; the
+- [x] **gates-green** — the gate commands of `.agents/project.md` §F pass; the
       full suite passes in the pull request's CI.
+      Proof: `deno task check` locally; the checks of pull request #20.
 
 ## Seams
 
@@ -113,7 +114,7 @@ for its standards, so that the next review enforces it.
 
 ## Deliverables
 
-- [ ] The pull request to `main`, with the proof's result.
+- [x] The pull request to `main`, with the proof's result: #20.
 
 ## References
 
